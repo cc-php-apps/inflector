@@ -1,0 +1,445 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CloudCastle\Inflector\Rules;
+
+use CloudCastle\Inflector\GrammaticalCase;
+use CloudCastle\Inflector\GrammaticalNumber;
+use CloudCastle\Inflector\Person;
+use CloudCastle\Inflector\Tense;
+
+/**
+ * Правила инфлексии русского языка.
+ *
+ * Число существительных: регулярные правила по окончаниям с учётом чередований
+ * после шипящих и заднеязычных (г/к/х/ж/ч/ш/щ), нерегулярные пары
+ * (человек → люди) и несклоняемые заимствования (кофе, метро). Склонение по
+ * шести падежам обоих чисел выполняется по регулярным парадигмам
+ * (1-е/2-е/3-е склонение, средний род); одушевлённость по умолчанию не
+ * учитывается (винительный неодушевлённый), слова на «-ь» склоняются по
+ * женскому 3-му склонению — ограничения регулярной морфологии без словаря.
+ * Спряжение: прошедшее (-л/-ли), настоящее (1-е/2-е спряжение), будущее
+ * (буду + инфинитив). Счётная форма: 1 товар / 2 товара / 5 товаров.
+ */
+final class Russian extends AbstractRules
+{
+    /**
+     * Шипящие и заднеязычные, после которых пишется «и» вместо «ы».
+     */
+    private const HUSHING = 'гкхжчшщ';
+
+    /**
+     * Шипящие: после них используются твёрдые окончания (ам/ами/ах, ей).
+     */
+    private const SIBILANTS = 'жчшщ';
+
+    /**
+     * Шипящие и «ц»: в творительном 1-го склонения дают «-ей» (кашей).
+     */
+    private const SIBILANTS_TS = 'жчшщц';
+
+    /**
+     * Заднеязычные: определяют беглую гласную «о» (окно → окон).
+     */
+    private const VELARS = 'гкх';
+
+    /**
+     * Формы настоящего времени 1-го спряжения: [лицо][число] → окончание.
+     */
+    private const FIRST_CONJUGATION = [
+        1 => ['singular' => 'ю', 'plural' => 'ем'],
+        2 => ['singular' => 'ешь', 'plural' => 'ете'],
+        3 => ['singular' => 'ет', 'plural' => 'ют'],
+    ];
+
+    /**
+     * Формы настоящего времени 2-го спряжения (-ить): [лицо][число] → окончание.
+     */
+    private const SECOND_CONJUGATION = [
+        1 => ['singular' => 'ю', 'plural' => 'им'],
+        2 => ['singular' => 'ишь', 'plural' => 'ите'],
+        3 => ['singular' => 'ит', 'plural' => 'ят'],
+    ];
+
+    /**
+     * Формы глагола «быть» в будущем времени: [лицо][число].
+     */
+    private const FUTURE_TO_BE = [
+        1 => ['singular' => 'буду', 'plural' => 'будем'],
+        2 => ['singular' => 'будешь', 'plural' => 'будете'],
+        3 => ['singular' => 'будет', 'plural' => 'будут'],
+    ];
+
+    protected function pluralRules(): array
+    {
+        return [
+            '/([гкхжчшщ])а$/u' => '$1и',
+            '/а$/u' => 'ы',
+            '/я$/u' => 'и',
+            '/ий$/u' => 'ии',
+            '/й$/u' => 'и',
+            '/ь$/u' => 'и',
+            '/о$/u' => 'а',
+            '/([цгкхжчшщ])е$/u' => '$1а',
+            '/ие$/u' => 'ия',
+            '/е$/u' => 'я',
+            '/([гкхжчшщ])$/u' => '$1и',
+            '/([бвдзлмнпрстфц])$/u' => '$1ы',
+        ];
+    }
+
+    protected function singularRules(): array
+    {
+        return [
+            '/ии$/u' => 'ия',
+            '/ьи$/u' => 'ья',
+            '/([гкх])и$/u' => '$1а',
+            '/([жчшщ])и$/u' => '$1ь',
+            '/ои$/u' => 'ой',
+            '/и$/u' => 'ь',
+            '/ы$/u' => '',
+            '/([цгкхжчшщ])а$/u' => '$1е',
+            '/а$/u' => 'о',
+            '/я$/u' => 'е',
+        ];
+    }
+
+    protected function irregular(): array
+    {
+        return [
+            'человек' => 'люди',
+            'ребёнок' => 'дети',
+            'ребенок' => 'дети',
+            'друг' => 'друзья',
+            'брат' => 'братья',
+            'стул' => 'стулья',
+            'дерево' => 'деревья',
+            'лист' => 'листья',
+            'перо' => 'перья',
+            'крыло' => 'крылья',
+            'сын' => 'сыновья',
+            'дом' => 'дома',
+            'город' => 'города',
+            'глаз' => 'глаза',
+            'поезд' => 'поезда',
+            'доктор' => 'доктора',
+            'профессор' => 'профессора',
+            'директор' => 'директора',
+            'край' => 'края',
+            'учитель' => 'учителя',
+            'имя' => 'имена',
+            'время' => 'времена',
+            'мать' => 'матери',
+            'дочь' => 'дочери',
+            'ухо' => 'уши',
+            'плечо' => 'плечи',
+            'яблоко' => 'яблоки',
+            'колено' => 'колени',
+            'судно' => 'суда',
+            'небо' => 'небеса',
+            'чудо' => 'чудеса',
+        ];
+    }
+
+    protected function uncountable(): array
+    {
+        // Несклоняемые заимствования: не изменяются ни по числу, ни по падежу.
+        return [
+            'кофе', 'пальто', 'метро', 'кино', 'такси', 'меню', 'шоссе',
+            'пианино', 'кенгуру', 'какао', 'радио', 'жюри', 'бюро', 'депо',
+        ];
+    }
+
+    public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
+    {
+        if ($word === '' || \in_array(mb_strtolower($word), $this->uncountable(), true)) {
+            return $word;
+        }
+
+        return $number === GrammaticalNumber::Singular
+            ? $this->declineSingular($word, $case)
+            : $this->declinePlural($word, $case);
+    }
+
+    public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
+    {
+        $lower = mb_strtolower($verb);
+
+        // Регулярное спряжение поддерживается для инфинитивов на «-ть».
+        if (!str_ends_with($lower, 'ть')) {
+            return $verb;
+        }
+
+        $numberKey = $number->value;
+
+        return match ($tense) {
+            Tense::Future => self::FUTURE_TO_BE[$person->value][$numberKey] . ' ' . $lower,
+            Tense::Past => $this->pastForm($lower, $number),
+            Tense::Present => $this->presentForm($lower, $person, $numberKey),
+        };
+    }
+
+    public function pluralizeByCount(string $word, int $count): string
+    {
+        $abs = abs($count);
+        $mod100 = $abs % 100;
+        $mod10 = $abs % 10;
+
+        // 11–14 всегда требуют родительного множественного: 11 товаров.
+        if ($mod100 >= 11 && $mod100 <= 14) {
+            return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Plural);
+        }
+
+        // 1, 21, 31… — именительный единственного: 21 товар.
+        if ($mod10 === 1) {
+            return $word;
+        }
+
+        // 2–4, 22–24… — родительный единственного: 2 товара.
+        if ($mod10 >= 2 && $mod10 <= 4) {
+            return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Singular);
+        }
+
+        // 0, 5–9 — родительный множественного: 5 товаров.
+        return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Plural);
+    }
+
+    /**
+     * Просклонять слово в единственном числе по регулярной парадигме.
+     */
+    private function declineSingular(string $word, GrammaticalCase $case): string
+    {
+        // Именительный падеж (как и винительный неодушевлённых парадигм) попадает
+        // в default-ветку соответствующего склонения и возвращает исходную форму.
+        $last = mb_substr($word, -1);
+        $base = mb_substr($word, 0, -1);
+
+        // match(true) не помечается line-coverage Xdebug исполненным —
+        // ветвление по окончанию оформлено match'ем по самому символу.
+        return match ($last) {
+            'а' => $this->declineFirstHard($word, $base, $case),
+            'я' => $this->declineFirstSoft($word, $base, $case),
+            'о' => $this->declineNeuterHard($word, $base, $case),
+            'е' => $this->declineNeuterSoft($word, $base, $case),
+            'ь' => $this->declineThird($word, $base, $case),
+            'й' => $this->declineSecondSoft($word, $base, $case),
+            default => $this->declineSecondHard($word, $case),
+        };
+    }
+
+    /**
+     * 2-е склонение, твёрдый вариант (стол): Р стола, Д столу, Т столом, П столе.
+     */
+    private function declineSecondHard(string $word, GrammaticalCase $case): string
+    {
+        return match ($case) {
+            GrammaticalCase::Genitive => $word . 'а',
+            GrammaticalCase::Dative => $word . 'у',
+            GrammaticalCase::Instrumental => $word . 'ом',
+            GrammaticalCase::Prepositional => $word . 'е',
+            default => $word,
+        };
+    }
+
+    /**
+     * 2-е склонение, мягкий вариант на «-й» (герой): Р героя, Т героем.
+     */
+    private function declineSecondSoft(string $word, string $base, GrammaticalCase $case): string
+    {
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . 'я',
+            GrammaticalCase::Dative => $base . 'ю',
+            GrammaticalCase::Instrumental => $base . 'ем',
+            GrammaticalCase::Prepositional => $base . 'е',
+            default => $word,
+        };
+    }
+
+    /**
+     * 1-е склонение, твёрдый вариант (мама): Р мамы, В маму, Т мамой.
+     *
+     * После шипящих и заднеязычных в родительном пишется «и» (книга → книги),
+     * в творительном после шипящих и «ц» — «ей» (каша → кашей).
+     */
+    private function declineFirstHard(string $word, string $base, GrammaticalCase $case): string
+    {
+        $lastOfBase = mb_substr($base, -1);
+        $beforeHushing = str_contains(self::HUSHING, $lastOfBase);
+        $softInstrumental = str_contains(self::SIBILANTS_TS, $lastOfBase);
+
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . ($beforeHushing ? 'и' : 'ы'),
+            GrammaticalCase::Dative, GrammaticalCase::Prepositional => $base . 'е',
+            GrammaticalCase::Accusative => $base . 'у',
+            GrammaticalCase::Instrumental => $base . ($softInstrumental ? 'ей' : 'ой'),
+            default => $word,
+        };
+    }
+
+    /**
+     * 1-е склонение, мягкий вариант (няня, линия): Р няни, Д няне / линии.
+     */
+    private function declineFirstSoft(string $word, string $base, GrammaticalCase $case): string
+    {
+        $onIja = str_ends_with($word, 'ия');
+
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . 'и',
+            GrammaticalCase::Dative, GrammaticalCase::Prepositional => $onIja ? $base . 'и' : $base . 'е',
+            GrammaticalCase::Accusative => $base . 'ю',
+            GrammaticalCase::Instrumental => $base . 'ей',
+            default => $word,
+        };
+    }
+
+    /**
+     * Средний род, твёрдый вариант (окно): Р окна, Д окну, Т окном, П окне.
+     */
+    private function declineNeuterHard(string $word, string $base, GrammaticalCase $case): string
+    {
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . 'а',
+            GrammaticalCase::Dative => $base . 'у',
+            GrammaticalCase::Instrumental => $base . 'ом',
+            GrammaticalCase::Prepositional => $base . 'е',
+            default => $word,
+        };
+    }
+
+    /**
+     * Средний род, мягкий вариант (море, здание): Р моря, П море / здании.
+     */
+    private function declineNeuterSoft(string $word, string $base, GrammaticalCase $case): string
+    {
+        $onIje = str_ends_with($word, 'ие');
+
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . 'я',
+            GrammaticalCase::Dative => $base . 'ю',
+            GrammaticalCase::Instrumental => $base . 'ем',
+            GrammaticalCase::Prepositional => $onIje ? $base . 'и' : $word,
+            default => $word,
+        };
+    }
+
+    /**
+     * 3-е склонение (ночь): Р/Д/П ночи, Т ночью.
+     */
+    private function declineThird(string $word, string $base, GrammaticalCase $case): string
+    {
+        return match ($case) {
+            GrammaticalCase::Genitive,
+            GrammaticalCase::Dative,
+            GrammaticalCase::Prepositional => $base . 'и',
+            GrammaticalCase::Instrumental => $base . 'ью',
+            default => $word,
+        };
+    }
+
+    /**
+     * Просклонять слово во множественном числе (от формы именительного мн. ч.).
+     */
+    private function declinePlural(string $word, GrammaticalCase $case): string
+    {
+        $plural = $this->pluralize($word);
+
+        if ($case === GrammaticalCase::Nominative || $case === GrammaticalCase::Accusative) {
+            return $plural;
+        }
+
+        $last = mb_substr($word, -1);
+        $pluralBase = mb_substr($plural, 0, -1);
+        $soft = \in_array($last, ['я', 'е', 'ь', 'й'], true);
+
+        if ($case === GrammaticalCase::Genitive) {
+            return $this->genitivePlural($word, $pluralBase, $last);
+        }
+
+        // После шипящих пишутся твёрдые окончания: ночь → ночам, ножи → ножам.
+        $afterHushing = str_contains(self::SIBILANTS, mb_substr($pluralBase, -1));
+        $useSoft = $soft && !$afterHushing;
+
+        return match ($case) {
+            GrammaticalCase::Dative => $pluralBase . ($useSoft ? 'ям' : 'ам'),
+            GrammaticalCase::Instrumental => $pluralBase . ($useSoft ? 'ями' : 'ами'),
+            default => $pluralBase . ($useSoft ? 'ях' : 'ах'),
+        };
+    }
+
+    /**
+     * Родительный падеж множественного числа.
+     *
+     * Мужской род: -ов (столов) / -ев (героев) / -ей (ножей, коней);
+     * женский на «-а»: нулевое окончание с беглой гласной (сумка → сумок);
+     * средний на «-о»: нулевое окончание (окно → окон); мягкие основы: -ей.
+     */
+    private function genitivePlural(string $word, string $pluralBase, string $last): string
+    {
+        // Мужской род на согласный или «-й».
+        if (preg_match('/[бвгдзклмнпрстфхцчшщж]$/u', $word) === 1) {
+            return str_contains(self::SIBILANTS, $last) ? $word . 'ей' : $word . 'ов';
+        }
+
+        if ($last === 'й') {
+            return mb_substr($word, 0, -1) . 'ев';
+        }
+
+        if ($last === 'ь') {
+            return mb_substr($word, 0, -1) . 'ей';
+        }
+
+        if ($last === 'я' || ($last === 'е' && !str_ends_with($word, 'ие'))) {
+            return str_ends_with($word, 'ия')
+                ? mb_substr($word, 0, -1) . 'й'
+                : mb_substr($word, 0, -1) . 'ей';
+        }
+
+        if (str_ends_with($word, 'ие')) {
+            return mb_substr($word, 0, -1) . 'й';
+        }
+
+        // Женский на «-а» и средний на «-о»: нулевое окончание + беглая гласная.
+        return $this->insertFleetingVowel($pluralBase);
+    }
+
+    /**
+     * Вставить беглую гласную в основу с двумя конечными согласными:
+     * окн → окон, сумк → сумок, кресл → кресел.
+     */
+    private function insertFleetingVowel(string $base): string
+    {
+        if (preg_match('/([бвгджзклмнпрстфхцчшщ])([кнлрм])$/u', $base, $matches) !== 1) {
+            return $base;
+        }
+
+        $vowel = $matches[2] === 'к' || str_contains(self::VELARS, $matches[1]) ? 'о' : 'е';
+
+        return mb_substr($base, 0, -1) . $vowel . mb_substr($base, -1);
+    }
+
+    /**
+     * Прошедшее время: работать → работал / работали.
+     *
+     * Род в единственном числе принимается мужским (без словаря род субъекта
+     * неизвестен); лицо на форму прошедшего времени не влияет.
+     */
+    private function pastForm(string $verb, GrammaticalNumber $number): string
+    {
+        $stem = mb_substr($verb, 0, -2);
+
+        return $stem . ($number === GrammaticalNumber::Plural ? 'ли' : 'л');
+    }
+
+    /**
+     * Настоящее время: 2-е спряжение для «-ить», 1-е для остальных.
+     */
+    private function presentForm(string $verb, Person $person, string $numberKey): string
+    {
+        if (str_ends_with($verb, 'ить')) {
+            return mb_substr($verb, 0, -3) . self::SECOND_CONJUGATION[$person->value][$numberKey];
+        }
+
+        return mb_substr($verb, 0, -2) . self::FIRST_CONJUGATION[$person->value][$numberKey];
+    }
+}

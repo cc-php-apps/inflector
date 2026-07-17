@@ -24,7 +24,9 @@
         "docs": "https://gitverse.ru/cloud-castle/inflector"
     },
     "require": {
-        "php": ">=8.1"
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "cloud-castle/dictionary": ">=1.0"
     },
     "require-dev": {
         "deptrac/deptrac": "^3.0 || ^4.0",
@@ -128,6 +130,7 @@
         "cs-fix": "php-cs-fixer fix --verbose",
         "deps-audit": "composer audit",
         "deptrac": "deptrac analyse --fail-on-uncovered --report-uncovered",
+        "docs": "phpdoc run --config=phpdoc.dist.xml --target=site",
         "fix": [
             "@rector-fix",
             "@cs-fix",
@@ -178,6 +181,7 @@
         "cs-fix": "Автоисправление стиля кода",
         "deps-audit": "Проверка уязвимостей зависимостей (composer audit)",
         "deptrac": "Проверка архитектурных слоёв",
+        "docs": "Сгенерировать API-документацию (phpDocumentor) в каталог site/",
         "fix": "Автоисправления: Rector + PHP CS Fixer + PHPCBF",
         "infection": "Мутационное тестирование (алиас test:mutation)",
         "lint": "Проверка синтаксиса PHP",

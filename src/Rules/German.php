@@ -1,0 +1,147 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CloudCastle\Inflector\Rules;
+
+use CloudCastle\Inflector\GrammaticalCase;
+use CloudCastle\Inflector\GrammaticalNumber;
+use CloudCastle\Inflector\Person;
+use CloudCastle\Inflector\Tense;
+
+/**
+ * Правила инфлексии немецкого языка.
+ *
+ * Число существительных: регулярные эвристики по суффиксам (-ung/-heit/-keit →
+ * +en, -in → +nen, -e → +n, гласные заимствований → +s, по умолчанию +e) и
+ * словарь umlaut-форм (Mann → Männer, Buch → Bücher). Склонение затрагивает
+ * форму слова в родительном единственного (+s/+es у мужского и среднего рода)
+ * и дательном множественного (+n) — изменения артиклей вне области пакета.
+ * Спряжение слабых глаголов: Präsens, Präteritum (-te), Futur (werden + инфинитив).
+ */
+final class German extends AbstractRules
+{
+    /**
+     * Формы Präsens: [лицо][число] → окончание к основе.
+     */
+    private const PRESENT = [
+        1 => ['singular' => 'e', 'plural' => 'en'],
+        2 => ['singular' => 'st', 'plural' => 't'],
+        3 => ['singular' => 't', 'plural' => 'en'],
+    ];
+
+    /**
+     * Формы Präteritum: [лицо][число] → окончание к основе с «-te».
+     */
+    private const PAST = [
+        1 => ['singular' => 'te', 'plural' => 'ten'],
+        2 => ['singular' => 'test', 'plural' => 'tet'],
+        3 => ['singular' => 'te', 'plural' => 'ten'],
+    ];
+
+    /**
+     * Формы вспомогательного werden для Futur I: [лицо][число].
+     */
+    private const FUTURE_WERDEN = [
+        1 => ['singular' => 'werde', 'plural' => 'werden'],
+        2 => ['singular' => 'wirst', 'plural' => 'werdet'],
+        3 => ['singular' => 'wird', 'plural' => 'werden'],
+    ];
+
+    protected function pluralRules(): array
+    {
+        return [
+            '/(ung|heit|keit|schaft|ion|tät)$/u' => '$1en',
+            '/in$/u' => 'innen',
+            '/(e)$/u' => '$1n',
+            '/(er|el|en)$/u' => '$1',
+            '/([aiou])$/u' => '$1s',
+            '/$/' => 'e',
+        ];
+    }
+
+    protected function singularRules(): array
+    {
+        return [
+            '/innen$/u' => 'in',
+            '/(ung|heit|keit|schaft|ion|tät)en$/u' => '$1',
+            '/(e)n$/u' => '$1',
+            '/([aiou])s$/u' => '$1',
+            '/e$/u' => '',
+        ];
+    }
+
+    protected function irregular(): array
+    {
+        return [
+            'mann' => 'männer',
+            'frau' => 'frauen',
+            'kind' => 'kinder',
+            'haus' => 'häuser',
+            'buch' => 'bücher',
+            'stadt' => 'städte',
+            'land' => 'länder',
+            'apfel' => 'äpfel',
+            'mutter' => 'mütter',
+            'vater' => 'väter',
+            'bruder' => 'brüder',
+            'tochter' => 'töchter',
+            'baum' => 'bäume',
+            'hand' => 'hände',
+            'nacht' => 'nächte',
+            'wort' => 'wörter',
+            'auto' => 'autos',
+            'hotel' => 'hotels',
+        ];
+    }
+
+    protected function uncountable(): array
+    {
+        return ['geld', 'wasser', 'milch', 'obst', 'gemüse', 'wetter', 'musik', 'liebe'];
+    }
+
+    public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
+    {
+        if ($word === '') {
+            return '';
+        }
+
+        if ($number === GrammaticalNumber::Plural) {
+            $plural = $this->pluralize($word);
+
+            // Dativ Plural получает «-n», если форма ещё не оканчивается на -n/-s.
+            if ($case === GrammaticalCase::Dative && preg_match('/[ns]$/u', $plural) !== 1) {
+                return $plural . 'n';
+            }
+
+            return $plural;
+        }
+
+        // Genitiv Singular мужского/среднего рода: +es обязательно после s/ß/x/z
+        // (des Hauses), в остальных случаях допустимая краткая форма +s (des Manns).
+        if ($case === GrammaticalCase::Genitive) {
+            return $word . (preg_match('/[sßxz]$/u', $word) === 1 ? 'es' : 's');
+        }
+
+        return $word;
+    }
+
+    public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
+    {
+        $lower = mb_strtolower($verb);
+
+        // Регулярное (слабое) спряжение поддерживается для инфинитивов на «-en».
+        if (!str_ends_with($lower, 'en')) {
+            return $verb;
+        }
+
+        $stem = mb_substr($lower, 0, -2);
+        $numberKey = $number->value;
+
+        return match ($tense) {
+            Tense::Future => self::FUTURE_WERDEN[$person->value][$numberKey] . ' ' . $lower,
+            Tense::Past => $stem . self::PAST[$person->value][$numberKey],
+            Tense::Present => $stem . self::PRESENT[$person->value][$numberKey],
+        };
+    }
+}
