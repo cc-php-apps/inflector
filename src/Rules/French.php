@@ -55,6 +55,7 @@ final class French extends AbstractRules
         3 => ['singular' => 'a', 'plural' => 'ont'],
     ];
 
+    #[\Override]
     protected function pluralRules(): array
     {
         return [
@@ -65,6 +66,7 @@ final class French extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function singularRules(): array
     {
         return [
@@ -74,6 +76,7 @@ final class French extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function irregular(): array
     {
         return [
@@ -94,11 +97,13 @@ final class French extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function uncountable(): array
     {
         return ['argent', 'eau', 'lait', 'riz', 'temps', 'musique', 'amour'];
     }
 
+    #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
         $lower = mb_strtolower($verb);

@@ -75,6 +75,7 @@ abstract class AbstractRules implements LanguageRulesInterface
      */
     abstract protected function uncountable(): array;
 
+    #[\Override]
     public function pluralize(string $word): string
     {
         if ($word === '') {
@@ -89,6 +90,7 @@ abstract class AbstractRules implements LanguageRulesInterface
             ));
     }
 
+    #[\Override]
     public function singularize(string $word): string
     {
         if ($word === '') {
@@ -103,6 +105,7 @@ abstract class AbstractRules implements LanguageRulesInterface
             ));
     }
 
+    #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
         // По умолчанию падежная морфология существительных отсутствует:
@@ -110,6 +113,7 @@ abstract class AbstractRules implements LanguageRulesInterface
         return $number === GrammaticalNumber::Plural ? $this->pluralize($word) : $word;
     }
 
+    #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
         return abs($count) === 1 ? $word : $this->pluralize($word);

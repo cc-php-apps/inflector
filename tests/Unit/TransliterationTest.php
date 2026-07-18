@@ -22,6 +22,7 @@ final class TransliterationTest extends TestCase
 {
     private Inflector $inflector;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->inflector = new Inflector();
@@ -33,13 +34,21 @@ final class TransliterationTest extends TestCase
     public static function toLatinCases(): iterable
     {
         yield 'простое слово' => ['привет', 'privet'];
+
         yield 'шипящие' => ['щука', 'shchuka'];
+
         yield 'жч' => ['жучка', 'zhuchka'];
+
         yield 'ё' => ['ёж', 'yozh'];
+
         yield 'заглавные' => ['Москва', 'Moskva'];
+
         yield 'хц' => ['цех', 'tsekh'];
+
         yield 'ю я' => ['юля', 'yulya'];
+
         yield 'ъ и ь опускаются' => ['объезд день', 'obezd den'];
+
         yield 'смешанный текст' => ['тест abc 123', 'test abc 123'];
     }
 
@@ -55,11 +64,17 @@ final class TransliterationTest extends TestCase
     public static function toCyrillicCases(): iterable
     {
         yield 'простое слово' => ['privet', 'привет'];
+
         yield 'многобуквенные сначала' => ['shchuka', 'щука'];
+
         yield 'zh' => ['zhar', 'жар'];
+
         yield 'заглавные' => ['Moskva', 'Москва'];
+
         yield 'yo' => ['yozh', 'ёж'];
+
         yield 'kh' => ['kholm', 'холм'];
+
         yield 'смешанный' => ['test 123', 'тест 123'];
     }
 
@@ -89,17 +104,29 @@ final class TransliterationTest extends TestCase
     public static function detectionCases(): iterable
     {
         yield 'кириллица' => ['привет', Language::Russian];
+
         yield 'кириллица фраза' => ['стол и стул', Language::Russian];
+
         yield 'немецкий умлаут' => ['schön', Language::German];
+
         yield 'немецкий ß' => ['straße', Language::German];
+
         yield 'испанский ñ' => ['mañana', Language::Spanish];
+
         yield 'испанский á' => ['está', Language::Spanish];
+
         yield 'французский ç' => ['français', Language::French];
+
         yield 'французский циркумфлекс' => ['château', Language::French];
+
         yield 'английский по умолчанию' => ['hello', Language::English];
+
         yield 'английские стоп-слова' => ['the cat and the dog', Language::English];
+
         yield 'немецкие стоп-слова' => ['der Hund und die Katze', Language::German];
+
         yield 'французские стоп-слова' => ['le chat et le chien', Language::French];
+
         yield 'испанские стоп-слова' => ['los gatos para los perros', Language::Spanish];
     }
 

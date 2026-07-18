@@ -25,6 +25,7 @@ final class InflectorTest extends TestCase
 {
     private Inflector $inflector;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->inflector = new Inflector();
@@ -36,28 +37,51 @@ final class InflectorTest extends TestCase
     public static function pluralCases(): iterable
     {
         yield 'quiz to quizzes' => ['quiz', 'quizzes'];
+
         yield 'regular s' => ['book', 'books'];
+
         yield 'es after ch' => ['church', 'churches'];
+
         yield 'es after ss' => ['class', 'classes'];
+
         yield 'es after sh' => ['bush', 'bushes'];
+
         yield 'es after x' => ['box', 'boxes'];
+
         yield 'ies from y' => ['category', 'categories'];
+
         yield 'ys keeps' => ['day', 'days'];
+
         yield 'ves from lf' => ['wolf', 'wolves'];
+
         yield 'ves from fe' => ['knife', 'knives'];
+
         yield 'o to oes' => ['tomato', 'tomatoes'];
+
         yield 'sis to ses' => ['analysis', 'analyses'];
+
         yield 'um to a' => ['datum', 'data'];
+
         yield 'us to i' => ['octopus', 'octopi'];
+
         yield 'irregular person' => ['person', 'people'];
+
         yield 'irregular man' => ['man', 'men'];
+
         yield 'irregular child' => ['child', 'children'];
+
         yield 'irregular foot' => ['foot', 'feet'];
+
         yield 'irregular mouse' => ['mouse', 'mice'];
+
         yield 'uncountable sheep' => ['sheep', 'sheep'];
+
         yield 'uncountable fish' => ['fish', 'fish'];
+
         yield 'uncountable equipment' => ['equipment', 'equipment'];
+
         yield 'preserves case' => ['Person', 'People'];
+
         yield 'empty' => ['', ''];
     }
 
@@ -73,22 +97,39 @@ final class InflectorTest extends TestCase
     public static function singularCases(): iterable
     {
         yield 'databases to database' => ['databases', 'database'];
+
         yield 'quizzes to quiz' => ['quizzes', 'quiz'];
+
         yield 'regular s' => ['books', 'book'];
+
         yield 'es after ch' => ['churches', 'church'];
+
         yield 'ies to y' => ['categories', 'category'];
+
         yield 'ves to lf' => ['wolves', 'wolf'];
+
         yield 'ves to fe' => ['knives', 'knife'];
+
         yield 'ses to sis' => ['analyses', 'analysis'];
+
         yield 'a to um' => ['data', 'datum'];
+
         yield 'irregular people' => ['people', 'person'];
+
         yield 'irregular men' => ['men', 'man'];
+
         yield 'irregular children' => ['children', 'child'];
+
         yield 'irregular mice' => ['mice', 'mouse'];
+
         yield 'uncountable sheep' => ['sheep', 'sheep'];
+
         yield 'series stays' => ['series', 'series'];
+
         yield 'news stays' => ['news', 'news'];
+
         yield 'preserves case' => ['People', 'Person'];
+
         yield 'empty' => ['', ''];
     }
 
@@ -140,20 +181,35 @@ final class InflectorTest extends TestCase
     public static function ordinalCases(): iterable
     {
         yield '1st' => [1, '1st'];
+
         yield '2nd' => [2, '2nd'];
+
         yield '3rd' => [3, '3rd'];
+
         yield '4th' => [4, '4th'];
+
         yield '11th' => [11, '11th'];
+
         yield '12th' => [12, '12th'];
+
         yield '13th' => [13, '13th'];
+
         yield '21st' => [21, '21st'];
+
         yield '22nd' => [22, '22nd'];
+
         yield '23rd' => [23, '23rd'];
+
         yield '10th' => [10, '10th'];
+
         yield '14th' => [14, '14th'];
+
         yield '100th' => [100, '100th'];
+
         yield '101st' => [101, '101st'];
+
         yield '111th' => [111, '111th'];
+
         yield '113th' => [113, '113th'];
     }
 
@@ -243,29 +299,49 @@ final class InflectorTest extends TestCase
     {
         // Past Simple: нерегулярные глаголы
         yield 'past go' => ['go', Tense::Past, 'went'];
+
         yield 'past make' => ['make', Tense::Past, 'made'];
+
         yield 'past think' => ['think', Tense::Past, 'thought'];
+
         yield 'past put' => ['put', Tense::Past, 'put'];
+
         // Past Simple: регулярные с орфографией
         yield 'past work' => ['work', Tense::Past, 'worked'];
+
         yield 'past love (e→d)' => ['love', Tense::Past, 'loved'];
+
         yield 'past try (y→ied)' => ['try', Tense::Past, 'tried'];
+
         yield 'past play (гласная+y)' => ['play', Tense::Past, 'played'];
+
         yield 'past stop (удвоение)' => ['stop', Tense::Past, 'stopped'];
+
         yield 'past plan (удвоение)' => ['plan', Tense::Past, 'planned'];
+
         yield 'past visit (без удвоения, длинный)' => ['visit', Tense::Past, 'visited'];
+
         // Present Simple: 3-е лицо ед. ч.
         yield 'present walk' => ['walk', Tense::Present, 'walks'];
+
         yield 'present watch' => ['watch', Tense::Present, 'watches'];
+
         yield 'present pass' => ['pass', Tense::Present, 'passes'];
+
         yield 'present fly (y→ies)' => ['fly', Tense::Present, 'flies'];
+
         yield 'present go (o→oes)' => ['go', Tense::Present, 'goes'];
+
         yield 'present have' => ['have', Tense::Present, 'has'];
+
         // «s» и «y» в середине слова не должны срабатывать (якорь $)
         yield 'present visit (s в середине)' => ['visit', Tense::Present, 'visits'];
+
         yield 'present systemize (y в середине)' => ['systemize', Tense::Present, 'systemizes'];
+
         // Future Simple
         yield 'future work' => ['work', Tense::Future, 'will work'];
+
         yield 'future be' => ['be', Tense::Future, 'will be'];
     }
 

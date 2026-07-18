@@ -5,6 +5,7 @@ parameters:
         - tests
     excludePaths:
         - tests/Fixtures/*
+        - tests/Fuzz/*
     tmpDir: var/cache/phpstan
     treatPhpDocTypesAsCertain: true
     checkTooWideReturnTypesInProtectedAndPublicMethods: true

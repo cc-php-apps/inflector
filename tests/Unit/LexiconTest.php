@@ -37,9 +37,13 @@ final class LexiconTest extends TestCase
     public static function dictionaryCases(): iterable
     {
         yield 'человек ins:pl' => ['человек', GrammaticalCase::Instrumental, GrammaticalNumber::Plural, 'людьми'];
+
         yield 'человек gen:pl' => ['человек', GrammaticalCase::Genitive, GrammaticalNumber::Plural, 'людей'];
+
         yield 'время gen:sg' => ['время', GrammaticalCase::Genitive, GrammaticalNumber::Singular, 'времени'];
+
         yield 'дочь ins:pl' => ['дочь', GrammaticalCase::Instrumental, GrammaticalNumber::Plural, 'дочерьми'];
+
         yield 'путь dat:sg' => ['путь', GrammaticalCase::Dative, GrammaticalNumber::Singular, 'пути'];
     }
 
@@ -67,28 +71,50 @@ final class LexiconTest extends TestCase
     public static function countForms(): iterable
     {
         yield '1 человек' => ['человек', 1, 'человек'];
+
         yield '2 человека' => ['человек', 2, 'человека'];
+
         yield '5 человек (cnt)' => ['человек', 5, 'человек'];
+
         yield '11 человек' => ['человек', 11, 'человек'];
+
         yield '21 человек' => ['человек', 21, 'человек'];
+
         yield '3 года' => ['год', 3, 'года'];
+
         yield '5 лет' => ['год', 5, 'лет'];
+
         yield '100 лет' => ['год', 100, 'лет'];
+
         yield '2 ребёнка' => ['ребёнок', 2, 'ребёнка'];
+
         yield '7 детей' => ['ребёнок', 7, 'детей'];
+
         yield '4 человека' => ['человек', 4, 'человека'];
+
         yield '10 человек' => ['человек', 10, 'человек'];
+
         yield '12 человек' => ['человек', 12, 'человек'];
+
         yield '14 человек' => ['человек', 14, 'человек'];
+
         yield '15 человек' => ['человек', 15, 'человек'];
+
         yield '20 человек' => ['человек', 20, 'человек'];
+
         yield '22 человека' => ['человек', 22, 'человека'];
+
         yield '24 человека' => ['человек', 24, 'человека'];
+
         yield '25 человек' => ['человек', 25, 'человек'];
+
         yield '111 человек' => ['человек', 111, 'человек'];
+
         // 411: mod 100 = 11 (исключение 11–14), а mod 99 = 15 — ловит порчу делителя
         yield '411 человек' => ['человек', 411, 'человек'];
+
         yield '-5 человек' => ['человек', -5, 'человек'];
+
         yield '0 человек' => ['человек', 0, 'человек'];
     }
 

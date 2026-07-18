@@ -71,6 +71,7 @@ final class Russian extends AbstractRules
         3 => ['singular' => 'будет', 'plural' => 'будут'],
     ];
 
+    #[\Override]
     protected function pluralRules(): array
     {
         return [
@@ -89,6 +90,7 @@ final class Russian extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function singularRules(): array
     {
         return [
@@ -105,6 +107,7 @@ final class Russian extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function irregular(): array
     {
         return [
@@ -142,6 +145,7 @@ final class Russian extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function uncountable(): array
     {
         // Несклоняемые заимствования: не изменяются ни по числу, ни по падежу.
@@ -151,6 +155,7 @@ final class Russian extends AbstractRules
         ];
     }
 
+    #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
         if ($word === '' || \in_array(mb_strtolower($word), $this->uncountable(), true)) {
@@ -162,6 +167,7 @@ final class Russian extends AbstractRules
             : $this->declinePlural($word, $case);
     }
 
+    #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
         $lower = mb_strtolower($verb);
@@ -180,6 +186,7 @@ final class Russian extends AbstractRules
         };
     }
 
+    #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
         $abs = abs($count);

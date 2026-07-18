@@ -48,6 +48,7 @@ final class German extends AbstractRules
         3 => ['singular' => 'wird', 'plural' => 'werden'],
     ];
 
+    #[\Override]
     protected function pluralRules(): array
     {
         return [
@@ -60,6 +61,7 @@ final class German extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function singularRules(): array
     {
         return [
@@ -71,6 +73,7 @@ final class German extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function irregular(): array
     {
         return [
@@ -95,11 +98,13 @@ final class German extends AbstractRules
         ];
     }
 
+    #[\Override]
     protected function uncountable(): array
     {
         return ['geld', 'wasser', 'milch', 'obst', 'gemüse', 'wetter', 'musik', 'liebe'];
     }
 
+    #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
         if ($word === '') {
@@ -126,6 +131,7 @@ final class German extends AbstractRules
         return $word;
     }
 
+    #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
         $lower = mb_strtolower($verb);

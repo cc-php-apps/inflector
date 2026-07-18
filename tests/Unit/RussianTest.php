@@ -26,6 +26,7 @@ final class RussianTest extends TestCase
 {
     private Inflector $inflector;
 
+    #[\Override]
     protected function setUp(): void
     {
         $this->inflector = new Inflector(Language::Russian);
@@ -37,23 +38,41 @@ final class RussianTest extends TestCase
     public static function pluralCases(): iterable
     {
         yield 'м.р. твёрдый' => ['стол', 'столы'];
+
         yield 'м.р. заднеязычный' => ['жук', 'жуки'];
+
         yield 'ж.р. -а' => ['мама', 'мамы'];
+
         yield 'ж.р. после г' => ['книга', 'книги'];
+
         yield 'ж.р. -я' => ['няня', 'няни'];
+
         yield '-ия' => ['линия', 'линии'];
+
         yield 'м.р. -й' => ['герой', 'герои'];
+
         yield '-ь' => ['ночь', 'ночи'];
+
         yield 'ср.р. -о' => ['окно', 'окна'];
+
         yield 'ср.р. -е' => ['море', 'моря'];
+
         yield '-ие' => ['здание', 'здания'];
+
         yield 'нерегулярное человек' => ['человек', 'люди'];
+
         yield 'нерегулярное друг' => ['друг', 'друзья'];
+
         yield 'нерегулярное время' => ['время', 'времена'];
+
         yield 'несклоняемое кофе' => ['кофе', 'кофе'];
+
         yield 'несклоняемое метро' => ['метро', 'метро'];
+
         yield 'регистр' => ['Человек', 'Люди'];
+
         yield '-це' => ['сердце', 'сердца'];
+
         yield '-ий' => ['гений', 'гении'];
     }
 
@@ -69,13 +88,21 @@ final class RussianTest extends TestCase
     public static function singularCases(): iterable
     {
         yield 'столы' => ['столы', 'стол'];
+
         yield 'книги' => ['книги', 'книга'];
+
         yield 'линии' => ['линии', 'линия'];
+
         yield 'ночи' => ['ночи', 'ночь'];
+
         yield 'окна' => ['окна', 'окно'];
+
         yield 'моря' => ['моря', 'море'];
+
         yield 'люди' => ['люди', 'человек'];
+
         yield 'статьи' => ['статьи', 'статья'];
+
         yield 'герои' => ['герои', 'герой'];
     }
 
@@ -92,53 +119,96 @@ final class RussianTest extends TestCase
     {
         // 2-е склонение (стол)
         yield 'стол Р' => ['стол', GrammaticalCase::Genitive, 'стола'];
+
         yield 'стол Д' => ['стол', GrammaticalCase::Dative, 'столу'];
+
         yield 'стол В' => ['стол', GrammaticalCase::Accusative, 'стол'];
+
         yield 'стол Т' => ['стол', GrammaticalCase::Instrumental, 'столом'];
+
         yield 'стол П' => ['стол', GrammaticalCase::Prepositional, 'столе'];
+
         yield 'стол И' => ['стол', GrammaticalCase::Nominative, 'стол'];
+
         // -й (герой)
         yield 'герой Р' => ['герой', GrammaticalCase::Genitive, 'героя'];
+
         yield 'герой Д' => ['герой', GrammaticalCase::Dative, 'герою'];
+
         yield 'герой В' => ['герой', GrammaticalCase::Accusative, 'герой'];
+
         yield 'герой Т' => ['герой', GrammaticalCase::Instrumental, 'героем'];
+
         yield 'герой П' => ['герой', GrammaticalCase::Prepositional, 'герое'];
+
         // 1-е склонение (мама, книга, каша)
         yield 'мама Р' => ['мама', GrammaticalCase::Genitive, 'мамы'];
+
         yield 'мама Д' => ['мама', GrammaticalCase::Dative, 'маме'];
+
         yield 'мама В' => ['мама', GrammaticalCase::Accusative, 'маму'];
+
         yield 'мама И' => ['мама', GrammaticalCase::Nominative, 'мама'];
+
         yield 'мама Т' => ['мама', GrammaticalCase::Instrumental, 'мамой'];
+
         yield 'мама П' => ['мама', GrammaticalCase::Prepositional, 'маме'];
+
         yield 'книга Р (и после г)' => ['книга', GrammaticalCase::Genitive, 'книги'];
+
         yield 'каша Т (ей после ш)' => ['каша', GrammaticalCase::Instrumental, 'кашей'];
+
         // -я/-ия (няня, линия)
         yield 'няня Р' => ['няня', GrammaticalCase::Genitive, 'няни'];
+
         yield 'няня Д' => ['няня', GrammaticalCase::Dative, 'няне'];
+
         yield 'няня В' => ['няня', GrammaticalCase::Accusative, 'няню'];
+
         yield 'няня И' => ['няня', GrammaticalCase::Nominative, 'няня'];
+
         yield 'няня Т' => ['няня', GrammaticalCase::Instrumental, 'няней'];
+
         yield 'няня П' => ['няня', GrammaticalCase::Prepositional, 'няне'];
+
         yield 'линия Д (ии)' => ['линия', GrammaticalCase::Dative, 'линии'];
+
         yield 'линия П (ии)' => ['линия', GrammaticalCase::Prepositional, 'линии'];
+
         // средний род (окно, море, здание)
         yield 'окно Р' => ['окно', GrammaticalCase::Genitive, 'окна'];
+
         yield 'окно Д' => ['окно', GrammaticalCase::Dative, 'окну'];
+
         yield 'окно В' => ['окно', GrammaticalCase::Accusative, 'окно'];
+
         yield 'окно Т' => ['окно', GrammaticalCase::Instrumental, 'окном'];
+
         yield 'окно П' => ['окно', GrammaticalCase::Prepositional, 'окне'];
+
         yield 'море Р' => ['море', GrammaticalCase::Genitive, 'моря'];
+
         yield 'море Д' => ['море', GrammaticalCase::Dative, 'морю'];
+
         yield 'море В' => ['море', GrammaticalCase::Accusative, 'море'];
+
         yield 'море Т' => ['море', GrammaticalCase::Instrumental, 'морем'];
+
         yield 'море П' => ['море', GrammaticalCase::Prepositional, 'море'];
+
         yield 'здание П (ии)' => ['здание', GrammaticalCase::Prepositional, 'здании'];
+
         // 3-е склонение (ночь)
         yield 'ночь Р' => ['ночь', GrammaticalCase::Genitive, 'ночи'];
+
         yield 'ночь Д' => ['ночь', GrammaticalCase::Dative, 'ночи'];
+
         yield 'ночь В' => ['ночь', GrammaticalCase::Accusative, 'ночь'];
+
         yield 'ночь Т' => ['ночь', GrammaticalCase::Instrumental, 'ночью'];
+
         yield 'ночь П' => ['ночь', GrammaticalCase::Prepositional, 'ночи'];
+
         // несклоняемое
         yield 'кофе Р' => ['кофе', GrammaticalCase::Genitive, 'кофе'];
     }
@@ -155,23 +225,41 @@ final class RussianTest extends TestCase
     public static function pluralDeclensionCases(): iterable
     {
         yield 'столы И' => ['стол', GrammaticalCase::Nominative, 'столы'];
+
         yield 'столы Р' => ['стол', GrammaticalCase::Genitive, 'столов'];
+
         yield 'столы Д' => ['стол', GrammaticalCase::Dative, 'столам'];
+
         yield 'столы В' => ['стол', GrammaticalCase::Accusative, 'столы'];
+
         yield 'столы Т' => ['стол', GrammaticalCase::Instrumental, 'столами'];
+
         yield 'столы П' => ['стол', GrammaticalCase::Prepositional, 'столах'];
+
         yield 'ножи Р (ей после ж)' => ['нож', GrammaticalCase::Genitive, 'ножей'];
+
         yield 'герои Р (ев)' => ['герой', GrammaticalCase::Genitive, 'героев'];
+
         yield 'ночи Р (ей)' => ['ночь', GrammaticalCase::Genitive, 'ночей'];
+
         yield 'ночи Д (ам после ч)' => ['ночь', GrammaticalCase::Dative, 'ночам'];
+
         yield 'мамы Р (нулевое)' => ['мама', GrammaticalCase::Genitive, 'мам'];
+
         yield 'сумки Р (беглая о)' => ['сумка', GrammaticalCase::Genitive, 'сумок'];
+
         yield 'окна Р (беглая о)' => ['окно', GrammaticalCase::Genitive, 'окон'];
+
         yield 'кресла Р (беглая е)' => ['кресло', GrammaticalCase::Genitive, 'кресел'];
+
         yield 'моря Р (ей)' => ['море', GrammaticalCase::Genitive, 'морей'];
+
         yield 'моря Д (ям)' => ['море', GrammaticalCase::Dative, 'морям'];
+
         yield 'линии Р (й)' => ['линия', GrammaticalCase::Genitive, 'линий'];
+
         yield 'здания Р (й)' => ['здание', GrammaticalCase::Genitive, 'зданий'];
+
         yield 'няни Т (ями)' => ['няня', GrammaticalCase::Instrumental, 'нянями'];
     }
 
@@ -187,18 +275,31 @@ final class RussianTest extends TestCase
     public static function countCases(): iterable
     {
         yield '1 товар' => [1, 'товар'];
+
         yield '2 товара' => [2, 'товара'];
+
         yield '4 товара' => [4, 'товара'];
+
         yield '5 товаров' => [5, 'товаров'];
+
         yield '11 товаров' => [11, 'товаров'];
+
         yield '14 товаров' => [14, 'товаров'];
+
         yield '21 товар' => [21, 'товар'];
+
         yield '22 товара' => [22, 'товара'];
+
         yield '25 товаров' => [25, 'товаров'];
+
         yield '100 товаров' => [100, 'товаров'];
+
         yield '101 товар' => [101, 'товар'];
+
         yield '111 товаров' => [111, 'товаров'];
+
         yield '0 товаров' => [0, 'товаров'];
+
         // 1211 % 100 = 11 → родительный множественного (граница % 100)
         yield '1211 товаров' => [1211, 'товаров'];
     }

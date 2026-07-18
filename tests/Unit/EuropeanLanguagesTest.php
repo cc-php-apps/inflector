@@ -35,38 +35,69 @@ final class EuropeanLanguagesTest extends TestCase
     {
         // Немецкий
         yield 'de -ung' => [Language::German, 'Zeitung', 'Zeitungen'];
+
         yield 'de -heit' => [Language::German, 'Freiheit', 'Freiheiten'];
+
         yield 'de -in' => [Language::German, 'Lehrerin', 'Lehrerinnen'];
+
         yield 'de -e' => [Language::German, 'Blume', 'Blumen'];
+
         yield 'de -er неизменное' => [Language::German, 'Lehrer', 'Lehrer'];
+
         yield 'de заимствование -o' => [Language::German, 'Auto', 'Autos'];
+
         yield 'de умлаут Mann' => [Language::German, 'Mann', 'Männer'];
+
         yield 'de умлаут Buch' => [Language::German, 'Buch', 'Bücher'];
+
         yield 'de по умолчанию +e' => [Language::German, 'Tag', 'Tage'];
+
         yield 'de неисчисляемое' => [Language::German, 'Wasser', 'Wasser'];
+
         // Французский
         yield 'fr обычное +s' => [Language::French, 'maison', 'maisons'];
+
         yield 'fr -eau +x' => [Language::French, 'château', 'châteaux'];
+
         yield 'fr -al → -aux' => [Language::French, 'journal', 'journaux'];
+
         yield 'fr -s неизменное' => [Language::French, 'bras', 'bras'];
+
         yield 'fr нерегулярное œil' => [Language::French, 'œil', 'yeux'];
+
         yield 'fr нерегулярное oeil (без лигатуры)' => [Language::French, 'oeil', 'yeux'];
+
         yield 'es нерегулярное el' => [Language::Spanish, 'el', 'los'];
+
         yield 'fr исключение festival' => [Language::French, 'festival', 'festivals'];
+
         yield 'fr -ou (bijou)' => [Language::French, 'bijou', 'bijoux'];
+
         yield 'fr -eu +x' => [Language::French, 'jeu', 'jeux'];
+
         yield 'fr -au +x' => [Language::French, 'tuyau', 'tuyaux'];
+
         yield 'fr неисчисляемое' => [Language::French, 'argent', 'argent'];
+
         // Испанский
         yield 'es гласная +s' => [Language::Spanish, 'casa', 'casas'];
+
         yield 'es -z → -ces' => [Language::Spanish, 'luz', 'luces'];
+
         yield 'es согласная +es' => [Language::Spanish, 'ciudad', 'ciudades'];
+
         yield 'es ударная í +es' => [Language::Spanish, 'rubí', 'rubíes'];
+
         yield 'es ударная ú +es' => [Language::Spanish, 'tabú', 'tabúes'];
+
         yield 'es -is неизменное' => [Language::Spanish, 'dosis', 'dosis'];
+
         yield 'es lunes неизменное' => [Language::Spanish, 'lunes', 'lunes'];
+
         yield 'es análisis неизменное' => [Language::Spanish, 'análisis', 'análisis'];
+
         yield 'es неисчисляемое' => [Language::Spanish, 'dinero', 'dinero'];
+
         // Немецкий: неисчисляемое с заглавной
         yield 'de Geld неизменное' => [Language::German, 'Geld', 'Geld'];
     }
@@ -83,15 +114,25 @@ final class EuropeanLanguagesTest extends TestCase
     public static function singularCases(): iterable
     {
         yield 'de -ungen' => [Language::German, 'Zeitungen', 'Zeitung'];
+
         yield 'de -innen' => [Language::German, 'Lehrerinnen', 'Lehrerin'];
+
         yield 'de Männer' => [Language::German, 'Männer', 'Mann'];
+
         yield 'de Autos' => [Language::German, 'Autos', 'Auto'];
+
         yield 'fr châteaux' => [Language::French, 'châteaux', 'château'];
+
         yield 'fr journaux' => [Language::French, 'journaux', 'journal'];
+
         yield 'fr maisons' => [Language::French, 'maisons', 'maison'];
+
         yield 'fr yeux' => [Language::French, 'yeux', 'œil'];
+
         yield 'es luces' => [Language::Spanish, 'luces', 'luz'];
+
         yield 'es ciudades' => [Language::Spanish, 'ciudades', 'ciudad'];
+
         yield 'es casas' => [Language::Spanish, 'casas', 'casa'];
     }
 
