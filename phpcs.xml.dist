@@ -5,6 +5,7 @@
     <file>src</file>
     <file>tests</file>
     <exclude-pattern>*/tests/Fixtures/*</exclude-pattern>
+    <exclude-pattern>*/tests/Fuzz/*</exclude-pattern>
 
     <arg name="basepath" value="."/>
     <arg name="colors"/>
