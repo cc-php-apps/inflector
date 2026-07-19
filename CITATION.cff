@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Если вы используете это ПО, сошлитесь на него, пожалуйста, так."
+title: "CloudCastle Inflector"
+abstract: >-
+  Многоязычный инфлектор для PHP 8.1+: множественное/единственное число,
+  преобразования регистра, порядковые числительные, slugify с транслитерацией и
+  грамматические падежи для нескольких языков при нулевых внешних зависимостях.
+type: software
+authors:
+  - name: "CloudCastle"
+    email: alex-4-17@yandex.ru
+    website: "https://gitverse.ru/cloud-castle"
+license: MIT
+repository-code: "https://gitverse.ru/cloud-castle/inflector"
+url: "https://packagist.org/packages/cloud-castle/inflector"
+keywords:
+  - php
+  - inflector
+  - pluralization
+  - slugify
+  - transliteration
