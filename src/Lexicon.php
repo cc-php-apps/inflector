@@ -34,6 +34,13 @@ final class Lexicon
 
     /**
      * Падежная форма слова из словаря либо null (слово регулярное).
+     *
+     * @param Language $language язык словаря
+     * @param string $word слово в начальной форме
+     * @param GrammaticalCase $case падеж
+     * @param GrammaticalNumber $number число (единственное или множественное)
+     *
+     * @return string|null форма из словаря либо null, если слово регулярное
      */
     public static function caseForm(
         Language $language,
@@ -49,6 +56,11 @@ final class Lexicon
 
     /**
      * Множественное число из словаря либо null.
+     *
+     * @param Language $language язык словаря
+     * @param string $word слово в начальной форме
+     *
+     * @return string|null форма множественного числа либо null
      */
     public static function pluralForm(Language $language, string $word): ?string
     {
@@ -57,6 +69,11 @@ final class Lexicon
 
     /**
      * Единственное число из словаря либо null.
+     *
+     * @param Language $language язык словаря
+     * @param string $word слово во множественном числе
+     *
+     * @return string|null форма единственного числа либо null
      */
     public static function singularForm(Language $language, string $word): ?string
     {
@@ -68,6 +85,11 @@ final class Lexicon
      *
      * Ключ `cnt` (особые счётные формы: «пять человек») приоритетнее
      * родительного множественного.
+     *
+     * @param Language $language язык словаря
+     * @param string $word слово в начальной форме
+     *
+     * @return string|null счётная форма либо null
      */
     public static function countForm(Language $language, string $word): ?string
     {
@@ -78,6 +100,11 @@ final class Lexicon
 
     /**
      * Род существительного из словаря либо null.
+     *
+     * @param Language $language язык словаря
+     * @param string $word слово в любой словоформе
+     *
+     * @return Gender|null род слова либо null, если слова нет в словаре
      */
     public static function nounGender(Language $language, string $word): ?Gender
     {
@@ -86,6 +113,11 @@ final class Lexicon
 
     /**
      * Пол по личному имени (в любой словоформе) либо null.
+     *
+     * @param Language $language язык словаря
+     * @param string $name личное имя в любой словоформе
+     *
+     * @return Gender|null пол по имени либо null, если имени нет в словаре
      */
     public static function nameGender(Language $language, string $name): ?Gender
     {
@@ -94,6 +126,12 @@ final class Lexicon
 
     /**
      * Падежная форма личного имени из словаря либо null.
+     *
+     * @param Language $language язык словаря
+     * @param string $name личное имя (в любой словоформе)
+     * @param GrammaticalCase $case падеж
+     *
+     * @return string|null форма имени в указанном падеже либо null
      */
     public static function nameCaseForm(Language $language, string $name, GrammaticalCase $case): ?string
     {
@@ -117,6 +155,15 @@ final class Lexicon
      *
      * Прошедшее время русского выбирается по роду («шёл/шла/шло»);
      * прочие времена — по лицу и числу.
+     *
+     * @param Language $language язык словаря
+     * @param string $verb глагол в инфинитиве
+     * @param Tense $tense время
+     * @param Person $person лицо
+     * @param GrammaticalNumber $number число (единственное или множественное)
+     * @param Gender|null $gender род (для прошедшего времени) либо null
+     *
+     * @return string|null форма глагола либо null, если глагол регулярный или словаря нет
      */
     public static function verbForm(
         Language $language,

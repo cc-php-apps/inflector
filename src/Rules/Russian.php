@@ -85,6 +85,9 @@ final class Russian extends AbstractRules
         3 => ['singular' => 'будет', 'plural' => 'будут'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pluralRules(): array
     {
@@ -104,6 +107,9 @@ final class Russian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function singularRules(): array
     {
@@ -121,6 +127,9 @@ final class Russian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function irregular(): array
     {
@@ -159,6 +168,9 @@ final class Russian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function uncountable(): array
     {
@@ -169,6 +181,9 @@ final class Russian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
@@ -181,6 +196,9 @@ final class Russian extends AbstractRules
             : $this->declinePlural($word, $case);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
@@ -200,6 +218,9 @@ final class Russian extends AbstractRules
         };
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {

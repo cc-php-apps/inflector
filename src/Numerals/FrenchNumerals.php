@@ -21,12 +21,18 @@ final class FrenchNumerals extends AbstractNumerals
     /** Крупные масштабы (с индексом триады): million, milliard. */
     private const BIG_SCALES = [2 => 'million', 3 => 'milliard'];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'moins';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -36,6 +42,9 @@ final class FrenchNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -45,6 +54,9 @@ final class FrenchNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -53,24 +65,36 @@ final class FrenchNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
         return [];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'zéro';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'virgule';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function group(int $value): string
     {
@@ -93,6 +117,9 @@ final class FrenchNumerals extends AbstractNumerals
         return implode(' ', $parts);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function belowHundred(int $value): string
     {
@@ -142,6 +169,9 @@ final class FrenchNumerals extends AbstractNumerals
         return $tens . '-' . ($this->units()[$units] ?? '');
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function groupBeforeScale(int $group, int $index): string
     {
@@ -154,6 +184,9 @@ final class FrenchNumerals extends AbstractNumerals
         return $this->group($group);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -166,6 +199,9 @@ final class FrenchNumerals extends AbstractNumerals
         return $word === '' ? '' : $word . (PluralRules::index('fr', $groupValue) === 0 ? '' : 's');
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {
@@ -176,6 +212,9 @@ final class FrenchNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function parseInteger(array $tokens): int
     {

@@ -22,6 +22,9 @@ use CloudCastle\Inflector\Tense;
  */
 final class Bulgarian extends AbstractRules
 {
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pluralRules(): array
     {
@@ -33,6 +36,9 @@ final class Bulgarian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function singularRules(): array
     {
@@ -44,6 +50,9 @@ final class Bulgarian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function irregular(): array
     {
@@ -61,12 +70,18 @@ final class Bulgarian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function uncountable(): array
     {
         return ['мляко', 'ориз', 'захар', 'сол', 'музика', 'любов', 'време', 'злато'];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
@@ -74,6 +89,9 @@ final class Bulgarian extends AbstractRules
         return PluralRules::index('bg', $count) === 0 ? $word : $this->pluralize($word);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {

@@ -23,12 +23,18 @@ final class EnglishNumerals extends AbstractNumerals
     /** Слова масштабов (индекс триады → слово). */
     private const SCALE_WORDS = [1 => 'thousand', 2 => 'million', 3 => 'billion', 4 => 'trillion'];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'minus';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -38,6 +44,9 @@ final class EnglishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -47,6 +56,9 @@ final class EnglishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -56,6 +68,9 @@ final class EnglishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
@@ -65,18 +80,27 @@ final class EnglishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'zero';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'point';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -85,12 +109,18 @@ final class EnglishNumerals extends AbstractNumerals
         return self::SCALE_WORDS[$index] ?? '';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {
         return self::SCALE_MULTIPLIERS;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundredMarkers(): array
     {
@@ -98,6 +128,9 @@ final class EnglishNumerals extends AbstractNumerals
         return ['hundred' => 100];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function negativeWords(): array
     {

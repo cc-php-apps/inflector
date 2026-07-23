@@ -40,6 +40,9 @@ final class Romanian extends AbstractRules
         3 => ['singular' => 'a', 'plural' => 'au'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pluralRules(): array
     {
@@ -50,6 +53,9 @@ final class Romanian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function singularRules(): array
     {
@@ -60,6 +66,9 @@ final class Romanian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function irregular(): array
     {
@@ -77,12 +86,18 @@ final class Romanian extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function uncountable(): array
     {
         return ['lapte', 'orez', 'zahăr', 'sare', 'aur', 'miere', 'muzică', 'iubire'];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
@@ -91,6 +106,9 @@ final class Romanian extends AbstractRules
         return PluralRules::index('ro', $count) === 0 ? $word : $this->pluralize($word);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {

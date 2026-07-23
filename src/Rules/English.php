@@ -33,6 +33,9 @@ final class English extends AbstractRules
         'send' => 'sent', 'build' => 'built', 'speak' => 'spoke', 'pay' => 'paid', 'grow' => 'grew',
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pluralRules(): array
     {
@@ -61,6 +64,9 @@ final class English extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function singularRules(): array
     {
@@ -95,6 +101,9 @@ final class English extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function irregular(): array
     {
@@ -122,6 +131,9 @@ final class English extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function uncountable(): array
     {
@@ -133,6 +145,9 @@ final class English extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
@@ -146,6 +161,9 @@ final class English extends AbstractRules
         };
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {

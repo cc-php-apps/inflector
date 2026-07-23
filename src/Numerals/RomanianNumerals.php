@@ -26,12 +26,18 @@ final class RomanianNumerals extends AbstractNumerals
         4 => ['trilion', 'trilioane'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'minus';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -41,6 +47,9 @@ final class RomanianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -51,6 +60,9 @@ final class RomanianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -60,6 +72,9 @@ final class RomanianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
@@ -70,24 +85,36 @@ final class RomanianNumerals extends AbstractNumerals
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'zero';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'virgulă';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function joinTensUnits(string $tens, string $units): string
     {
         return $tens . ' și ' . $units;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function groupBeforeScale(int $group, int $index): string
     {
@@ -102,6 +129,9 @@ final class RomanianNumerals extends AbstractNumerals
         return $this->group($group);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -110,6 +140,9 @@ final class RomanianNumerals extends AbstractNumerals
         return $forms === null ? '' : $forms[PluralRules::index('ro', $groupValue) === 0 ? 0 : 1];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {
@@ -124,12 +157,18 @@ final class RomanianNumerals extends AbstractNumerals
         return $map;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function valueMap(): array
     {
         return parent::valueMap() + ['două' => 2];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundredMarkers(): array
     {

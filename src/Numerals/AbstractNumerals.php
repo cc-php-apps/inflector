@@ -69,14 +69,21 @@ abstract class AbstractNumerals implements NumeralsInterface
 
     /**
      * Слово «ноль».
+     *
+     * @return string слово «ноль» на языке стратегии
      */
     abstract protected function zero(): string;
 
     /**
      * Слово-разделитель дробной части («point», «целых»…).
+     *
+     * @return string слово-разделитель целой и дробной частей
      */
     abstract protected function pointWord(): string;
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function integer(string $digits): string
     {
@@ -104,6 +111,9 @@ abstract class AbstractNumerals implements NumeralsInterface
         return $this->finalizeInteger(array_filter($words, static fn (string $w): bool => $w !== ''));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function fraction(string $integerDigits, string $fractionDigits): string
     {
@@ -118,6 +128,9 @@ abstract class AbstractNumerals implements NumeralsInterface
         return $this->integer($integerDigits) . ' ' . $this->pointWord() . ' ' . implode(' ', $spoken);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function parse(string $words): string
     {

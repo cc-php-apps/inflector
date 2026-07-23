@@ -25,12 +25,18 @@ final class PolishNumerals extends AbstractNumerals
         4 => ['bilion', 'biliony', 'bilionów'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'minus';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -40,6 +46,9 @@ final class PolishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -50,6 +59,9 @@ final class PolishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -59,6 +71,9 @@ final class PolishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
@@ -69,24 +84,36 @@ final class PolishNumerals extends AbstractNumerals
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'zero';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'przecinek';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function joinTensUnits(string $tens, string $units): string
     {
         return $tens . ' ' . $units;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function groupBeforeScale(int $group, int $index): string
     {
@@ -98,6 +125,9 @@ final class PolishNumerals extends AbstractNumerals
         return $this->group($group);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -106,6 +136,9 @@ final class PolishNumerals extends AbstractNumerals
         return $forms === null ? '' : $forms[PluralRules::index('pl', $groupValue)];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {

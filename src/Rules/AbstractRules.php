@@ -75,6 +75,9 @@ abstract class AbstractRules implements LanguageRulesInterface
      */
     abstract protected function uncountable(): array;
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralize(string $word): string
     {
@@ -93,6 +96,9 @@ abstract class AbstractRules implements LanguageRulesInterface
         return $this->pluralCache[$word];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function singularize(string $word): string
     {
@@ -111,6 +117,9 @@ abstract class AbstractRules implements LanguageRulesInterface
         return $this->singularCache[$word];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
@@ -119,6 +128,9 @@ abstract class AbstractRules implements LanguageRulesInterface
         return $number === GrammaticalNumber::Plural ? $this->pluralize($word) : $word;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {

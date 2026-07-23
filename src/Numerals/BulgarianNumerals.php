@@ -29,12 +29,18 @@ final class BulgarianNumerals extends AbstractNumerals
         4 => ['трилион', 'трилиона'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'минус';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -44,6 +50,9 @@ final class BulgarianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -54,6 +63,9 @@ final class BulgarianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -63,6 +75,9 @@ final class BulgarianNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
@@ -73,18 +88,27 @@ final class BulgarianNumerals extends AbstractNumerals
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'нула';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'запетая';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function groupBeforeScale(int $group, int $index): string
     {
@@ -97,6 +121,9 @@ final class BulgarianNumerals extends AbstractNumerals
         return $this->buildGroup($group, $index >= 2);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -105,6 +132,9 @@ final class BulgarianNumerals extends AbstractNumerals
         return $forms === null ? '' : $forms[PluralRules::index('bg', $groupValue)];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {
@@ -119,6 +149,9 @@ final class BulgarianNumerals extends AbstractNumerals
         return $map;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function valueMap(): array
     {

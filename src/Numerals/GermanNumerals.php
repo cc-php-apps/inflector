@@ -46,12 +46,18 @@ final class GermanNumerals implements NumeralsInterface
         4 => ['Billion', 'Billionen'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'minus';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function integer(string $digits): string
     {
@@ -83,6 +89,9 @@ final class GermanNumerals implements NumeralsInterface
         return implode(' ', $parts);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function fraction(string $integerDigits, string $fractionDigits): string
     {
@@ -94,6 +103,9 @@ final class GermanNumerals implements NumeralsInterface
         return $this->integer($integerDigits) . ' Komma ' . implode(' ', $spoken);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function parse(string $words): string
     {

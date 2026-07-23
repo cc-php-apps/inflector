@@ -24,12 +24,18 @@ final class SpanishNumerals extends AbstractNumerals
         27 => 'veintisiete', 28 => 'veintiocho', 29 => 'veintinueve',
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
         return 'menos';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function units(): array
     {
@@ -39,6 +45,9 @@ final class SpanishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function teens(): array
     {
@@ -48,6 +57,9 @@ final class SpanishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function tensWords(): array
     {
@@ -60,6 +72,9 @@ final class SpanishNumerals extends AbstractNumerals
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function hundreds(): array
     {
@@ -70,18 +85,27 @@ final class SpanishNumerals extends AbstractNumerals
     }
 
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function zero(): string
     {
         return 'cero';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pointWord(): string
     {
         return 'coma';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function group(int $value): string
     {
@@ -93,6 +117,9 @@ final class SpanishNumerals extends AbstractNumerals
         return parent::group($value);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function belowHundred(int $value): string
     {
@@ -114,6 +141,9 @@ final class SpanishNumerals extends AbstractNumerals
         return $tens !== '' ? $tens : $units;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function groupBeforeScale(int $group, int $index): string
     {
@@ -129,6 +159,9 @@ final class SpanishNumerals extends AbstractNumerals
         return $this->group($group);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleWord(int $index, int $groupValue): string
     {
@@ -143,12 +176,18 @@ final class SpanishNumerals extends AbstractNumerals
         return '';
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function scaleMultipliers(): array
     {
         return ['mil' => 1000, 'millón' => 1000000, 'millones' => 1000000];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function valueMap(): array
     {

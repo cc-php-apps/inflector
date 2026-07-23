@@ -32,6 +32,9 @@ final class Polish extends AbstractRules
         3 => ['singular' => 'będzie', 'plural' => 'będą'],
     ];
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function pluralRules(): array
     {
@@ -44,6 +47,9 @@ final class Polish extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function singularRules(): array
     {
@@ -55,6 +61,9 @@ final class Polish extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function irregular(): array
     {
@@ -72,12 +81,18 @@ final class Polish extends AbstractRules
         ];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     protected function uncountable(): array
     {
         return ['mleko', 'ryż', 'cukier', 'sól', 'złoto', 'miłość', 'powietrze', 'muzyka'];
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
@@ -88,6 +103,9 @@ final class Polish extends AbstractRules
         };
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {

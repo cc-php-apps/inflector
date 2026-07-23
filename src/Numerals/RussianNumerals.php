@@ -342,6 +342,9 @@ final class RussianNumerals implements NumeralsInterface
         return $groups;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     #[\Override]
     public function negativeWord(): string
     {
