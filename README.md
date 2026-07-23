@@ -7,14 +7,25 @@
 # CloudCastle Inflector
 
 [![Packagist Version](https://img.shields.io/packagist/v/cloud-castle/inflector?label=packagist&color=3b82f6)](https://packagist.org/packages/cloud-castle/inflector)
-[![Downloads](https://img.shields.io/packagist/dt/cloud-castle/inflector?label=downloads&color=f97316)](https://packagist.org/packages/cloud-castle/inflector)
 [![PHP Version](https://img.shields.io/packagist/php-v/cloud-castle/inflector?color=777bb4)](https://packagist.org/packages/cloud-castle/inflector)
-[![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
+[![License](https://img.shields.io/packagist/l/cloud-castle/inflector?color=22c55e)](LICENSE)
+[![Downloads](https://img.shields.io/packagist/dt/cloud-castle/inflector?label=downloads&color=f97316)](https://packagist.org/packages/cloud-castle/inflector)
+[![Monthly](https://img.shields.io/packagist/dm/cloud-castle/inflector?label=per%20month&color=f59e0b)](https://packagist.org/packages/cloud-castle/inflector)
 
-> Многоязычный морфологический инфлектор для PHP 8.1+: множественное число,
-> склонение по падежам, спряжение глаголов, согласование с числительными,
-> определение рода, склонение имён, определение языка и транслитерация
-> латиница↔кириллица для 5 языков. Нулевые внешние зависимости.
+[![PHPStan](https://img.shields.io/badge/PHPStan-max%20%2B%20strict-2563eb)](phpstan.neon)
+[![Psalm](https://img.shields.io/badge/Psalm-errorLevel%201-6d28d9)](psalm.xml)
+[![PHPMD](https://img.shields.io/badge/PHPMD-clean-16a34a)](phpmd.xml)
+[![PHPCS](https://img.shields.io/badge/code%20style-PSR--12-8b5cf6)](phpcs.xml)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-22c55e)](#разработка)
+[![Infection MSI](https://img.shields.io/badge/Infection%20MSI-100%25-16a34a)](#разработка)
+
+> Многоязычный морфологический инфлектор для PHP 8.1+ с **нулевыми внешними
+> зависимостями**. Работает с **восемью языками** (русский, английский, немецкий,
+> французский, испанский, польский, болгарский, румынский): образование
+> множественного/единственного числа, склонение по 6 падежам, спряжение глаголов,
+> согласование с числительными, определение рода и языка, склонение имён и фамилий,
+> **числа прописью и обратно** (целые и дроби) и обратимая транслитерация
+> латиница↔кириллица.
 
 ## Установка
 
@@ -69,6 +80,90 @@ echo $ru->wordsToNumber('тысяча двадцать');  // 1020
   форм масштабов (польский/болгарский/румынский). Отдельный публичный `NumberConverter`.
 - **Определение рода** слова и имени, **определение языка** текста.
 - **Транслитерация** латиница↔кириллица в обе стороны (обратимо).
+
+## Примеры по возможностям
+
+### Множественное и единственное число
+
+```php
+$en = new Inflector(Language::English);
+$en->pluralize('analysis');     // «analyses»
+$en->pluralize('child');        // «children»
+$en->singularize('geese');      // «goose»
+
+$ru = new Inflector(Language::Russian);
+$ru->pluralize('стол');         // «столы»
+$ru->singularize('окна');       // «окно»
+```
+
+### Склонение по падежам и согласование с числом
+
+```php
+use CloudCastle\Inflector\GrammaticalCase;
+
+$ru = new Inflector(Language::Russian);
+$ru->decline('книга', GrammaticalCase::Dative);   // «книге»
+$ru->decline('Москва', GrammaticalCase::Prepositional); // «Москве»
+
+// Согласование существительного с количеством.
+$ru->pluralizeByCount('город', 1);   // «город»
+$ru->pluralizeByCount('город', 3);   // «города»
+$ru->pluralizeByCount('город', 12);  // «городов»
+```
+
+### Спряжение глаголов
+
+```php
+use CloudCastle\Inflector\Tense;
+use CloudCastle\Inflector\Person;
+use CloudCastle\Inflector\GrammaticalNumber;
+
+$ru = new Inflector(Language::Russian);
+$ru->conjugate('идти', Tense::Past, Person::Third, GrammaticalNumber::Singular); // «шёл»
+```
+
+### Правила множественного числа (CLDR)
+
+```php
+use CloudCastle\Inflector\PluralRules;
+use CloudCastle\Inflector\PluralCategory;
+
+PluralRules::index('ru', 5);            // 2 — форма «много» (пять рублей)
+PluralRules::category('ru', 2);         // PluralCategory::Few
+PluralRules::category('en', 1);         // PluralCategory::One
+```
+
+Единый источник правды: тот же `PluralRules` используют и `pluralizeByCount`,
+и внешние потребители — например, [cloud-castle/translator](https://packagist.org/packages/cloud-castle/translator).
+
+### Числа прописью и обратно (8 языков)
+
+```php
+$ru = new Inflector(Language::Russian);
+$ru->numberToWords(2024);         // «две тысячи двадцать четыре»
+$ru->numberToWords(-5);           // «минус пять»
+$ru->wordsToNumber('сто двадцать пять'); // 125
+
+$de = new Inflector(Language::German);
+$de->numberToWords(125);          // «einhundertfünfundzwanzig»
+
+$fr = new Inflector(Language::French);
+$fr->numberToWords(99);           // «quatre-vingt-dix-neuf»
+```
+
+### Определение рода, языка и транслитерация
+
+```php
+$ru = new Inflector(Language::Russian);
+$ru->genderOfName('Мария');       // Gender::Feminine
+$ru->genderOfName('Алексей');     // Gender::Masculine
+
+// Определение языка текста (в авто-режиме, без фиксации языка).
+(new Inflector())->detectLanguage('Привет'); // Language::Russian
+
+$ru->toLatin('Щёлково');          // «Shchyolkovo»
+$ru->toCyrillic('Shchyolkovo');   // «Щёлково»
+```
 
 ## Сравнение с аналогами
 
@@ -141,6 +236,30 @@ _Пик памяти на 40 000 операций (изолированный п
 функционально богатейший: помимо множественного числа он склоняет по падежам,
 образует порядковые, делает slugify с транслитерацией и работает с несколькими
 языками — при нулевых внешних зависимостях.
+
+## Плюсы, минусы и когда применять
+
+**Сильные стороны:**
+
+- Восемь языков в одном пакете с грамматическими падежами, спряжением и числами
+  прописью — то, чего нет у англо-центричных аналогов.
+- Нулевые внешние зависимости, PHP 8.1+, строгая типизация, 100 % покрытие и MSI.
+- Быстрее и не тяжелее популярных решений на общей операции (см. таблицы выше).
+- Корректные формы трудных английских слов за счёт лексикона исключений.
+
+**Ограничения (честно):**
+
+- Определение рода отдельного слова (`gender()`) опирается на словарь и для многих
+  нарицательных вернёт `null`; для имён используйте `genderOfName()`.
+- Морфология польского/болгарского/румынского покрывает частотные правила, но не
+  все нерегулярные случаи (приближения помечены в PHPDoc правил).
+- Транслитерация рассчитана на пару латиница↔кириллица, а не на любые письменности.
+
+**Когда применять:** генерация человекочитаемых подписей и сообщений (счётчики
+«5 товаров»), склонение имён в письмах/документах, число прописью в платёжных
+документах, slug-и для URL, мультиязычные интерфейсы. **Когда не стоит:** если нужна
+полноценная лемматизация/морфоанализатор научного уровня — возьмите специализированный
+NLP-инструмент.
 
 ## Разработка
 
