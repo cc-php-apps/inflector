@@ -82,12 +82,15 @@ abstract class AbstractRules implements LanguageRulesInterface
             return '';
         }
 
-        return $this->pluralCache[$word]
-            ?? $this->storePlural($word, $this->inflect(
+        if (!isset($this->pluralCache[$word])) {
+            $this->storePlural($word, $this->inflect(
                 $word,
                 $this->customPluralRules + $this->pluralRules(),
                 $this->customIrregular + $this->irregular(),
             ));
+        }
+
+        return $this->pluralCache[$word];
     }
 
     #[\Override]
@@ -97,12 +100,15 @@ abstract class AbstractRules implements LanguageRulesInterface
             return '';
         }
 
-        return $this->singularCache[$word]
-            ?? $this->storeSingular($word, $this->inflect(
+        if (!isset($this->singularCache[$word])) {
+            $this->storeSingular($word, $this->inflect(
                 $word,
                 $this->customSingularRules + $this->singularRules(),
                 array_flip($this->customIrregular + $this->irregular()),
             ));
+        }
+
+        return $this->singularCache[$word];
     }
 
     #[\Override]
@@ -184,11 +190,11 @@ abstract class AbstractRules implements LanguageRulesInterface
      *
      * @return string результат с сохранением регистра первой буквы
      */
-    protected function inflect(string $word, array $rules, array $irregular): string
+    private function inflect(string $word, array $rules, array $irregular): string
     {
         $lower = mb_strtolower($word);
 
-        if (isset($this->customUncountable[$lower]) || \in_array($lower, $this->uncountable(), true)) {
+        if (($this->customUncountable[$lower] ?? false) || \in_array($lower, $this->uncountable(), true)) {
             return $word;
         }
 
@@ -198,7 +204,11 @@ abstract class AbstractRules implements LanguageRulesInterface
 
         foreach ($rules as $pattern => $replacement) {
             if (preg_match($pattern, $word) === 1) {
-                return (string) preg_replace($pattern, $replacement, $word);
+                // preg_replace на уже совпавшем статическом шаблоне даёт строку;
+                // `?? $word` страхует сигнатуру от теоретического null без каста.
+                $result = preg_replace($pattern, $replacement, $word);
+
+                return $result ?? $word;
             }
         }
 
@@ -234,30 +244,30 @@ abstract class AbstractRules implements LanguageRulesInterface
     /**
      * Записать результат в ограниченный кэш множественного числа.
      *
-     * Порог сброса задаёт лишь момент очистки кэша, но не результат (кэш
-     * прозрачен) — мутации границы эквивалентны, исключены в infection.json.dist.
+     * Порог сброса задаёт лишь момент очистки кэша, но не результат: кэш
+     * прозрачен для вызывающего.
      */
-    private function storePlural(string $word, string $result): string
+    private function storePlural(string $word, string $result): void
     {
         if (\count($this->pluralCache) >= self::CACHE_LIMIT) {
             $this->pluralCache = [];
         }
 
-        return $this->pluralCache[$word] = $result;
+        $this->pluralCache[$word] = $result;
     }
 
     /**
      * Записать результат в ограниченный кэш единственного числа.
      *
-     * Порог сброса задаёт лишь момент очистки кэша, но не результат (кэш
-     * прозрачен) — мутации границы эквивалентны, исключены в infection.json.dist.
+     * Порог сброса задаёт лишь момент очистки кэша, но не результат: кэш
+     * прозрачен для вызывающего.
      */
-    private function storeSingular(string $word, string $result): string
+    private function storeSingular(string $word, string $result): void
     {
         if (\count($this->singularCache) >= self::CACHE_LIMIT) {
             $this->singularCache = [];
         }
 
-        return $this->singularCache[$word] = $result;
+        $this->singularCache[$word] = $result;
     }
 }

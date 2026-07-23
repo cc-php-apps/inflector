@@ -7,6 +7,7 @@ namespace CloudCastle\Inflector\Rules;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
+use CloudCastle\Inflector\PluralRules;
 use CloudCastle\Inflector\Tense;
 
 /**
@@ -26,18 +27,31 @@ final class Russian extends AbstractRules
 {
     /**
      * Шипящие и заднеязычные, после которых пишется «и» вместо «ы».
+     *
+     * @var list<string>
      */
-    private const HUSHING = 'гкхжчшщ';
+    private const HUSHING = ['г', 'к', 'х', 'ж', 'ч', 'ш', 'щ'];
 
     /**
      * Шипящие: после них используются твёрдые окончания (ам/ами/ах, ей).
+     *
+     * @var list<string>
      */
-    private const SIBILANTS = 'жчшщ';
+    private const SIBILANTS = ['ж', 'ч', 'ш', 'щ'];
 
     /**
      * Шипящие и «ц»: в творительном 1-го склонения дают «-ей» (кашей).
+     *
+     * @var list<string>
      */
-    private const SIBILANTS_TS = 'жчшщц';
+    private const SIBILANTS_TS = ['ж', 'ч', 'ш', 'щ', 'ц'];
+
+    /**
+     * Согласные (без «й»): признак мужского рода на согласный в родительном мн.
+     *
+     * @var list<string>
+     */
+    private const CONSONANTS = ['б', 'в', 'г', 'д', 'з', 'к', 'л', 'м', 'н', 'п', 'р', 'с', 'т', 'ф', 'х', 'ц', 'ч', 'ш', 'щ', 'ж'];
 
     /**
      * Заднеязычные: определяют беглую гласную «о» (окно → окон).
@@ -189,27 +203,15 @@ final class Russian extends AbstractRules
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
-        $abs = abs($count);
-        $mod100 = $abs % 100;
-        $mod10 = $abs % 10;
-
-        // 11–14 всегда требуют родительного множественного: 11 товаров.
-        if ($mod100 >= 11 && $mod100 <= 14) {
-            return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Plural);
-        }
-
-        // 1, 21, 31… — именительный единственного: 21 товар.
-        if ($mod10 === 1) {
-            return $word;
-        }
-
-        // 2–4, 22–24… — родительный единственного: 2 товара.
-        if ($mod10 >= 2 && $mod10 <= 4) {
-            return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Singular);
-        }
-
-        // 0, 5–9 — родительный множественного: 5 товаров.
-        return $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Plural);
+        // Единый источник правды о категории формы — PluralRules::index('ru').
+        // 0 (one): 1, 21 — именительный единственного (21 товар);
+        // 1 (few): 2–4, 22–24 — родительный единственного (2 товара);
+        // 2 (many): 0, 5–20 — родительный множественного (5 товаров).
+        return match (PluralRules::index('ru', $count)) {
+            0 => $word,
+            1 => $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Singular),
+            default => $this->decline($word, GrammaticalCase::Genitive, GrammaticalNumber::Plural),
+        };
     }
 
     /**
@@ -271,9 +273,8 @@ final class Russian extends AbstractRules
      */
     private function declineFirstHard(string $word, string $base, GrammaticalCase $case): string
     {
-        $lastOfBase = mb_substr($base, -1);
-        $beforeHushing = str_contains(self::HUSHING, $lastOfBase);
-        $softInstrumental = str_contains(self::SIBILANTS_TS, $lastOfBase);
+        $beforeHushing = $this->endsWithAny($base, self::HUSHING);
+        $softInstrumental = $this->endsWithAny($base, self::SIBILANTS_TS);
 
         return match ($case) {
             GrammaticalCase::Genitive => $base . ($beforeHushing ? 'и' : 'ы'),
@@ -364,7 +365,7 @@ final class Russian extends AbstractRules
         }
 
         // После шипящих пишутся твёрдые окончания: ночь → ночам, ножи → ножам.
-        $afterHushing = str_contains(self::SIBILANTS, mb_substr($pluralBase, -1));
+        $afterHushing = $this->endsWithAny($pluralBase, self::SIBILANTS);
         $useSoft = $soft && !$afterHushing;
 
         return match ($case) {
@@ -384,8 +385,8 @@ final class Russian extends AbstractRules
     private function genitivePlural(string $word, string $pluralBase, string $last): string
     {
         // Мужской род на согласный или «-й».
-        if (preg_match('/[бвгдзклмнпрстфхцчшщж]$/u', $word) === 1) {
-            return str_contains(self::SIBILANTS, $last) ? $word . 'ей' : $word . 'ов';
+        if ($this->endsWithAny($word, self::CONSONANTS)) {
+            return \in_array($last, self::SIBILANTS, true) ? $word . 'ей' : $word . 'ов';
         }
 
         if ($last === 'й') {
@@ -448,5 +449,22 @@ final class Russian extends AbstractRules
         }
 
         return mb_substr($verb, 0, -2) . self::FIRST_CONJUGATION[$person->value][$numberKey];
+    }
+
+    /**
+     * Оканчивается ли слово на один из символов набора.
+     *
+     * Последний символ извлекается посимвольно ({@see mb_substr}) и сравнивается
+     * строго — это корректно для кириллицы (байтовый срез дал бы неполный символ,
+     * не совпадающий ни с одним элементом набора) и работает за один проход.
+     *
+     * @param string $word проверяемое слово
+     * @param list<string> $chars символы (полные, возможно многобайтовые)
+     *
+     * @return bool `true`, если слово оканчивается на любой из символов
+     */
+    private function endsWithAny(string $word, array $chars): bool
+    {
+        return \in_array(mb_substr($word, -1), $chars, true);
     }
 }

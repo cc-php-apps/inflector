@@ -136,7 +136,9 @@ final class Transliterator
      */
     public function transliterate(string $text): string
     {
-        return preg_match('/[а-яё]/iu', $text) === 1
+        // \p{Cyrillic} требует флаг /u: покрывает всю кириллицу (в т. ч. заглавные
+        // и «ё») и делает удаление флага наблюдаемым в тестах.
+        return preg_match('/\p{Cyrillic}/u', $text) === 1
             ? $this->toLatin($text)
             : $this->toCyrillic($text);
     }

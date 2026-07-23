@@ -27,4 +27,13 @@ enum Language: string
 
     /** Испанский: множественное на -s/-es/-ces, спряжение -ar/-er/-ir. */
     case Spanish = 'es';
+
+    /** Польский: счётная форма one/few/many, спряжение -ać/-eć/-ić-глаголов. */
+    case Polish = 'pl';
+
+    /** Болгарский: аналитический строй, определённый артикль, форма one/other. */
+    case Bulgarian = 'bg';
+
+    /** Румынский: множественное на -i/-e/-uri, счётная форма one/few/other. */
+    case Romanian = 'ro';
 }

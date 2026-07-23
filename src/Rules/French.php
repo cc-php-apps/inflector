@@ -110,7 +110,8 @@ final class French extends AbstractRules
         $numberKey = $number->value;
 
         if (str_ends_with($lower, 'er')) {
-            $stem = mb_substr($lower, 0, -2);
+            // Окончание «er» — ASCII (2 байта), поэтому byte-срез безопасен.
+            $stem = substr($lower, 0, -2);
 
             return match ($tense) {
                 Tense::Present => $stem . self::PRESENT_ER[$person->value][$numberKey],
@@ -120,7 +121,8 @@ final class French extends AbstractRules
         }
 
         if (str_ends_with($lower, 'ir')) {
-            $stem = mb_substr($lower, 0, -2);
+            // Окончание «ir» — ASCII (2 байта), поэтому byte-срез безопасен.
+            $stem = substr($lower, 0, -2);
 
             return match ($tense) {
                 Tense::Present => $stem . self::PRESENT_IR[$person->value][$numberKey],

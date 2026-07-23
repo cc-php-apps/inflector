@@ -98,9 +98,14 @@ final class Lexicon
     public static function nameCaseForm(Language $language, string $name, GrammaticalCase $case): ?string
     {
         $names = self::lookup($language, WordClass::GivenName);
-        $lemma = $names?->find($name)?->lemma;
 
-        if (!$names instanceof \CloudCastle\Dictionary\Dictionary || $lemma === null) {
+        if (!$names instanceof Dictionary) {
+            return null;
+        }
+
+        $lemma = $names->find($name)?->lemma;
+
+        if ($lemma === null) {
             return null;
         }
 
@@ -121,9 +126,13 @@ final class Lexicon
         GrammaticalNumber $number,
         ?Gender $gender = null,
     ): ?string {
-        // Паритет языков закреплён тестами обоих пакетов: словарь глаголов
-        // существует для каждого Language — загрузка без guard'а (fail-fast).
-        $verbs = Dictionary::load($language->value, WordClass::Verb);
+        // Словарь глаголов есть не для каждого языка (напр. pl/bg/ro): при его
+        // отсутствии возвращаем null — спряжение выполнят правила языка.
+        $verbs = self::lookup($language, WordClass::Verb);
+
+        if (!$verbs instanceof Dictionary) {
+            return null;
+        }
 
         $isPlural = $number === GrammaticalNumber::Plural;
 

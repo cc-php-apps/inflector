@@ -6,9 +6,12 @@ namespace CloudCastle\Inflector;
 
 use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\Rules\AbstractRules;
+use CloudCastle\Inflector\Rules\Bulgarian;
 use CloudCastle\Inflector\Rules\English;
 use CloudCastle\Inflector\Rules\French;
 use CloudCastle\Inflector\Rules\German;
+use CloudCastle\Inflector\Rules\Polish;
+use CloudCastle\Inflector\Rules\Romanian;
 use CloudCastle\Inflector\Rules\Russian;
 use CloudCastle\Inflector\Rules\Spanish;
 
@@ -78,9 +81,13 @@ final class Inflector
     {
         // Кэш фасада корректен и в авто-режиме: язык слова детектируется
         // детерминированно, поэтому результат для слова стабилен.
-        return $this->nameCache['pluralize'][$word]
-            ?? $this->store('pluralize', $word, Lexicon::pluralForm($this->languageFor($word), $word)
-                ?? $this->rulesFor($word)->pluralize($word));
+        if (!isset($this->nameCache['pluralize'][$word])) {
+            $result = Lexicon::pluralForm($this->languageFor($word), $word)
+                ?? $this->rulesFor($word)->pluralize($word);
+            $this->store('pluralize', $word, $result);
+        }
+
+        return $this->nameCache['pluralize'][$word];
     }
 
     /**
@@ -92,9 +99,13 @@ final class Inflector
      */
     public function singularize(string $word): string
     {
-        return $this->nameCache['singularize'][$word]
-            ?? $this->store('singularize', $word, Lexicon::singularForm($this->languageFor($word), $word)
-                ?? $this->rulesFor($word)->singularize($word));
+        if (!isset($this->nameCache['singularize'][$word])) {
+            $result = Lexicon::singularForm($this->languageFor($word), $word)
+                ?? $this->rulesFor($word)->singularize($word);
+            $this->store('singularize', $word, $result);
+        }
+
+        return $this->nameCache['singularize'][$word];
     }
 
     /**
@@ -149,17 +160,39 @@ final class Inflector
         $form = $this->rulesFor($verb)->conjugate($verb, $tense, $person, $number);
 
         // Род русского прошедшего для регулярных глаголов: «работал» → «работала/работало».
-        if (
-            $tense === Tense::Past
-            && $language === Language::Russian
-            && $number === GrammaticalNumber::Singular
-            && ($gender === Gender::Feminine || $gender === Gender::Neuter)
-            && str_ends_with($form, 'л')
-        ) {
+        if ($this->needsRussianPastGenderSuffix($language, $tense, $number, $gender, $form)) {
             return $form . ($gender === Gender::Feminine ? 'а' : 'о');
         }
 
         return $form;
+    }
+
+    /**
+     * Нужен ли русскому прошедшему родовой суффикс.
+     *
+     * Применяется только к регулярной форме русского прошедшего единственного
+     * числа женского/среднего рода, оканчивающейся на «-л» (работал → работала).
+     *
+     * @param Language $language язык глагола
+     * @param Tense $tense время
+     * @param GrammaticalNumber $number число
+     * @param Gender|null $gender род
+     * @param string $form форма из правил
+     *
+     * @return bool `true`, если требуется дописать родовой суффикс
+     */
+    private function needsRussianPastGenderSuffix(
+        Language $language,
+        Tense $tense,
+        GrammaticalNumber $number,
+        ?Gender $gender,
+        string $form,
+    ): bool {
+        return $tense === Tense::Past
+            && $language === Language::Russian
+            && $number === GrammaticalNumber::Singular
+            && ($gender === Gender::Feminine || $gender === Gender::Neuter)
+            && str_ends_with($form, 'л');
     }
 
     /**
@@ -179,18 +212,18 @@ final class Inflector
         $abs = abs($count);
 
         if ($language === Language::Russian) {
-            $mod100 = $abs % 100;
-            $mod10 = $abs % 10;
+            // Категорию формы даёт единый PluralRules::index('ru'):
+            // 2 (many) → счётная форма словаря (5 человек); 1 (few) → родительный
+            // единственного (2 человека); 0 (one) → именительный (1 человек).
+            $index = PluralRules::index('ru', $count);
 
-            // 5–20, 25–30… — счётная форма словаря («пять человек», «десять лет»)
-            if ($mod10 === 0 || $mod10 >= 5 || ($mod100 >= 11 && $mod100 <= 14)) {
+            if ($index === 2) {
                 $exact = Lexicon::countForm($language, $word);
 
                 if ($exact !== null) {
                     return $exact;
                 }
-            } elseif ($mod10 >= 2) {
-                // 2–4, 22–24… — родительный единственного из словаря
+            } elseif ($index === 1) {
                 $exact = Lexicon::caseForm($language, $word, GrammaticalCase::Genitive, GrammaticalNumber::Singular);
 
                 if ($exact !== null) {
@@ -307,8 +340,11 @@ final class Inflector
      */
     public function camelize(string $word): string
     {
-        return $this->nameCache['camelize'][$word]
-            ?? $this->store('camelize', $word, lcfirst($this->pascalize($word)));
+        if (!isset($this->nameCache['camelize'][$word])) {
+            $this->store('camelize', $word, lcfirst($this->pascalize($word)));
+        }
+
+        return $this->nameCache['camelize'][$word];
     }
 
     /**
@@ -325,11 +361,10 @@ final class Inflector
         }
 
         $parts = preg_split('/[\s\-_]+/', $word, -1, PREG_SPLIT_NO_EMPTY);
-        $parts = $parts === false ? [] : $parts;
 
         $result = '';
 
-        foreach ($parts as $part) {
+        foreach (\is_array($parts) ? $parts : [] as $part) {
             $result .= ucfirst(strtolower($part));
         }
 
@@ -349,10 +384,11 @@ final class Inflector
             return $this->nameCache['underscore'][$word];
         }
 
-        $normalized = (string) preg_replace('/([A-Z]+)([A-Z][a-z])/', '$1_$2', $word);
-        $normalized = (string) preg_replace('/([a-z\d])([A-Z])/', '$1_$2', $normalized);
+        $normalized = preg_replace('/([A-Z]+)([A-Z][a-z])/', '$1_$2', $word) ?? $word;
+        $normalized = preg_replace('/([a-z\d])([A-Z])/', '$1_$2', $normalized) ?? $normalized;
+        $spaced = preg_replace('/[\s\-]+/', '_', $normalized) ?? $normalized;
 
-        return $this->store('underscore', $word, strtolower((string) preg_replace('/[\s\-]+/', '_', $normalized)));
+        return $this->store('underscore', $word, strtolower($spaced));
     }
 
     /**
@@ -364,8 +400,11 @@ final class Inflector
      */
     public function tableize(string $word): string
     {
-        return $this->nameCache['tableize'][$word]
-            ?? $this->store('tableize', $word, $this->pluralize($this->underscore($word)));
+        if (!isset($this->nameCache['tableize'][$word])) {
+            $this->store('tableize', $word, $this->pluralize($this->underscore($word)));
+        }
+
+        return $this->nameCache['tableize'][$word];
     }
 
     /**
@@ -377,8 +416,11 @@ final class Inflector
      */
     public function classify(string $word): string
     {
-        return $this->nameCache['classify'][$word]
-            ?? $this->store('classify', $word, $this->pascalize($this->singularize($word)));
+        if (!isset($this->nameCache['classify'][$word])) {
+            $this->store('classify', $word, $this->pascalize($this->singularize($word)));
+        }
+
+        return $this->nameCache['classify'][$word];
     }
 
     /**
@@ -416,7 +458,7 @@ final class Inflector
      */
     public function humanize(string $word): string
     {
-        $word = (string) preg_replace('/_id$/', '', $word);
+        $word = preg_replace('/_id$/', '', $word) ?? $word;
         $word = str_replace('_', ' ', $word);
 
         return ucfirst(trim($word));
@@ -436,9 +478,11 @@ final class Inflector
     {
         return match ($this->language ?? Language::English) {
             Language::Russian => $number . '-й',
-            Language::German => $number . '.',
+            Language::German, Language::Polish => $number . '.',
             Language::French => $number . ($number === 1 ? 'er' : 'e'),
             Language::Spanish => $number . '.º',
+            Language::Bulgarian => $number . '-и',
+            Language::Romanian => 'al ' . $number . '-lea',
             Language::English => $number . $this->ordinal($number),
         };
     }
@@ -479,14 +523,15 @@ final class Inflector
      */
     public function slugify(string $word, string $separator = '-'): string
     {
-        if (preg_match('/[а-яё]/iu', $word) === 1) {
+        if (preg_match('/\p{Cyrillic}/u', $word) === 1) {
             $word = $this->transliterator->toLatin($word);
         }
 
-        $word = (string) preg_replace('/[^\p{L}\p{Nd}]+/u', $separator, $word);
-        $quoted = preg_quote($separator, '/');
+        // Квантор «+» уже сворачивает последовательности разделителей в один,
+        // поэтому дополнительная схлопка не нужна.
+        $word = preg_replace('/[^\p{L}\p{Nd}]+/u', $separator, $word) ?? $word;
 
-        return strtolower(trim((string) preg_replace('/' . $quoted . '+/', $separator, $word), $separator));
+        return strtolower(trim($word, $separator));
     }
 
     /**
@@ -594,6 +639,9 @@ final class Inflector
             Language::German => new German(),
             Language::French => new French(),
             Language::Spanish => new Spanish(),
+            Language::Polish => new Polish(),
+            Language::Bulgarian => new Bulgarian(),
+            Language::Romanian => new Romanian(),
         };
     }
 

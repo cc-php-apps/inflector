@@ -119,14 +119,15 @@ final class Spanish extends AbstractRules
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
         $lower = mb_strtolower($verb);
-        $group = mb_substr($lower, -2);
+        // Окончания -ar/-er/-ir — ASCII (2 байта), поэтому byte-срезы безопасны.
+        $group = substr($lower, -2);
 
         // Регулярное спряжение поддерживается для инфинитивов на -ar/-er/-ir.
         if (!isset(self::PRESENT[$group])) {
             return $verb;
         }
 
-        $stem = mb_substr($lower, 0, -2);
+        $stem = substr($lower, 0, -2);
         $numberKey = $number->value;
 
         return match ($tense) {

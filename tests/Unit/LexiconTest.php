@@ -261,6 +261,35 @@ final class LexiconTest extends TestCase
         self::assertNull(Lexicon::nameGender(Language::English, 'John'));
     }
 
+    public function testLexiconVerbFormReturnsNullWhenNoVerbDictionary(): void
+    {
+        // словаря глаголов для болгарского нет — спряжение выполняют правила языка
+        self::assertNull(
+            Lexicon::verbForm(Language::Bulgarian, 'искам', Tense::Present, Person::First, GrammaticalNumber::Singular),
+        );
+    }
+
+    public function testLexiconNounFormsAreNullWithoutNounDictionary(): void
+    {
+        // для болгарского словаря существительных нет — все обращения дают null
+        self::assertNull(
+            Lexicon::caseForm(Language::Bulgarian, 'стол', GrammaticalCase::Genitive, GrammaticalNumber::Singular),
+        );
+        self::assertNull(Lexicon::pluralForm(Language::Bulgarian, 'стол'));
+        self::assertNull(Lexicon::singularForm(Language::Bulgarian, 'столове'));
+        self::assertNull(Lexicon::countForm(Language::Bulgarian, 'стол'));
+        self::assertNull(Lexicon::nounGender(Language::Bulgarian, 'стол'));
+    }
+
+    public function testLexiconNameCaseFormDeclinesFoundName(): void
+    {
+        // имя есть в русском словаре — возвращается склонённая форма (не null)
+        self::assertSame(
+            'Александра',
+            Lexicon::nameCaseForm(Language::Russian, 'Александр', GrammaticalCase::Genitive),
+        );
+    }
+
     public function testLexiconVerbFormBePastByPersonAndNumber(): void
     {
         // «you were / they were / I was» — форма прошедшего be по лицу и числу

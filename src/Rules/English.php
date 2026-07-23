@@ -136,7 +136,8 @@ final class English extends AbstractRules
     #[\Override]
     public function conjugate(string $verb, Tense $tense, Person $person, GrammaticalNumber $number): string
     {
-        $lower = mb_strtolower($verb);
+        // Английский — ASCII, поэтому байтовые строковые функции эквивалентны mb_*.
+        $lower = strtolower($verb);
 
         return match ($tense) {
             Tense::Future => 'will ' . $lower,
@@ -170,12 +171,12 @@ final class English extends AbstractRules
         }
 
         if (preg_match('/[^aeiou]y$/', $verb) === 1) {
-            return mb_substr($verb, 0, -1) . 'ied';
+            return substr($verb, 0, -1) . 'ied';
         }
 
         // Удвоение конечной согласной по схеме «согласный-гласный-согласный»
         // только у коротких (односложных) глаголов: stop → stopped, но visit → visited.
-        if (mb_strlen($verb) <= 4 && preg_match('/[^aeiou][aeiou]([bdgmnprt])$/', $verb, $matches) === 1) {
+        if (strlen($verb) <= 4 && preg_match('/[^aeiou][aeiou]([bdgmnprt])$/', $verb, $matches) === 1) {
             return $verb . $matches[1] . 'ed';
         }
 
@@ -208,7 +209,7 @@ final class English extends AbstractRules
         }
 
         if (preg_match('/[^aeiou]y$/', $verb) === 1) {
-            return mb_substr($verb, 0, -1) . 'ies';
+            return substr($verb, 0, -1) . 'ies';
         }
 
         return $verb . 's';

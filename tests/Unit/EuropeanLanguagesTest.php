@@ -223,6 +223,8 @@ final class EuropeanLanguagesTest extends TestCase
         );
         // Слово не на -ar/-er/-ir вне регулярной парадигмы — возвращается как есть.
         self::assertSame('sé', $inflector->conjugate('sé', Tense::Present));
+        // Верхний регистр с диакритикой приводится к нижнему (Ñ → ñ).
+        self::assertSame('añado', $inflector->conjugate('AÑADIR', Tense::Present, Person::First));
     }
 
     public function testPluralizeByCountEuropean(): void

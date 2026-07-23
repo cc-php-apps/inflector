@@ -121,9 +121,15 @@ final class TransliterationTest extends TestCase
 
         yield 'английский по умолчанию' => ['hello', Language::English];
 
+        // Скандинавская диакритика (å/æ) не входит во французский набор:
+        // не должна ошибочно опознаваться как французский (без поддержки → английский).
+        yield 'скандинавское å не французский' => ['blåbær', Language::English];
+
         yield 'английские стоп-слова' => ['the cat and the dog', Language::English];
 
         yield 'немецкие стоп-слова' => ['der Hund und die Katze', Language::German];
+
+        yield 'немецкие стоп-слова в верхнем регистре' => ['DER UND DIE', Language::German];
 
         yield 'французские стоп-слова' => ['le chat et le chien', Language::French];
 

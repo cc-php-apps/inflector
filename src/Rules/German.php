@@ -115,7 +115,7 @@ final class German extends AbstractRules
             $plural = $this->pluralize($word);
 
             // Dativ Plural получает «-n», если форма ещё не оканчивается на -n/-s.
-            if ($case === GrammaticalCase::Dative && preg_match('/[ns]$/u', $plural) !== 1) {
+            if ($case === GrammaticalCase::Dative && !str_ends_with($plural, 'n') && !str_ends_with($plural, 's')) {
                 return $plural . 'n';
             }
 
@@ -125,7 +125,12 @@ final class German extends AbstractRules
         // Genitiv Singular мужского/среднего рода: +es обязательно после s/ß/x/z
         // (des Hauses), в остальных случаях допустимая краткая форма +s (des Manns).
         if ($case === GrammaticalCase::Genitive) {
-            return $word . (preg_match('/[sßxz]$/u', $word) === 1 ? 'es' : 's');
+            $needsEs = str_ends_with($word, 's')
+                || str_ends_with($word, 'ß')
+                || str_ends_with($word, 'x')
+                || str_ends_with($word, 'z');
+
+            return $word . ($needsEs ? 'es' : 's');
         }
 
         return $word;
@@ -141,7 +146,8 @@ final class German extends AbstractRules
             return $verb;
         }
 
-        $stem = mb_substr($lower, 0, -2);
+        // Инфинитив завершается ASCII-«en» (проверено выше) — byte-срез безопасен.
+        $stem = substr($lower, 0, -2);
         $numberKey = $number->value;
 
         return match ($tense) {

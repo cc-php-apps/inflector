@@ -61,23 +61,22 @@ final class LanguageDetector
      */
     private function detectByStopWords(string $text): Language
     {
-        $words = preg_split('/[^a-z]+/i', mb_strtolower($text), -1, PREG_SPLIT_NO_EMPTY);
-        $words = $words === false ? [] : $words;
+        // Служебные слова — ASCII, поэтому байтового strtolower достаточно.
+        $words = preg_split('/[^a-z]+/i', strtolower($text), -1, PREG_SPLIT_NO_EMPTY);
 
-        /** @var array<string, int> $votes */
-        $votes = [];
+        $matched = [];
 
-        foreach ($words as $word) {
+        foreach (\is_array($words) ? $words : [] as $word) {
             if (isset(self::STOP_WORDS[$word])) {
-                $language = self::STOP_WORDS[$word]->value;
-                $votes[$language] = ($votes[$language] ?? 0) + 1;
+                $matched[] = self::STOP_WORDS[$word]->value;
             }
         }
 
-        if ($votes === []) {
+        if ($matched === []) {
             return Language::English;
         }
 
+        $votes = array_count_values($matched);
         arsort($votes);
 
         return Language::from(array_key_first($votes));

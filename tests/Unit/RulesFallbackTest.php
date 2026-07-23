@@ -83,6 +83,10 @@ final class RulesFallbackTest extends TestCase
         self::assertSame('is', $en->conjugate('be', Tense::Present, Person::Third, GrammaticalNumber::Singular));
         self::assertSame('are', $en->conjugate('be', Tense::Present, Person::Second, GrammaticalNumber::Singular));
         self::assertSame('are', $en->conjugate('be', Tense::Present, Person::First, GrammaticalNumber::Plural));
+        // have → has в правилах (в обход словаря)
+        self::assertSame('has', $en->conjugate('have', Tense::Present, Person::Third, GrammaticalNumber::Singular));
+        // верхний регистр приводится к нижнему перед спряжением
+        self::assertSame('walks', $en->conjugate('WALK', Tense::Present, Person::Third, GrammaticalNumber::Singular));
     }
 
     // ─────────────── Русский: склонение по окончаниям ───────────────

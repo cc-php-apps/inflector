@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Tests\Unit;
 
+use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Inflector;
+use CloudCastle\Inflector\Language;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\Rules\AbstractRules;
 use CloudCastle\Inflector\Rules\English;
@@ -14,6 +16,8 @@ use CloudCastle\Inflector\Tense;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
+use ReflectionProperty;
 
 /**
  * Инфлектор английского языка.
@@ -152,6 +156,7 @@ final class InflectorTest extends TestCase
     {
         self::assertSame('foo_bar', $this->inflector->underscore('FooBar'));
         self::assertSame('foo_bar', $this->inflector->underscore('fooBar'));
+        self::assertSame('foo_bar', $this->inflector->underscore('foo bar'));
         self::assertSame('html_parser', $this->inflector->underscore('HTMLParser'));
         self::assertSame('foo-bar', $this->inflector->dasherize('foo_bar'));
         self::assertSame('foo-bar', $this->inflector->dasherize('FooBar'));
@@ -321,12 +326,18 @@ final class InflectorTest extends TestCase
 
         yield 'past visit (без удвоения, длинный)' => ['visit', Tense::Past, 'visited'];
 
+        yield 'past copyedit (Cy не в конце → +ed)' => ['copyedit', Tense::Past, 'copyedited'];
+
+        yield 'past bomb (CVC не в конце → +ed)' => ['bomb', Tense::Past, 'bombed'];
+
         // Present Simple: 3-е лицо ед. ч.
         yield 'present walk' => ['walk', Tense::Present, 'walks'];
 
         yield 'present watch' => ['watch', Tense::Present, 'watches'];
 
         yield 'present pass' => ['pass', Tense::Present, 'passes'];
+
+        yield 'present fix (правило -es вне словаря)' => ['fix', Tense::Present, 'fixes'];
 
         yield 'present fly (y→ies)' => ['fly', Tense::Present, 'flies'];
 
@@ -429,5 +440,69 @@ final class InflectorTest extends TestCase
         self::assertSame('boopz', $this->inflector->singularize('boopz'));
         $this->inflector->addSingularRule('/(boop)z$/i', '$1');
         self::assertSame('boop', $this->inflector->singularize('boopz'));
+    }
+
+    public function testNameCacheAccumulatesWithinBucket(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $inflector->pluralize('cat');
+        $inflector->pluralize('dog');
+
+        // Оба слова закэшированы — сброса при не переполненном кэше нет.
+        self::assertCount(2, $this->nameCacheBucket($inflector, 'pluralize'));
+    }
+
+    public function testNameCacheResetsExactlyAtLimit(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $property = new ReflectionProperty(Inflector::class, 'nameCache');
+        $property->setValue($inflector, ['pluralize' => array_fill_keys(
+            array_map(static fn (int $i): string => 'w' . $i, range(1, 10000)),
+            'x',
+        )]);
+
+        // На 10000 записях следующая вставка сбрасывает кэш (порог достигнут).
+        $inflector->pluralize('cat');
+
+        self::assertCount(1, $this->nameCacheBucket($inflector, 'pluralize'));
+    }
+
+    public function testRussianPastGenderSuffixPredicate(): void
+    {
+        $method = new ReflectionMethod(Inflector::class, 'needsRussianPastGenderSuffix');
+        $inflector = $this->inflector;
+
+        $call = static fn (
+            Language $language,
+            Tense $tense,
+            GrammaticalNumber $number,
+            ?Gender $gender,
+            string $form,
+        ): bool => (bool) $method->invoke($inflector, $language, $tense, $number, $gender, $form);
+
+        // Все условия выполнены — суффикс нужен.
+        self::assertTrue($call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'));
+        // По одному ложному условию (искусственные комбинации, недостижимые в проде):
+        // каждое доказывает, что соответствующая конъюнкция необходима.
+        self::assertFalse($call(Language::German, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'));
+        self::assertFalse($call(Language::Russian, Tense::Present, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'));
+        self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Plural, Gender::Feminine, 'бегал'));
+        self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Masculine, 'бегал'));
+        self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегает'));
+    }
+
+    /**
+     * Прочитать корзину кэша фасада через рефлексию.
+     *
+     * @return array<string, string> содержимое корзины
+     */
+    private function nameCacheBucket(Inflector $inflector, string $bucket): array
+    {
+        $property = new ReflectionProperty(Inflector::class, 'nameCache');
+
+        /** @var array<string, array<string, string>> $cache */
+        $cache = $property->getValue($inflector);
+
+        return $cache[$bucket] ?? [];
     }
 }
