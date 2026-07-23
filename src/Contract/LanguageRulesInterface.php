@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Contract;
 
+use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
@@ -73,4 +74,16 @@ interface LanguageRulesInterface
      * @return string согласованная с числительным форма слова
      */
     public function pluralizeByCount(string $word, int $count): string;
+
+    /**
+     * Определить грамматический род существительного по правилам языка.
+     *
+     * Языки с продуктивной родовой морфологией (русский) реализуют эвристику
+     * по окончанию; остальные возвращают null (род не определяется правилами).
+     *
+     * @param string $word существительное в именительном падеже
+     *
+     * @return Gender|null род либо null, если правило не применимо
+     */
+    public function detectGender(string $word): ?Gender;
 }

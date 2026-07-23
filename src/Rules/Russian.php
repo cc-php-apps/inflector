@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
@@ -52,6 +53,37 @@ final class Russian extends AbstractRules
      * @var list<string>
      */
     private const CONSONANTS = ['б', 'в', 'г', 'д', 'з', 'к', 'л', 'м', 'н', 'п', 'р', 'с', 'т', 'ф', 'х', 'ц', 'ч', 'ш', 'щ', 'ж'];
+
+    /**
+     * Существительные мужского рода на «-ь» (2-е склонение, без чередований):
+     * родительный на «-я» (рубль → рубля), а не «-и» как у женского 3-го склонения.
+     * Слова с беглой гласной (день → дня, огонь → огня) сюда не входят.
+     *
+     * @var list<string>
+     */
+    private const MASCULINE_SOFT = [
+        'рубль', 'конь', 'зверь', 'гость', 'царь', 'гвоздь', 'дождь', 'медведь',
+        'олень', 'лось', 'гусь', 'зять', 'тесть', 'лебедь', 'голубь', 'окунь',
+        'журавль', 'словарь', 'календарь', 'секретарь', 'вратарь', 'токарь',
+        'учитель', 'писатель', 'водитель', 'руководитель', 'преподаватель',
+    ];
+
+    /**
+     * Суффиксы существительных мужского рода на «-ь» (учитель, словарь, пузырь).
+     *
+     * @var list<string>
+     */
+    private const MASCULINE_SOFT_SUFFIXES = ['тель', 'арь', 'ырь'];
+
+    /**
+     * Существительные мужского рода на «-а/-я» (папа, дядя): исключения к тому,
+     * что окончание «-а/-я» обычно указывает на женский род.
+     *
+     * @var list<string>
+     */
+    private const MASCULINE_A = [
+        'папа', 'дядя', 'дедушка', 'мужчина', 'юноша', 'староста', 'воевода', 'папенька',
+    ];
 
     /**
      * Заднеязычные: определяют беглую гласную «о» (окно → окон).
@@ -252,7 +284,9 @@ final class Russian extends AbstractRules
             'я' => $this->declineFirstSoft($word, $base, $case),
             'о' => $this->declineNeuterHard($word, $base, $case),
             'е' => $this->declineNeuterSoft($word, $base, $case),
-            'ь' => $this->declineThird($word, $base, $case),
+            'ь' => $this->isMasculineSoft($word)
+                ? $this->declineMasculineSoft($word, $base, $case)
+                : $this->declineThird($word, $base, $case),
             'й' => $this->declineSecondSoft($word, $base, $case),
             default => $this->declineSecondHard($word, $case),
         };
@@ -363,6 +397,75 @@ final class Russian extends AbstractRules
             GrammaticalCase::Prepositional => $base . 'и',
             GrammaticalCase::Instrumental => $base . 'ью',
             default => $word,
+        };
+    }
+
+    /**
+     * 2-е склонение, мягкий вариант на «-ь» мужского рода (рубль): Р рубля,
+     * Д рублю, Т рублем, П рубле. Именительный/винительный — исходная форма.
+     */
+    private function declineMasculineSoft(string $word, string $base, GrammaticalCase $case): string
+    {
+        return match ($case) {
+            GrammaticalCase::Genitive => $base . 'я',
+            GrammaticalCase::Dative => $base . 'ю',
+            GrammaticalCase::Instrumental => $base . 'ем',
+            GrammaticalCase::Prepositional => $base . 'е',
+            default => $word,
+        };
+    }
+
+    /**
+     * Мужское ли существительное на «-ь» (по списку и продуктивным суффиксам).
+     *
+     * @param string $word проверяемое слово
+     *
+     * @return bool true, если слово мужского рода на «-ь»
+     */
+    private function isMasculineSoft(string $word): bool
+    {
+        $lower = mb_strtolower($word);
+
+        if (\in_array($lower, self::MASCULINE_SOFT, true)) {
+            return true;
+        }
+
+        foreach (self::MASCULINE_SOFT_SUFFIXES as $suffix) {
+            if (str_ends_with($lower, $suffix)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    public function detectGender(string $word): ?Gender
+    {
+        if ($word === '') {
+            return null;
+        }
+
+        $lower = mb_strtolower($word);
+
+        // Существительные на «-мя» — среднего рода (имя, время, знамя).
+        if (str_ends_with($lower, 'мя')) {
+            return Gender::Neuter;
+        }
+
+        if (\in_array($lower, self::MASCULINE_A, true)) {
+            return Gender::Masculine;
+        }
+
+        // Согласный или «-й» (default) — мужской род (стол, герой).
+        return match (mb_substr($lower, -1)) {
+            'а', 'я' => Gender::Feminine,
+            'о', 'е', 'ё' => Gender::Neuter,
+            'ь' => $this->isMasculineSoft($word) ? Gender::Masculine : Gender::Feminine,
+            default => Gender::Masculine,
         };
     }
 

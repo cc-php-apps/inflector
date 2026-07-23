@@ -209,7 +209,19 @@ final class LexiconTest extends TestCase
         self::assertSame(Gender::Neuter, $ru->gender('время'));
         self::assertSame(Gender::Feminine, $ru->gender('мать'));
         self::assertSame(Gender::Common, $ru->gender('сирота'));
-        self::assertNull($ru->gender('стол'));
+
+        // Слова вне словаря определяются эвристикой по окончанию.
+        self::assertSame(Gender::Masculine, $ru->gender('стол'));
+        self::assertSame(Gender::Feminine, $ru->gender('книга'));
+        self::assertSame(Gender::Neuter, $ru->gender('окно'));
+        self::assertSame(Gender::Masculine, $ru->gender('рубль'));  // муж. на «-ь»
+        self::assertSame(Gender::Feminine, $ru->gender('ночь'));    // жен. на «-ь»
+        self::assertSame(Gender::Masculine, $ru->gender('папа'));   // исключение на «-а»
+        self::assertSame(Gender::Masculine, $ru->gender('герой'));  // на «-й»
+        self::assertNull($ru->gender(''));                          // пустая строка
+
+        // Языки без родовой эвристики возвращают null (базовое правило).
+        self::assertNull((new Inflector(Language::English))->gender('table'));
     }
 
     public function testGenderOfNameIncludingObliqueForms(): void

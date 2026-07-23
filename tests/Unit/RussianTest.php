@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Tests\Unit;
 
+use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Inflector;
 use CloudCastle\Inflector\Language;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\Rules\AbstractRules;
+use CloudCastle\Inflector\Rules\English;
 use CloudCastle\Inflector\Rules\Russian;
 use CloudCastle\Inflector\Tense;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -211,6 +213,21 @@ final class RussianTest extends TestCase
 
         yield 'ночь П' => ['ночь', GrammaticalCase::Prepositional, 'ночи'];
 
+        // мужской род на «-ь» (2-е склонение): рубль → рубля, а не «рубли»
+        yield 'рубль Р' => ['рубль', GrammaticalCase::Genitive, 'рубля'];
+
+        yield 'рубль Д' => ['рубль', GrammaticalCase::Dative, 'рублю'];
+
+        yield 'рубль В' => ['рубль', GrammaticalCase::Accusative, 'рубль'];
+
+        yield 'рубль Т' => ['рубль', GrammaticalCase::Instrumental, 'рублем'];
+
+        yield 'рубль П' => ['рубль', GrammaticalCase::Prepositional, 'рубле'];
+
+        yield 'словарь Р (суффикс -арь)' => ['словарь', GrammaticalCase::Genitive, 'словаря'];
+
+        yield 'учитель Р (суффикс -тель)' => ['учитель', GrammaticalCase::Genitive, 'учителя'];
+
         // несклоняемое
         yield 'кофе Р' => ['кофе', GrammaticalCase::Genitive, 'кофе'];
     }
@@ -310,6 +327,46 @@ final class RussianTest extends TestCase
     public function testPluralizeByCount(int $count, string $expected): void
     {
         self::assertSame($expected, $this->inflector->pluralizeByCount('товар', $count));
+    }
+
+    public function testDetectGenderHeuristic(): void
+    {
+        $rules = new Russian();
+
+        self::assertSame(Gender::Masculine, $rules->detectGender('стол'));
+        self::assertSame(Gender::Feminine, $rules->detectGender('книга'));
+        self::assertSame(Gender::Neuter, $rules->detectGender('окно'));
+        self::assertSame(Gender::Neuter, $rules->detectGender('время'));
+        self::assertSame(Gender::Masculine, $rules->detectGender('папа'));
+        self::assertSame(Gender::Masculine, $rules->detectGender('рубль'));
+        self::assertSame(Gender::Feminine, $rules->detectGender('ночь'));
+        self::assertSame(Gender::Masculine, $rules->detectGender('герой'));
+        self::assertSame(Gender::Masculine, $rules->detectGender('строитель')); // суффикс -тель вне списка
+        self::assertNull($rules->detectGender(''));
+
+        // Каждое окончание отдельно (женский «-я», средний «-е»/«-ё»).
+        self::assertSame(Gender::Feminine, $rules->detectGender('няня'));   // «-я»
+        self::assertSame(Gender::Neuter, $rules->detectGender('море'));     // «-е»
+        self::assertSame(Gender::Neuter, $rules->detectGender('ружьё'));    // «-ё»
+
+        // Регистронезависимость (mb_strtolower обязателен для кириллицы).
+        self::assertSame(Gender::Feminine, $rules->detectGender('КНИГА'));
+        self::assertSame(Gender::Masculine, $rules->detectGender('РУБЛЬ'));
+
+        // Языки без родовой эвристики (базовое правило AbstractRules) — null.
+        self::assertNull((new English())->detectGender('table'));
+    }
+
+    public function testPluralizeByCountMasculineSoftSign(): void
+    {
+        // Мужской род на «-ь»: счётная форма 2–4 — родительный ед. «рубля»,
+        // а не именительный мн. «рубли».
+        self::assertSame('рубль', $this->inflector->pluralizeByCount('рубль', 1));
+        self::assertSame('рубля', $this->inflector->pluralizeByCount('рубль', 2));
+        self::assertSame('рубля', $this->inflector->pluralizeByCount('рубль', 3));
+        self::assertSame('рублей', $this->inflector->pluralizeByCount('рубль', 5));
+        self::assertSame('рубля', $this->inflector->pluralizeByCount('рубль', 22));
+        self::assertSame('коня', $this->inflector->pluralizeByCount('конь', 2));
     }
 
     public function testConjugatePast(): void

@@ -242,15 +242,19 @@ final class Inflector
     }
 
     /**
-     * Род существительного из словаря (нерегулярная лексика).
+     * Род существительного: сначала словарь (нерегулярная лексика), затем
+     * эвристика правил языка по окончанию.
      *
-     * @param string $word существительное в любой словоформе
+     * @param string $word существительное в именительном падеже
      *
-     * @return Gender|null род либо null, если слова нет в словаре
+     * @return Gender|null род либо null, если определить не удалось
      */
     public function gender(string $word): ?Gender
     {
-        return Lexicon::nounGender($this->languageFor($word), $word);
+        $language = $this->languageFor($word);
+
+        return Lexicon::nounGender($language, $word)
+            ?? $this->rulesForLanguage($language)->detectGender($word);
     }
 
     /**
