@@ -512,6 +512,33 @@ final class Inflector
     }
 
     /**
+     * Записать число словами по правилам языка инфлектора.
+     *
+     * Поддерживает целые и десятичные дроби; дроби надёжнее передавать строкой.
+     * В автоматическом режиме (язык не задан) используется английский.
+     *
+     * @param int|float|string $number число
+     *
+     * @return string число словами
+     */
+    public function numberToWords(int|float|string $number): string
+    {
+        return (new NumberConverter($this->language ?? Language::English))->toWords($number);
+    }
+
+    /**
+     * Разобрать число, записанное словами, в числовое значение.
+     *
+     * @param string $words число словами
+     *
+     * @return int|float целое или дробное значение
+     */
+    public function wordsToNumber(string $words): int|float
+    {
+        return (new NumberConverter($this->language ?? Language::English))->toNumber($words);
+    }
+
+    /**
      * URL-совместимый слаг: `Foo Bar!` → `foo-bar`, `Привет мир` → `privet-mir`.
      *
      * Кириллица предварительно транслитерируется в латиницу.
@@ -623,6 +650,13 @@ final class Inflector
         return $this->language ?? $this->detector->detect($word);
     }
 
+    /**
+     * Правила словоизменения для слова: заданный язык либо автоопределение.
+     *
+     * @param string $word слово, для которого выбираются правила
+     *
+     * @return AbstractRules правила языка (фиксированного или определённого)
+     */
     private function rulesFor(string $word): AbstractRules
     {
         return $this->fixedRules ?? $this->rulesForLanguage($this->detector->detect($word));
