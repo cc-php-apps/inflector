@@ -175,91 +175,175 @@ final class SlavicRomanceLanguagesTest extends TestCase
     public static function conjugateCases(): iterable
     {
         // Болгарский (а-спряжение, словарная форма «искам»)
-        yield 'bg наст 1ед' => [Language::Bulgarian, 'искам', Tense::Present, Person::First, GrammaticalNumber::Singular, 'искам'];
+        yield 'bg наст 1ед' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::First, GrammaticalNumber::Singular, 'искам',
+        ];
 
-        yield 'bg наст 2ед' => [Language::Bulgarian, 'искам', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'искаш'];
+        yield 'bg наст 2ед' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'искаш',
+        ];
 
-        yield 'bg наст 3ед' => [Language::Bulgarian, 'искам', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'иска'];
+        yield 'bg наст 3ед' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'иска',
+        ];
 
-        yield 'bg наст 1мн' => [Language::Bulgarian, 'искам', Tense::Present, Person::First, GrammaticalNumber::Plural, 'искаме'];
+        yield 'bg наст 1мн' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::First, GrammaticalNumber::Plural, 'искаме',
+        ];
 
-        yield 'bg наст 2мн' => [Language::Bulgarian, 'искам', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'искате'];
+        yield 'bg наст 2мн' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'искате',
+        ];
 
-        yield 'bg наст 3мн' => [Language::Bulgarian, 'искам', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'искат'];
+        yield 'bg наст 3мн' => [
+            Language::Bulgarian, 'искам', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'искат',
+        ];
 
-        yield 'bg буд 1ед' => [Language::Bulgarian, 'искам', Tense::Future, Person::First, GrammaticalNumber::Singular, 'ще искам'];
+        yield 'bg буд 1ед' => [
+            Language::Bulgarian, 'искам', Tense::Future, Person::First, GrammaticalNumber::Singular, 'ще искам',
+        ];
 
-        yield 'bg прош 1ед' => [Language::Bulgarian, 'искам', Tense::Past, Person::First, GrammaticalNumber::Singular, 'исках'];
+        yield 'bg прош 1ед' => [
+            Language::Bulgarian, 'искам', Tense::Past, Person::First, GrammaticalNumber::Singular, 'исках',
+        ];
 
-        yield 'bg прош 3ед' => [Language::Bulgarian, 'искам', Tense::Past, Person::Third, GrammaticalNumber::Singular, 'иска'];
+        yield 'bg прош 3ед' => [
+            Language::Bulgarian, 'искам', Tense::Past, Person::Third, GrammaticalNumber::Singular, 'иска',
+        ];
 
-        yield 'bg прош 1мн' => [Language::Bulgarian, 'искам', Tense::Past, Person::First, GrammaticalNumber::Plural, 'искахме'];
+        yield 'bg прош 1мн' => [
+            Language::Bulgarian, 'искам', Tense::Past, Person::First, GrammaticalNumber::Plural, 'искахме',
+        ];
 
-        yield 'bg прош 2мн' => [Language::Bulgarian, 'искам', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'искахте'];
+        yield 'bg прош 2мн' => [
+            Language::Bulgarian, 'искам', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'искахте',
+        ];
 
-        yield 'bg прош 3мн' => [Language::Bulgarian, 'искам', Tense::Past, Person::Third, GrammaticalNumber::Plural, 'искаха'];
+        yield 'bg прош 3мн' => [
+            Language::Bulgarian, 'искам', Tense::Past, Person::Third, GrammaticalNumber::Plural, 'искаха',
+        ];
 
-        yield 'bg не а-спряжение → как есть' => [Language::Bulgarian, 'чета', Tense::Present, Person::First, GrammaticalNumber::Singular, 'чета'];
+        yield 'bg не а-спряжение → как есть' => [
+            Language::Bulgarian, 'чета', Tense::Present, Person::First, GrammaticalNumber::Singular, 'чета',
+        ];
 
-        yield 'bg верхний регистр ИСКАМ → искам' => [Language::Bulgarian, 'ИСКАМ', Tense::Present, Person::First, GrammaticalNumber::Singular, 'искам'];
+        yield 'bg верхний регистр ИСКАМ → искам' => [
+            Language::Bulgarian, 'ИСКАМ', Tense::Present, Person::First, GrammaticalNumber::Singular, 'искам',
+        ];
 
         // Румынский (I группа, инфинитив «cânta»)
-        yield 'ro наст 1ед' => [Language::Romanian, 'cânta', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt'];
+        yield 'ro наст 1ед' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt',
+        ];
 
-        yield 'ro наст 2ед' => [Language::Romanian, 'cânta', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'cânti'];
+        yield 'ro наст 2ед' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'cânti',
+        ];
 
-        yield 'ro наст 3ед' => [Language::Romanian, 'cânta', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'cântă'];
+        yield 'ro наст 3ед' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'cântă',
+        ];
 
-        yield 'ro наст 1мн' => [Language::Romanian, 'cânta', Tense::Present, Person::First, GrammaticalNumber::Plural, 'cântăm'];
+        yield 'ro наст 1мн' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::First, GrammaticalNumber::Plural, 'cântăm',
+        ];
 
-        yield 'ro наст 2мн' => [Language::Romanian, 'cânta', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'cântați'];
+        yield 'ro наст 2мн' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'cântați',
+        ];
 
-        yield 'ro наст 3мн' => [Language::Romanian, 'cânta', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'cântă'];
+        yield 'ro наст 3мн' => [
+            Language::Romanian, 'cânta', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'cântă',
+        ];
 
-        yield 'ro буд 1ед' => [Language::Romanian, 'cânta', Tense::Future, Person::First, GrammaticalNumber::Singular, 'voi cânta'];
+        yield 'ro буд 1ед' => [
+            Language::Romanian, 'cânta', Tense::Future, Person::First, GrammaticalNumber::Singular, 'voi cânta',
+        ];
 
-        yield 'ro буд 3мн' => [Language::Romanian, 'cânta', Tense::Future, Person::Third, GrammaticalNumber::Plural, 'vor cânta'];
+        yield 'ro буд 3мн' => [
+            Language::Romanian, 'cânta', Tense::Future, Person::Third, GrammaticalNumber::Plural, 'vor cânta',
+        ];
 
-        yield 'ro прош 1ед' => [Language::Romanian, 'cânta', Tense::Past, Person::First, GrammaticalNumber::Singular, 'am cântat'];
+        yield 'ro прош 1ед' => [
+            Language::Romanian, 'cânta', Tense::Past, Person::First, GrammaticalNumber::Singular, 'am cântat',
+        ];
 
-        yield 'ro прош 2мн' => [Language::Romanian, 'cânta', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'ați cântat'];
+        yield 'ro прош 2мн' => [
+            Language::Romanian, 'cânta', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'ați cântat',
+        ];
 
-        yield 'ro не I группа → как есть' => [Language::Romanian, 'merge', Tense::Present, Person::First, GrammaticalNumber::Singular, 'merge'];
+        yield 'ro не I группа → как есть' => [
+            Language::Romanian, 'merge', Tense::Present, Person::First, GrammaticalNumber::Singular, 'merge',
+        ];
 
-        yield 'ro верхний регистр CÂNTA → cânt' => [Language::Romanian, 'CÂNTA', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt'];
+        yield 'ro верхний регистр CÂNTA → cânt' => [
+            Language::Romanian, 'CÂNTA', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt',
+        ];
 
         // Польский (I группа, инфинитив «czytać»)
-        yield 'pl наст 1ед' => [Language::Polish, 'czytać', Tense::Present, Person::First, GrammaticalNumber::Singular, 'czytam'];
+        yield 'pl наст 1ед' => [
+            Language::Polish, 'czytać', Tense::Present, Person::First, GrammaticalNumber::Singular, 'czytam',
+        ];
 
-        yield 'pl наст 2ед' => [Language::Polish, 'czytać', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'czytasz'];
+        yield 'pl наст 2ед' => [
+            Language::Polish, 'czytać', Tense::Present, Person::Second, GrammaticalNumber::Singular, 'czytasz',
+        ];
 
-        yield 'pl наст 3ед' => [Language::Polish, 'czytać', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'czyta'];
+        yield 'pl наст 3ед' => [
+            Language::Polish, 'czytać', Tense::Present, Person::Third, GrammaticalNumber::Singular, 'czyta',
+        ];
 
-        yield 'pl наст 1мн' => [Language::Polish, 'czytać', Tense::Present, Person::First, GrammaticalNumber::Plural, 'czytamy'];
+        yield 'pl наст 1мн' => [
+            Language::Polish, 'czytać', Tense::Present, Person::First, GrammaticalNumber::Plural, 'czytamy',
+        ];
 
-        yield 'pl наст 2мн' => [Language::Polish, 'czytać', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'czytacie'];
+        yield 'pl наст 2мн' => [
+            Language::Polish, 'czytać', Tense::Present, Person::Second, GrammaticalNumber::Plural, 'czytacie',
+        ];
 
-        yield 'pl наст 3мн' => [Language::Polish, 'czytać', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'czytają'];
+        yield 'pl наст 3мн' => [
+            Language::Polish, 'czytać', Tense::Present, Person::Third, GrammaticalNumber::Plural, 'czytają',
+        ];
 
-        yield 'pl буд 1ед' => [Language::Polish, 'czytać', Tense::Future, Person::First, GrammaticalNumber::Singular, 'będę czytać'];
+        yield 'pl буд 1ед' => [
+            Language::Polish, 'czytać', Tense::Future, Person::First, GrammaticalNumber::Singular, 'będę czytać',
+        ];
 
-        yield 'pl буд 3мн' => [Language::Polish, 'czytać', Tense::Future, Person::Third, GrammaticalNumber::Plural, 'będą czytać'];
+        yield 'pl буд 3мн' => [
+            Language::Polish, 'czytać', Tense::Future, Person::Third, GrammaticalNumber::Plural, 'będą czytać',
+        ];
 
-        yield 'pl прош 1ед' => [Language::Polish, 'czytać', Tense::Past, Person::First, GrammaticalNumber::Singular, 'czytałem'];
+        yield 'pl прош 1ед' => [
+            Language::Polish, 'czytać', Tense::Past, Person::First, GrammaticalNumber::Singular, 'czytałem',
+        ];
 
-        yield 'pl прош 2ед' => [Language::Polish, 'czytać', Tense::Past, Person::Second, GrammaticalNumber::Singular, 'czytałeś'];
+        yield 'pl прош 2ед' => [
+            Language::Polish, 'czytać', Tense::Past, Person::Second, GrammaticalNumber::Singular, 'czytałeś',
+        ];
 
-        yield 'pl прош 3ед' => [Language::Polish, 'czytać', Tense::Past, Person::Third, GrammaticalNumber::Singular, 'czytał'];
+        yield 'pl прош 3ед' => [
+            Language::Polish, 'czytać', Tense::Past, Person::Third, GrammaticalNumber::Singular, 'czytał',
+        ];
 
-        yield 'pl прош 1мн' => [Language::Polish, 'czytać', Tense::Past, Person::First, GrammaticalNumber::Plural, 'czytaliśmy'];
+        yield 'pl прош 1мн' => [
+            Language::Polish, 'czytać', Tense::Past, Person::First, GrammaticalNumber::Plural, 'czytaliśmy',
+        ];
 
-        yield 'pl прош 2мн' => [Language::Polish, 'czytać', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'czytaliście'];
+        yield 'pl прош 2мн' => [
+            Language::Polish, 'czytać', Tense::Past, Person::Second, GrammaticalNumber::Plural, 'czytaliście',
+        ];
 
-        yield 'pl прош 3мн' => [Language::Polish, 'czytać', Tense::Past, Person::Third, GrammaticalNumber::Plural, 'czytali'];
+        yield 'pl прош 3мн' => [
+            Language::Polish, 'czytać', Tense::Past, Person::Third, GrammaticalNumber::Plural, 'czytali',
+        ];
 
-        yield 'pl не I группа → как есть' => [Language::Polish, 'robić', Tense::Present, Person::First, GrammaticalNumber::Singular, 'robić'];
+        yield 'pl не I группа → как есть' => [
+            Language::Polish, 'robić', Tense::Present, Person::First, GrammaticalNumber::Singular, 'robić',
+        ];
 
-        yield 'pl верхний регистр CZYTAĆ → czytam' => [Language::Polish, 'CZYTAĆ', Tense::Present, Person::First, GrammaticalNumber::Singular, 'czytam'];
+        yield 'pl верхний регистр CZYTAĆ → czytam' => [
+            Language::Polish, 'CZYTAĆ', Tense::Present, Person::First, GrammaticalNumber::Singular, 'czytam',
+        ];
     }
 
     #[DataProvider('conjugateCases')]

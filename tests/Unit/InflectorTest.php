@@ -485,10 +485,16 @@ final class InflectorTest extends TestCase
         // По одному ложному условию (искусственные комбинации, недостижимые в проде):
         // каждое доказывает, что соответствующая конъюнкция необходима.
         self::assertFalse($call(Language::German, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'));
-        self::assertFalse($call(Language::Russian, Tense::Present, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'));
+        self::assertFalse(
+            $call(Language::Russian, Tense::Present, GrammaticalNumber::Singular, Gender::Feminine, 'бегал'),
+        );
         self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Plural, Gender::Feminine, 'бегал'));
-        self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Masculine, 'бегал'));
-        self::assertFalse($call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегает'));
+        self::assertFalse(
+            $call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Masculine, 'бегал'),
+        );
+        self::assertFalse(
+            $call(Language::Russian, Tense::Past, GrammaticalNumber::Singular, Gender::Feminine, 'бегает'),
+        );
     }
 
     /**
