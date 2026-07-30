@@ -120,6 +120,35 @@ final class German extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'Januar', 2 => 'Februar', 3 => 'März', 4 => 'April',
+            5 => 'Mai', 6 => 'Juni', 7 => 'Juli', 8 => 'August',
+            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Dezember',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Немецкая дата: день с порядковой точкой, месяц в именительном —
+     * «5. März 2024». Падеж не влияет на общепринятый числовой формат.
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = $day . '. ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' ' . $year;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     public function decline(string $word, GrammaticalCase $case, GrammaticalNumber $number): string
     {
         if ($word === '') {

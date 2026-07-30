@@ -86,4 +86,23 @@ interface LanguageRulesInterface
      * @return Gender|null род либо null, если правило не применимо
      */
     public function detectGender(string $word): ?Gender;
+
+    /**
+     * Отформатировать дату: день (число), название месяца и, если задан, год.
+     *
+     * Месяц и год приводятся к падежу `$case` в языках со склонением
+     * существительных (русский: «5 марта 2024 года», «8 марту»); в языках без
+     * падежей падеж игнорируется, а формат следует локальной норме (немецкий:
+     * «5. März 2024», испанский: «5 de marzo de 2024»).
+     *
+     * @param int $day день месяца
+     * @param int $month номер месяца (1–12)
+     * @param int|null $year год либо null, если год не нужен
+     * @param GrammaticalCase $case падеж (для склоняемых языков)
+     *
+     * @return string отформатированная дата
+     *
+     * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
+     */
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string;
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\Tense;
@@ -126,6 +127,34 @@ final class Spanish extends AbstractRules
             'dinero', 'agua', 'leche', 'arroz', 'tiempo', 'música', 'amor',
             'lunes', 'martes', 'análisis', 'crisis',
         ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
+            5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
+            9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Испанская дата с предлогами: «5 de marzo de 2024». Падеж на формат не влияет.
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = $day . ' de ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' de ' . $year;
     }
 
     /**
