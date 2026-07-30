@@ -14,8 +14,8 @@ numeral agreement, numbers-to-words and transliteration.
 composer require cloud-castle/inflector
 ```
 
-Quick links: [Home](Home.md) · [Date formatting](Date-Formatting.md) ·
-[Comparison](Comparison.md)
+Quick links: [Home](Home.md) · [Declension](Declension.md) ·
+[Date formatting](Date-Formatting.md) · [Comparison](Comparison.md)
 
 ---
 
