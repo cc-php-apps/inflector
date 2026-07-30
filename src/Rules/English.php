@@ -127,6 +127,10 @@ final class English extends AbstractRules
             'nucleus' => 'nuclei',
             'focus' => 'foci',
             'fungus' => 'fungi',
+            'radius' => 'radii',
+            'syllabus' => 'syllabi',
+            'stimulus' => 'stimuli',
+            'alumnus' => 'alumni',
             'die' => 'dice',
         ];
     }
