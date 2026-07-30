@@ -80,6 +80,8 @@ echo $ru->wordsToNumber('тысяча двадцать');  // 1020
   форм масштабов (польский/болгарский/румынский). Отдельный публичный `NumberConverter`.
 - **Определение рода** слова и имени, **определение языка** текста.
 - **Транслитерация** латиница↔кириллица в обе стороны (обратимо).
+- **Форматирование дат** (`formatDate` / `formatDateTime`) на всех 8 языках: локальный
+  порядок и падеж месяца — «5 марта 2024 года», «5. März 2024», «5 de marzo de 2024».
 
 ## Примеры по возможностям
 
@@ -104,6 +106,11 @@ use CloudCastle\Inflector\GrammaticalCase;
 $ru = new Inflector(Language::Russian);
 $ru->decline('книга', GrammaticalCase::Dative);   // «книге»
 $ru->decline('Москва', GrammaticalCase::Prepositional); // «Москве»
+
+// Беглая гласная: словарь для непредсказуемых, эвристика для продуктивного «-ец».
+$ru->decline('отец', GrammaticalCase::Genitive);   // «отца» (не «отеца»)
+$ru->decline('угол', GrammaticalCase::Genitive);   // «угла»
+$ru->decline('любовь', GrammaticalCase::Genitive); // «любви»
 
 // Согласование существительного с количеством.
 $ru->pluralizeByCount('город', 1);   // «город»
@@ -149,6 +156,22 @@ $de->numberToWords(125);          // «einhundertfünfundzwanzig»
 
 $fr = new Inflector(Language::French);
 $fr->numberToWords(99);           // «quatre-vingt-dix-neuf»
+```
+
+### Форматирование дат (8 языков)
+
+```php
+use CloudCastle\Inflector\GrammaticalCase;
+
+$ru = new Inflector(Language::Russian);
+$ru->formatDate(5, 3, 2024);                          // «5 марта 2024 года»
+$ru->formatDate(8, 3, null, GrammaticalCase::Dative); // «8 марту»
+$ru->formatDateTime(new DateTimeImmutable('2024-12-31')); // «31 декабря 2024 года»
+
+(new Inflector(Language::German))->formatDate(5, 3, 2024);   // «5. März 2024»
+(new Inflector(Language::Spanish))->formatDate(5, 3, 2024);  // «5 de marzo de 2024»
+(new Inflector(Language::Polish))->formatDate(5, 3, 2024);   // «5 marca 2024»
+(new Inflector(Language::French))->formatDate(1, 1, 2024);   // «1er janvier 2024»
 ```
 
 ### Определение рода, языка и транслитерация
