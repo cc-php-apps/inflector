@@ -178,7 +178,15 @@ final class RussianTest extends TestCase
         yield 'линия Д (ии)' => ['линия', GrammaticalCase::Dative, 'линии'];
 
         yield 'линия П (ии)' => ['линия', GrammaticalCase::Prepositional, 'линии'];
+    }
 
+    /**
+     * Склонение среднего рода, 3-го склонения, мужских слов и месяцев на «-ь».
+     *
+     * @return iterable<string, array{string, GrammaticalCase, string}>
+     */
+    public static function singularDeclensionNeuterAndSoftCases(): iterable
+    {
         // средний род (окно, море, здание)
         yield 'окно Р' => ['окно', GrammaticalCase::Genitive, 'окна'];
 
@@ -201,6 +209,21 @@ final class RussianTest extends TestCase
         yield 'море П' => ['море', GrammaticalCase::Prepositional, 'море'];
 
         yield 'здание П (ии)' => ['здание', GrammaticalCase::Prepositional, 'здании'];
+
+        // разносклоняемые на «-мя» (наращение «-ен-»): знамя → знамени, творительный знаменем
+        yield 'знамя Р' => ['знамя', GrammaticalCase::Genitive, 'знамени'];
+
+        yield 'знамя Д' => ['знамя', GrammaticalCase::Dative, 'знамени'];
+
+        yield 'знамя П' => ['знамя', GrammaticalCase::Prepositional, 'знамени'];
+
+        yield 'знамя Т' => ['знамя', GrammaticalCase::Instrumental, 'знаменем'];
+
+        yield 'знамя В (исходная)' => ['знамя', GrammaticalCase::Accusative, 'знамя'];
+
+        yield 'знамя И (исходная)' => ['знамя', GrammaticalCase::Nominative, 'знамя'];
+
+        yield 'семя Р' => ['семя', GrammaticalCase::Genitive, 'семени'];
 
         // 3-е склонение (ночь)
         yield 'ночь Р' => ['ночь', GrammaticalCase::Genitive, 'ночи'];
@@ -228,11 +251,32 @@ final class RussianTest extends TestCase
 
         yield 'учитель Р (суффикс -тель)' => ['учитель', GrammaticalCase::Genitive, 'учителя'];
 
+        // месяцы мужского рода на «-ь» (2-е склонение): февраль → февраля, не «феврали».
+        // февраль/апрель/июнь/июль — по списку, сентябрь…декабрь — по суффиксу «-брь».
+        yield 'февраль Р' => ['февраль', GrammaticalCase::Genitive, 'февраля'];
+
+        yield 'февраль Д' => ['февраль', GrammaticalCase::Dative, 'февралю'];
+
+        yield 'февраль Т' => ['февраль', GrammaticalCase::Instrumental, 'февралем'];
+
+        yield 'февраль П' => ['февраль', GrammaticalCase::Prepositional, 'феврале'];
+
+        yield 'апрель Р' => ['апрель', GrammaticalCase::Genitive, 'апреля'];
+
+        yield 'июнь Р' => ['июнь', GrammaticalCase::Genitive, 'июня'];
+
+        yield 'июль Р' => ['июль', GrammaticalCase::Genitive, 'июля'];
+
+        yield 'декабрь Р (суффикс -брь)' => ['декабрь', GrammaticalCase::Genitive, 'декабря'];
+
+        yield 'сентябрь Т (суффикс -брь)' => ['сентябрь', GrammaticalCase::Instrumental, 'сентябрем'];
+
         // несклоняемое
         yield 'кофе Р' => ['кофе', GrammaticalCase::Genitive, 'кофе'];
     }
 
     #[DataProvider('singularDeclensionCases')]
+    #[DataProvider('singularDeclensionNeuterAndSoftCases')]
     public function testDeclineSingular(string $word, GrammaticalCase $case, string $expected): void
     {
         self::assertSame($expected, $this->inflector->decline($word, $case));
@@ -280,6 +324,10 @@ final class RussianTest extends TestCase
         yield 'здания Р (й)' => ['здание', GrammaticalCase::Genitive, 'зданий'];
 
         yield 'няни Т (ями)' => ['няня', GrammaticalCase::Instrumental, 'нянями'];
+
+        yield 'февралей Р (месяц на -ь)' => ['февраль', GrammaticalCase::Genitive, 'февралей'];
+
+        yield 'декабрей Р (месяц на -брь)' => ['декабрь', GrammaticalCase::Genitive, 'декабрей'];
     }
 
     #[DataProvider('pluralDeclensionCases')]
@@ -367,6 +415,37 @@ final class RussianTest extends TestCase
         self::assertSame('рублей', $this->inflector->pluralizeByCount('рубль', 5));
         self::assertSame('рубля', $this->inflector->pluralizeByCount('рубль', 22));
         self::assertSame('коня', $this->inflector->pluralizeByCount('конь', 2));
+    }
+
+    public function testPluralizeByCountMonthsOnSoftSign(): void
+    {
+        // Месяцы мужского рода на «-ь»: «2 февраля / 5 февралей», не «2 феврали».
+        self::assertSame('февраль', $this->inflector->pluralizeByCount('февраль', 1));
+        self::assertSame('февраля', $this->inflector->pluralizeByCount('февраль', 2));
+        self::assertSame('февралей', $this->inflector->pluralizeByCount('февраль', 5));
+
+        // Месяц по суффиксу «-брь».
+        self::assertSame('декабря', $this->inflector->pluralizeByCount('декабрь', 3));
+        self::assertSame('декабрей', $this->inflector->pluralizeByCount('декабрь', 7));
+    }
+
+    public function testDetectGenderMonthsOnSoftSign(): void
+    {
+        $rules = new Russian();
+        $months = [
+            'январь', 'февраль', 'апрель', 'июнь', 'июль',
+            'сентябрь', 'октябрь', 'ноябрь', 'декабрь',
+        ];
+
+        // Все месяцы на «-ь» — мужского рода: январь и «-брь» по суффиксам,
+        // февраль/апрель/июнь/июль — по явному списку.
+        foreach ($months as $month) {
+            self::assertSame(Gender::Masculine, $rules->detectGender($month), $month);
+        }
+
+        // Женские существительные на «-ь» остаются женскими (суффикс «-брь» их не задевает).
+        self::assertSame(Gender::Feminine, $rules->detectGender('дверь'));
+        self::assertSame(Gender::Feminine, $rules->detectGender('соль'));
     }
 
     public function testConjugatePast(): void

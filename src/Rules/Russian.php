@@ -63,6 +63,11 @@ final class Russian extends AbstractRules
      * родительный на «-я» (рубль → рубля), а не «-и» как у женского 3-го склонения.
      * Слова с беглой гласной (день → дня, огонь → огня) сюда не входят.
      *
+     * Названия месяцев на «-ь» — мужского рода (февраль → февраля, а не «феврали»);
+     * январь и месяцы на «-брь» распознаются суффиксами {@see MASCULINE_SOFT_SUFFIXES},
+     * остальные (февраль, апрель, июнь, июль) перечислены явно, так как их окончания
+     * «-аль/-ель/-нь/-ль» неоднозначны по роду (ср. женские сталь, ель, тень).
+     *
      * @var list<string>
      */
     private const MASCULINE_SOFT = [
@@ -70,14 +75,17 @@ final class Russian extends AbstractRules
         'олень', 'лось', 'гусь', 'зять', 'тесть', 'лебедь', 'голубь', 'окунь',
         'журавль', 'словарь', 'календарь', 'секретарь', 'вратарь', 'токарь',
         'учитель', 'писатель', 'водитель', 'руководитель', 'преподаватель',
+        'февраль', 'апрель', 'июнь', 'июль',
     ];
 
     /**
-     * Суффиксы существительных мужского рода на «-ь» (учитель, словарь, пузырь).
+     * Суффиксы существительных мужского рода на «-ь» (учитель, словарь, пузырь,
+     * сентябрь). Суффикс «-брь» покрывает месяцы сентябрь/октябрь/ноябрь/декабрь —
+     * других существительных на «-брь» в русском нет, поэтому он однозначно мужской.
      *
      * @var list<string>
      */
-    private const MASCULINE_SOFT_SUFFIXES = ['тель', 'арь', 'ырь'];
+    private const MASCULINE_SOFT_SUFFIXES = ['тель', 'арь', 'ырь', 'брь'];
 
     /**
      * Существительные мужского рода на «-а/-я» (папа, дядя): исключения к тому,
@@ -285,7 +293,9 @@ final class Russian extends AbstractRules
         // ветвление по окончанию оформлено match'ем по самому символу.
         return match ($last) {
             'а' => $this->declineFirstHard($word, $base, $case),
-            'я' => $this->declineFirstSoft($word, $base, $case),
+            'я' => str_ends_with($word, 'мя')
+                ? $this->declineNeuterMya($word, $case)
+                : $this->declineFirstSoft($word, $base, $case),
             'о' => $this->declineNeuterHard($word, $base, $case),
             'е' => $this->declineNeuterSoft($word, $base, $case),
             'ь' => $this->isMasculineSoft($word)
@@ -386,6 +396,26 @@ final class Russian extends AbstractRules
             GrammaticalCase::Dative => $base . 'ю',
             GrammaticalCase::Instrumental => $base . 'ем',
             GrammaticalCase::Prepositional => $onIje ? $base . 'и' : $word,
+            default => $word,
+        };
+    }
+
+    /**
+     * Разносклоняемые существительные среднего рода на «-мя» (время, знамя, семя):
+     * во всех косвенных падежах единственного числа основа наращивается суффиксом
+     * «-ен-» (знамя → знамени, творительный знаменем). Именительный и винительный —
+     * исходная форма. Точные формы частотных слов (время, имя) берутся из словаря
+     * раньше правил; здесь покрываются остальные слова закрытого класса.
+     */
+    private function declineNeuterMya(string $word, GrammaticalCase $case): string
+    {
+        $stem = mb_substr($word, 0, -1);
+
+        return match ($case) {
+            GrammaticalCase::Genitive,
+            GrammaticalCase::Dative,
+            GrammaticalCase::Prepositional => $stem . 'ени',
+            GrammaticalCase::Instrumental => $stem . 'енем',
             default => $word,
         };
     }
