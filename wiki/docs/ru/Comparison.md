@@ -1,4 +1,4 @@
-**🇷🇺 Русский** · [🇬🇧 English](../en/Comparison.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Comparison.md) · [🇩🇪 Deutsch](../de/Comparison.md) · [🇫🇷 Français](../fr/Comparison.md) · [🇪🇸 Español](../es/Comparison.md) · [🇮🇹 Italiano](../it/Comparison.md)
 
 # Сравнение с аналогами
 
@@ -61,4 +61,4 @@ _Пик памяти на 40 000 операций (изолированный п
 
 ---
 
-**🇷🇺 Русский** · [🇬🇧 English](../en/Comparison.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Comparison.md) · [🇩🇪 Deutsch](../de/Comparison.md) · [🇫🇷 Français](../fr/Comparison.md) · [🇪🇸 Español](../es/Comparison.md) · [🇮🇹 Italiano](../it/Comparison.md)
