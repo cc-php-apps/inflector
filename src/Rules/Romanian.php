@@ -99,6 +99,19 @@ final class Romanian extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'ianuarie', 2 => 'februarie', 3 => 'martie', 4 => 'aprilie',
+            5 => 'mai', 6 => 'iunie', 7 => 'iulie', 8 => 'august',
+            9 => 'septembrie', 10 => 'octombrie', 11 => 'noiembrie', 12 => 'decembrie',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     public function pluralizeByCount(string $word, int $count): string
     {
         // Множественное существительного едино для few и other — различается

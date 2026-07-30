@@ -8,6 +8,7 @@ use CloudCastle\Dictionary\Gender;
 use CloudCastle\Inflector\Contract\LanguageRulesInterface;
 use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
+use InvalidArgumentException;
 
 /**
  * Базовая реализация правил языка на регулярных выражениях.
@@ -77,6 +78,13 @@ abstract class AbstractRules implements LanguageRulesInterface
     abstract protected function uncountable(): array;
 
     /**
+     * Названия месяцев языка в именительном падеже, индекс 1..12.
+     *
+     * @return array<int, string> названия месяцев по номеру
+     */
+    abstract protected function monthNames(): array;
+
+    /**
      * {@inheritDoc}
      */
     #[\Override]
@@ -127,6 +135,39 @@ abstract class AbstractRules implements LanguageRulesInterface
         // По умолчанию падежная морфология существительных отсутствует:
         // возвращается форма нужного числа без падежных изменений.
         return $number === GrammaticalNumber::Plural ? $this->pluralize($word) : $word;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Базовый формат «день месяц [год]» — для языков без падежной морфологии
+     * существительных (английский, французский, румынский); падеж игнорируется.
+     * Языки со склонением месяца/года (русский, немецкий, испанский, польский)
+     * переопределяют метод.
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = $day . ' ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' ' . $year;
+    }
+
+    /**
+     * Название месяца по номеру (1–12) в именительном падеже.
+     *
+     * @param int $month номер месяца
+     *
+     * @return string название месяца
+     *
+     * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
+     */
+    protected function monthName(int $month): string
+    {
+        return $this->monthNames()[$month]
+            ?? throw new InvalidArgumentException(\sprintf('Недопустимый номер месяца: %d.', $month));
     }
 
     /**
@@ -249,7 +290,9 @@ abstract class AbstractRules implements LanguageRulesInterface
     /**
      * Перенести регистр первой буквы исходного слова на результат.
      *
-     * @param non-empty-string $source исходное слово
+     * Пустое исходное слово оставляет результат без изменений.
+     *
+     * @param string $source исходное слово
      * @param string $result результат в нижнем регистре
      *
      * @return string результат с согласованным регистром первой буквы

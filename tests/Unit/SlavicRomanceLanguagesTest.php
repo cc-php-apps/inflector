@@ -172,7 +172,7 @@ final class SlavicRomanceLanguagesTest extends TestCase
     /**
      * @return iterable<string, array{Language, string, Tense, Person, GrammaticalNumber, string}>
      */
-    public static function conjugateCases(): iterable
+    public static function conjugateCasesBulgarian(): iterable
     {
         // Болгарский (а-спряжение, словарная форма «искам»)
         yield 'bg наст 1ед' => [
@@ -230,7 +230,13 @@ final class SlavicRomanceLanguagesTest extends TestCase
         yield 'bg верхний регистр ИСКАМ → искам' => [
             Language::Bulgarian, 'ИСКАМ', Tense::Present, Person::First, GrammaticalNumber::Singular, 'искам',
         ];
+    }
 
+    /**
+     * @return iterable<string, array{Language, string, Tense, Person, GrammaticalNumber, string}>
+     */
+    public static function conjugateCasesRomanian(): iterable
+    {
         // Румынский (I группа, инфинитив «cânta»)
         yield 'ro наст 1ед' => [
             Language::Romanian, 'cânta', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt',
@@ -279,7 +285,13 @@ final class SlavicRomanceLanguagesTest extends TestCase
         yield 'ro верхний регистр CÂNTA → cânt' => [
             Language::Romanian, 'CÂNTA', Tense::Present, Person::First, GrammaticalNumber::Singular, 'cânt',
         ];
+    }
 
+    /**
+     * @return iterable<string, array{Language, string, Tense, Person, GrammaticalNumber, string}>
+     */
+    public static function conjugateCasesPolish(): iterable
+    {
         // Польский (I группа, инфинитив «czytać»)
         yield 'pl наст 1ед' => [
             Language::Polish, 'czytać', Tense::Present, Person::First, GrammaticalNumber::Singular, 'czytam',
@@ -346,7 +358,9 @@ final class SlavicRomanceLanguagesTest extends TestCase
         ];
     }
 
-    #[DataProvider('conjugateCases')]
+    #[DataProvider('conjugateCasesBulgarian')]
+    #[DataProvider('conjugateCasesRomanian')]
+    #[DataProvider('conjugateCasesPolish')]
     public function testConjugate(
         Language $language,
         string $verb,

@@ -14,6 +14,7 @@ use CloudCastle\Inflector\Rules\AbstractRules;
 use CloudCastle\Inflector\Rules\English;
 use CloudCastle\Inflector\Rules\Russian;
 use CloudCastle\Inflector\Tense;
+use DateTimeImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -78,6 +79,10 @@ final class RussianTest extends TestCase
         yield '-це' => ['сердце', 'сердца'];
 
         yield '-ий' => ['гений', 'гении'];
+
+        yield 'беглый -ец (эвристика)' => ['юнец', 'юнцы'];
+
+        yield 'небеглый -ец (кластер)' => ['мудрец', 'мудрецы'];
     }
 
     #[DataProvider('pluralCases')]
@@ -178,7 +183,15 @@ final class RussianTest extends TestCase
         yield 'линия Д (ии)' => ['линия', GrammaticalCase::Dative, 'линии'];
 
         yield 'линия П (ии)' => ['линия', GrammaticalCase::Prepositional, 'линии'];
+    }
 
+    /**
+     * Склонение среднего рода, 3-го склонения, мужских слов и месяцев на «-ь».
+     *
+     * @return iterable<string, array{string, GrammaticalCase, string}>
+     */
+    public static function singularDeclensionNeuterAndSoftCases(): iterable
+    {
         // средний род (окно, море, здание)
         yield 'окно Р' => ['окно', GrammaticalCase::Genitive, 'окна'];
 
@@ -201,6 +214,21 @@ final class RussianTest extends TestCase
         yield 'море П' => ['море', GrammaticalCase::Prepositional, 'море'];
 
         yield 'здание П (ии)' => ['здание', GrammaticalCase::Prepositional, 'здании'];
+
+        // разносклоняемые на «-мя» (наращение «-ен-»): знамя → знамени, творительный знаменем
+        yield 'знамя Р' => ['знамя', GrammaticalCase::Genitive, 'знамени'];
+
+        yield 'знамя Д' => ['знамя', GrammaticalCase::Dative, 'знамени'];
+
+        yield 'знамя П' => ['знамя', GrammaticalCase::Prepositional, 'знамени'];
+
+        yield 'знамя Т' => ['знамя', GrammaticalCase::Instrumental, 'знаменем'];
+
+        yield 'знамя В (исходная)' => ['знамя', GrammaticalCase::Accusative, 'знамя'];
+
+        yield 'знамя И (исходная)' => ['знамя', GrammaticalCase::Nominative, 'знамя'];
+
+        yield 'семя Р' => ['семя', GrammaticalCase::Genitive, 'семени'];
 
         // 3-е склонение (ночь)
         yield 'ночь Р' => ['ночь', GrammaticalCase::Genitive, 'ночи'];
@@ -228,14 +256,142 @@ final class RussianTest extends TestCase
 
         yield 'учитель Р (суффикс -тель)' => ['учитель', GrammaticalCase::Genitive, 'учителя'];
 
+        // месяцы мужского рода на «-ь» (2-е склонение): февраль → февраля, не «феврали».
+        // февраль/апрель/июнь/июль — по списку, сентябрь…декабрь — по суффиксу «-брь».
+        yield 'февраль Р' => ['февраль', GrammaticalCase::Genitive, 'февраля'];
+
+        yield 'февраль Д' => ['февраль', GrammaticalCase::Dative, 'февралю'];
+
+        yield 'февраль Т' => ['февраль', GrammaticalCase::Instrumental, 'февралем'];
+
+        yield 'февраль П' => ['февраль', GrammaticalCase::Prepositional, 'феврале'];
+
+        yield 'апрель Р' => ['апрель', GrammaticalCase::Genitive, 'апреля'];
+
+        yield 'июнь Р' => ['июнь', GrammaticalCase::Genitive, 'июня'];
+
+        yield 'июль Р' => ['июль', GrammaticalCase::Genitive, 'июля'];
+
+        yield 'декабрь Р (суффикс -брь)' => ['декабрь', GrammaticalCase::Genitive, 'декабря'];
+
+        yield 'сентябрь Т (суффикс -брь)' => ['сентябрь', GrammaticalCase::Instrumental, 'сентябрем'];
+
         // несклоняемое
         yield 'кофе Р' => ['кофе', GrammaticalCase::Genitive, 'кофе'];
     }
 
+    /**
+     * Беглая гласная: словарные слова (точный творительный и одушевлённость)
+     * и продуктивный хвост на «-ец» (эвристика правил).
+     *
+     * @return iterable<string, array{string, GrammaticalCase, string}>
+     */
+    public static function fleetingVowelSingularCases(): iterable
+    {
+        // Словарь: беглая «о»/«е» непредсказуема по окончанию (угол → угла).
+        yield 'угол Р (словарь)' => ['угол', GrammaticalCase::Genitive, 'угла'];
+
+        yield 'огонь Т (словарь)' => ['огонь', GrammaticalCase::Instrumental, 'огнём'];
+
+        yield 'лёд Р (словарь)' => ['лёд', GrammaticalCase::Genitive, 'льда'];
+
+        yield 'узел П (словарь)' => ['узел', GrammaticalCase::Prepositional, 'узле'];
+
+        // Женский род 3-го склонения: беглая «о» (любовь → любви, не «любови»).
+        yield 'любовь Р (словарь)' => ['любовь', GrammaticalCase::Genitive, 'любви'];
+
+        yield 'любовь Т (словарь)' => ['любовь', GrammaticalCase::Instrumental, 'любовью'];
+
+        // «-ец» из словаря: точный творительный (ударный отцо́м / безударный па́льцем)
+        // и винительный одушевлённых (отец → отца).
+        yield 'отец Р (одуш., словарь)' => ['отец', GrammaticalCase::Genitive, 'отца'];
+
+        yield 'отец В = Р (одуш., словарь)' => ['отец', GrammaticalCase::Accusative, 'отца'];
+
+        yield 'отец Т (ударный, словарь)' => ['отец', GrammaticalCase::Instrumental, 'отцом'];
+
+        yield 'палец Т (безударный, словарь)' => ['палец', GrammaticalCase::Instrumental, 'пальцем'];
+
+        yield 'заяц Р (беглая «я», словарь)' => ['заяц', GrammaticalCase::Genitive, 'зайца'];
+
+        // Эвристика правил: продуктивный хвост на «-ец» (нет в словаре).
+        yield 'юнец Р (эвристика)' => ['юнец', GrammaticalCase::Genitive, 'юнца'];
+
+        yield 'юнец Т (эвристика, ударный дефолт)' => ['юнец', GrammaticalCase::Instrumental, 'юнцом'];
+
+        yield 'глупец Д (эвристика)' => ['глупец', GrammaticalCase::Dative, 'глупцу'];
+
+        yield 'старец Р (эвристика, беглая)' => ['старец', GrammaticalCase::Genitive, 'старца'];
+
+        yield 'пловец П (эвристика)' => ['пловец', GrammaticalCase::Prepositional, 'пловце'];
+
+        // Кластер согласных перед «-ец» удерживает «е» — беглости нет.
+        yield 'мудрец Р (кластер, не беглая)' => ['мудрец', GrammaticalCase::Genitive, 'мудреца'];
+
+        yield 'жрец Р (кластер, не беглая)' => ['жрец', GrammaticalCase::Genitive, 'жреца'];
+    }
+
     #[DataProvider('singularDeclensionCases')]
+    #[DataProvider('singularDeclensionNeuterAndSoftCases')]
+    #[DataProvider('fleetingVowelSingularCases')]
     public function testDeclineSingular(string $word, GrammaticalCase $case, string $expected): void
     {
         self::assertSame($expected, $this->inflector->decline($word, $case));
+    }
+
+    public function testFleetingTsHeuristicViaRules(): void
+    {
+        // Прямой вызов правил (в обход словаря) покрывает продуктивную эвристику
+        // «-ец»: у частотных слов формы берёт словарь, но правило должно
+        // самостоятельно склонять любой продуктивный «-ец».
+        $rules = new Russian();
+        $gen = GrammaticalCase::Genitive;
+        $single = GrammaticalNumber::Singular;
+        $plural = GrammaticalNumber::Plural;
+
+        // Гласная перед «-ец» → вставка «й» (боец → бойц-), все падежи ед. и мн.
+        self::assertSame('бойца', $rules->decline('боец', $gen, $single));
+        self::assertSame('бойцу', $rules->decline('боец', GrammaticalCase::Dative, $single));
+        self::assertSame('бойцом', $rules->decline('боец', GrammaticalCase::Instrumental, $single));
+        self::assertSame('бойце', $rules->decline('боец', GrammaticalCase::Prepositional, $single));
+        self::assertSame('боец', $rules->decline('боец', GrammaticalCase::Accusative, $single));
+        self::assertSame('бойцы', $rules->decline('боец', GrammaticalCase::Nominative, $plural));
+        self::assertSame('бойцов', $rules->decline('боец', $gen, $plural));
+        self::assertSame('бойцам', $rules->decline('боец', GrammaticalCase::Dative, $plural));
+        self::assertSame('бойцами', $rules->decline('боец', GrammaticalCase::Instrumental, $plural));
+        self::assertSame('бойцах', $rules->decline('боец', GrammaticalCase::Prepositional, $plural));
+
+        // Согласный + «л» → смягчение (палец → пальц-).
+        self::assertSame('пальца', $rules->decline('палец', $gen, $single));
+        self::assertSame('пальцы', $rules->decline('палец', GrammaticalCase::Nominative, $plural));
+
+        // Обычный согласный с гласной перед ним (отец → отц-, юнец → юнц-).
+        self::assertSame('отца', $rules->decline('отец', $gen, $single));
+        self::assertSame('юнца', $rules->decline('юнец', $gen, $single));
+
+        // Кластер согласных удерживает «е» (мудрец → мудреца, не «мудрца»).
+        self::assertSame('мудреца', $rules->decline('мудрец', $gen, $single));
+        self::assertSame('мудрецов', $rules->decline('мудрец', $gen, $plural));
+        self::assertSame('мудрецы', $rules->pluralize('мудрец'));
+
+        // Пустая основа (слово «ец») склоняется как обычное 2-е склонение.
+        self::assertSame('еца', $rules->decline('ец', $gen, $single));
+
+        // pluralize беглого «-ец» согласован со склонением.
+        self::assertSame('бойцы', $rules->pluralize('боец'));
+        self::assertSame('юнцы', $rules->pluralize('юнец'));
+
+        // Регистр первой буквы сохраняется, основа для анализа гласных
+        // приводится к нижнему регистру (Отец → Отца, а не «Отеца»).
+        self::assertSame('Бойца', $rules->decline('Боец', $gen, $single));
+        self::assertSame('Отца', $rules->decline('Отец', $gen, $single));
+        self::assertSame('Бойцов', $rules->decline('Боец', $gen, $plural));
+        self::assertSame('Юнцы', $rules->pluralize('Юнец'));
+
+        // Слова на «ц», но не на «-ец», беглыми не считаются (месяц → месяца).
+        self::assertSame('месяца', $rules->decline('месяц', $gen, $single));
+        self::assertSame('принца', $rules->decline('принц', $gen, $single));
+        self::assertSame('месяцы', $rules->pluralize('месяц'));
     }
 
     /**
@@ -280,6 +436,17 @@ final class RussianTest extends TestCase
         yield 'здания Р (й)' => ['здание', GrammaticalCase::Genitive, 'зданий'];
 
         yield 'няни Т (ями)' => ['няня', GrammaticalCase::Instrumental, 'нянями'];
+
+        yield 'февралей Р (месяц на -ь)' => ['февраль', GrammaticalCase::Genitive, 'февралей'];
+
+        yield 'декабрей Р (месяц на -брь)' => ['декабрь', GrammaticalCase::Genitive, 'декабрей'];
+
+        // беглая гласная во множественном: словарь (отцов, углов) и эвристика (юнцов)
+        yield 'отцов Р мн (словарь)' => ['отец', GrammaticalCase::Genitive, 'отцов'];
+
+        yield 'углов Р мн (словарь)' => ['угол', GrammaticalCase::Genitive, 'углов'];
+
+        yield 'юнцов Р мн (эвристика)' => ['юнец', GrammaticalCase::Genitive, 'юнцов'];
     }
 
     #[DataProvider('pluralDeclensionCases')]
@@ -369,6 +536,37 @@ final class RussianTest extends TestCase
         self::assertSame('коня', $this->inflector->pluralizeByCount('конь', 2));
     }
 
+    public function testPluralizeByCountMonthsOnSoftSign(): void
+    {
+        // Месяцы мужского рода на «-ь»: «2 февраля / 5 февралей», не «2 феврали».
+        self::assertSame('февраль', $this->inflector->pluralizeByCount('февраль', 1));
+        self::assertSame('февраля', $this->inflector->pluralizeByCount('февраль', 2));
+        self::assertSame('февралей', $this->inflector->pluralizeByCount('февраль', 5));
+
+        // Месяц по суффиксу «-брь».
+        self::assertSame('декабря', $this->inflector->pluralizeByCount('декабрь', 3));
+        self::assertSame('декабрей', $this->inflector->pluralizeByCount('декабрь', 7));
+    }
+
+    public function testDetectGenderMonthsOnSoftSign(): void
+    {
+        $rules = new Russian();
+        $months = [
+            'январь', 'февраль', 'апрель', 'июнь', 'июль',
+            'сентябрь', 'октябрь', 'ноябрь', 'декабрь',
+        ];
+
+        // Все месяцы на «-ь» — мужского рода: январь и «-брь» по суффиксам,
+        // февраль/апрель/июнь/июль — по явному списку.
+        foreach ($months as $month) {
+            self::assertSame(Gender::Masculine, $rules->detectGender($month), $month);
+        }
+
+        // Женские существительные на «-ь» остаются женскими (суффикс «-брь» их не задевает).
+        self::assertSame(Gender::Feminine, $rules->detectGender('дверь'));
+        self::assertSame(Gender::Feminine, $rules->detectGender('соль'));
+    }
+
     public function testConjugatePast(): void
     {
         self::assertSame('работал', $this->inflector->conjugate('работать', Tense::Past));
@@ -417,6 +615,30 @@ final class RussianTest extends TestCase
     {
         // Инфинитивы не на «-ть» (нести, печь) вне регулярной парадигмы.
         self::assertSame('нести', $this->inflector->conjugate('нести', Tense::Past));
+    }
+
+    public function testFormatDateRussian(): void
+    {
+        // Месяц и слово «год» склоняются по падежу; день и год — числами.
+        // По умолчанию падеж родительный — обычный для дат («5 марта»).
+        self::assertSame('5 марта 2024 года', $this->inflector->formatDate(5, 3, 2024));
+        self::assertSame('8 марту 2024 году', $this->inflector->formatDate(8, 3, 2024, GrammaticalCase::Dative));
+        self::assertSame(
+            '5 мартом 2024 годом',
+            $this->inflector->formatDate(5, 3, 2024, GrammaticalCase::Instrumental),
+        );
+        self::assertSame('5 марте 2024 году', $this->inflector->formatDate(5, 3, 2024, GrammaticalCase::Prepositional));
+        self::assertSame('5 март 2024 год', $this->inflector->formatDate(5, 3, 2024, GrammaticalCase::Nominative));
+
+        // Без года — только день и месяц; январь склоняется по суффиксу «-арь».
+        self::assertSame('1 мая', $this->inflector->formatDate(1, 5));
+        self::assertSame('9 января', $this->inflector->formatDate(9, 1));
+
+        // Из DateTimeInterface (по умолчанию родительный).
+        self::assertSame(
+            '5 марта 2024 года',
+            $this->inflector->formatDateTime(new DateTimeImmutable('2024-03-05')),
+        );
     }
 
     public function testDeclineEmptyAndNominativeReturnAsIs(): void

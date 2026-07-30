@@ -127,6 +127,10 @@ final class English extends AbstractRules
             'nucleus' => 'nuclei',
             'focus' => 'foci',
             'fungus' => 'fungi',
+            'radius' => 'radii',
+            'syllabus' => 'syllabi',
+            'stimulus' => 'stimuli',
+            'alumnus' => 'alumni',
             'die' => 'dice',
         ];
     }
@@ -142,6 +146,19 @@ final class English extends AbstractRules
             'fish', 'sheep', 'deer', 'aircraft', 'jeans', 'news',
             'furniture', 'luggage', 'advice', 'evidence', 'knowledge', 'staff',
             'traffic', 'water', 'sugar', 'salt', 'music', 'love', 'weather',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
+            5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
+            9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December',
         ];
     }
 

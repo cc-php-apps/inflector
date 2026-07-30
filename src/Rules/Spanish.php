@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\Tense;
@@ -11,8 +12,9 @@ use CloudCastle\Inflector\Tense;
 /**
  * Правила инфлексии испанского языка.
  *
- * Число существительных: безударный гласный → +s, -z → -ces, согласный или
- * ударный í/ú → +es; слова на безударный -s (lunes, análisis) не меняются.
+ * Число существительных: гласный (включая ударные á/é/ó, напр. sofá → sofás) → +s,
+ * -z → -ces, согласный или ударный í/ú → +es; слова на безударный -s
+ * (lunes, análisis) не меняются.
  * Падежной морфологии существительных нет — склонение возвращает форму нужного
  * числа. Спряжение регулярных глаголов трёх групп (-ar/-er/-ir): presente,
  * pretérito indefinido, futuro simple.
@@ -79,7 +81,7 @@ final class Spanish extends AbstractRules
         return [
             '/z$/u' => 'ces',
             '/([íú])$/u' => '$1es',
-            '/([aeiou])$/u' => '$1s',
+            '/([aeiouáéó])$/u' => '$1s',
             '/(is)$/u' => '$1',
             '/$/' => 'es',
         ];
@@ -95,7 +97,7 @@ final class Spanish extends AbstractRules
             '/ces$/u' => 'z',
             '/([íú])es$/u' => '$1',
             '/([dlrnj])es$/u' => '$1',
-            '/([aeiou])s$/u' => '$1',
+            '/([aeiouáéó])s$/u' => '$1',
             '/es$/u' => '',
         ];
     }
@@ -125,6 +127,34 @@ final class Spanish extends AbstractRules
             'dinero', 'agua', 'leche', 'arroz', 'tiempo', 'música', 'amor',
             'lunes', 'martes', 'análisis', 'crisis',
         ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'enero', 2 => 'febrero', 3 => 'marzo', 4 => 'abril',
+            5 => 'mayo', 6 => 'junio', 7 => 'julio', 8 => 'agosto',
+            9 => 'septiembre', 10 => 'octubre', 11 => 'noviembre', 12 => 'diciembre',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Испанская дата с предлогами: «5 de marzo de 2024». Падеж на формат не влияет.
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = $day . ' de ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' de ' . $year;
     }
 
     /**

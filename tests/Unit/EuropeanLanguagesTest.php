@@ -96,6 +96,12 @@ final class EuropeanLanguagesTest extends TestCase
 
         yield 'es análisis неизменное' => [Language::Spanish, 'análisis', 'análisis'];
 
+        yield 'es ударная á +s (sofá)' => [Language::Spanish, 'sofá', 'sofás'];
+
+        yield 'es ударная é +s (café)' => [Language::Spanish, 'café', 'cafés'];
+
+        yield 'es ударная ó +s (dominó)' => [Language::Spanish, 'dominó', 'dominós'];
+
         yield 'es неисчисляемое' => [Language::Spanish, 'dinero', 'dinero'];
 
         // Немецкий: неисчисляемое с заглавной
@@ -134,6 +140,10 @@ final class EuropeanLanguagesTest extends TestCase
         yield 'es ciudades' => [Language::Spanish, 'ciudades', 'ciudad'];
 
         yield 'es casas' => [Language::Spanish, 'casas', 'casa'];
+
+        yield 'es sofás → sofá (ударная á)' => [Language::Spanish, 'sofás', 'sofá'];
+
+        yield 'es cafés → café (ударная é)' => [Language::Spanish, 'cafés', 'café'];
     }
 
     #[DataProvider('singularCases')]

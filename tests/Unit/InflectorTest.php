@@ -78,6 +78,14 @@ final class InflectorTest extends TestCase
 
         yield 'irregular mouse' => ['mouse', 'mice'];
 
+        yield 'latin radius' => ['radius', 'radii'];
+
+        yield 'latin syllabus' => ['syllabus', 'syllabi'];
+
+        yield 'latin stimulus' => ['stimulus', 'stimuli'];
+
+        yield 'latin alumnus' => ['alumnus', 'alumni'];
+
         yield 'uncountable sheep' => ['sheep', 'sheep'];
 
         yield 'uncountable fish' => ['fish', 'fish'];
@@ -125,6 +133,10 @@ final class InflectorTest extends TestCase
         yield 'irregular children' => ['children', 'child'];
 
         yield 'irregular mice' => ['mice', 'mouse'];
+
+        yield 'latin radii' => ['radii', 'radius'];
+
+        yield 'latin alumni' => ['alumni', 'alumnus'];
 
         yield 'uncountable sheep' => ['sheep', 'sheep'];
 

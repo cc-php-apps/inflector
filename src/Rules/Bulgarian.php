@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\PluralRules;
@@ -77,6 +78,35 @@ final class Bulgarian extends AbstractRules
     protected function uncountable(): array
     {
         return ['мляко', 'ориз', 'захар', 'сол', 'музика', 'любов', 'време', 'злато'];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'януари', 2 => 'февруари', 3 => 'март', 4 => 'април',
+            5 => 'май', 6 => 'юни', 7 => 'юли', 8 => 'август',
+            9 => 'септември', 10 => 'октомври', 11 => 'ноември', 12 => 'декември',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Болгарская дата: «5 март 2024 г.». Существительные не склоняются;
+     * при указании года добавляется сокращение «г.».
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = $day . ' ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' ' . $year . ' г.';
     }
 
     /**

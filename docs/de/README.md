@@ -6,7 +6,9 @@
 
 # CloudCastle Inflector
 
-> Production-ready PHP 8.1+ package (CloudCastle Inflector).
+> Mehrsprachiger morphologischer Inflektor für PHP 8.1+ ohne Laufzeitabhängigkeiten:
+> Numerus, Kasusdeklination, Verbkonjugation, Numeruskongruenz, Genus- und
+> Spracherkennung, Zahlen in Worten und reversible Transliteration für acht Sprachen.
 
 > **Hinweis:** Diese README wird auf Russisch gepflegt und während der Entwicklung aktualisiert.
 > Die aktuelle, maßgebliche Version finden Sie im [russischen Original](../../README.md).

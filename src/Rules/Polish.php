@@ -92,6 +92,23 @@ final class Polish extends AbstractRules
 
     /**
      * {@inheritDoc}
+     *
+     * Польские даты используют родительный падеж месяца («5 marca», «1 stycznia»),
+     * поэтому названия приводятся сразу в родительном — базовый {@see formatDate}
+     * подставляет их без изменений.
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'stycznia', 2 => 'lutego', 3 => 'marca', 4 => 'kwietnia',
+            5 => 'maja', 6 => 'czerwca', 7 => 'lipca', 8 => 'sierpnia',
+            9 => 'września', 10 => 'października', 11 => 'listopada', 12 => 'grudnia',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
      */
     #[\Override]
     public function pluralizeByCount(string $word, int $count): string

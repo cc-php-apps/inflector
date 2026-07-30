@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\Tense;
@@ -113,6 +114,35 @@ final class French extends AbstractRules
     protected function uncountable(): array
     {
         return ['argent', 'eau', 'lait', 'riz', 'temps', 'musique', 'amour'];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    protected function monthNames(): array
+    {
+        return [
+            1 => 'janvier', 2 => 'février', 3 => 'mars', 4 => 'avril',
+            5 => 'mai', 6 => 'juin', 7 => 'juillet', 8 => 'août',
+            9 => 'septembre', 10 => 'octobre', 11 => 'novembre', 12 => 'décembre',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * Французская дата: первый день — «1er», прочие — числом («1er janvier 2024»,
+     * «5 mars 2024»). Падеж на формат не влияет.
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $result = ($day === 1 ? '1er' : $day) . ' ' . $this->monthName($month);
+
+        return $year === null ? $result : $result . ' ' . $year;
     }
 
     /**

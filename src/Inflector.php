@@ -131,6 +131,55 @@ final class Inflector
     }
 
     /**
+     * Отформатировать дату по правилам языка инфлектора.
+     *
+     * День и год — числами, название месяца берётся и (в языках со склонением)
+     * приводится к падежу: русский «5 марта 2024 года» (родительный) или
+     * «8 марту» (дательный); немецкий «5. März 2024»; испанский
+     * «5 de marzo de 2024». В авторежиме (язык не задан) используется английский.
+     *
+     * @param int $day день месяца
+     * @param int $month номер месяца (1–12)
+     * @param int|null $year год либо null, если год не нужен
+     * @param GrammaticalCase $case падеж (по умолчанию родительный — обычный для дат)
+     *
+     * @return string отформатированная дата
+     *
+     * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
+     */
+    public function formatDate(
+        int $day,
+        int $month,
+        ?int $year = null,
+        GrammaticalCase $case = GrammaticalCase::Genitive,
+    ): string {
+        return $this->rulesForLanguage($this->language ?? Language::English)
+            ->formatDate($day, $month, $year, $case);
+    }
+
+    /**
+     * Отформатировать дату из объекта {@see \DateTimeInterface}.
+     *
+     * Извлекает день, месяц и год и делегирует {@see formatDate()}.
+     *
+     * @param \DateTimeInterface $date дата
+     * @param GrammaticalCase $case падеж (по умолчанию родительный)
+     *
+     * @return string отформатированная дата
+     */
+    public function formatDateTime(
+        \DateTimeInterface $date,
+        GrammaticalCase $case = GrammaticalCase::Genitive,
+    ): string {
+        return $this->formatDate(
+            (int) $date->format('j'),
+            (int) $date->format('n'),
+            (int) $date->format('Y'),
+            $case,
+        );
+    }
+
+    /**
      * Проспрягать глагол по времени, лицу и числу.
      *
      * Спряжение выполняется по регулярным парадигмам языка глагола; для

@@ -43,6 +43,16 @@ final class NumbersTest extends TestCase
      */
     private static function reference(): array
     {
+        return self::referenceFirstHalf() + self::referenceSecondHalf();
+    }
+
+    /**
+     * Эталон чисел словами: первая половина языков (ru, en, de, fr).
+     *
+     * @return array<string, array<int, string>>
+     */
+    private static function referenceFirstHalf(): array
+    {
         return [
             'ru' => [
                 0 => 'ноль', 1 => 'один', 2 => 'два', 3 => 'три', 4 => 'четыре', 5 => 'пять', 6 => 'шесть',
@@ -94,6 +104,17 @@ final class NumbersTest extends TestCase
                 555 => 'cinq cent cinquante-cinq', 1000 => 'mille', 2000 => 'deux mille', 3000 => 'trois mille',
                 5000 => 'cinq mille', 9000 => 'neuf mille', 1000000 => 'un million', 2000000 => 'deux millions',
             ],
+        ];
+    }
+
+    /**
+     * Эталон чисел словами: вторая половина языков (es, pl, bg, ro).
+     *
+     * @return array<string, array<int, string>>
+     */
+    private static function referenceSecondHalf(): array
+    {
+        return [
             'es' => [
                 0 => 'cero', 1 => 'uno', 2 => 'dos', 3 => 'tres', 4 => 'cuatro', 5 => 'cinco', 6 => 'seis',
                 7 => 'siete', 8 => 'ocho', 9 => 'nueve', 10 => 'diez', 11 => 'once', 12 => 'doce', 13 => 'trece',
