@@ -1,0 +1,1 @@
+[Репозиторий](https://gitverse.ru/cloud-castle/inflector) · [Packagist](https://packagist.org/packages/cloud-castle/inflector) · [Лицензия MIT](https://gitverse.ru/cloud-castle/inflector/content/main/LICENSE)

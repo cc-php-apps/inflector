@@ -1,4 +1,4 @@
-**🇷🇺 Русский** · [🇬🇧 English](../en/Date-Formatting.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Date-Formatting.md) · [🇩🇪 Deutsch](../de/Date-Formatting.md) · [🇫🇷 Français](../fr/Date-Formatting.md) · [🇪🇸 Español](../es/Date-Formatting.md) · [🇮🇹 Italiano](../it/Date-Formatting.md)
 
 # Форматирование дат
 
@@ -121,4 +121,4 @@ $ru->monthName((int) $moment->format('n'));   // «март»
 
 ---
 
-**🇷🇺 Русский** · [🇬🇧 English](../en/Date-Formatting.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Date-Formatting.md) · [🇩🇪 Deutsch](../de/Date-Formatting.md) · [🇫🇷 Français](../fr/Date-Formatting.md) · [🇪🇸 Español](../es/Date-Formatting.md) · [🇮🇹 Italiano](../it/Date-Formatting.md)

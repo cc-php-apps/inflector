@@ -4,24 +4,27 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "03c61426631ecebe943711b09210de23",
+    "content-hash": "ad7cceb0b3d1076cbe1df620e27139aa",
     "packages": [
         {
             "name": "cloud-castle/dictionary",
-            "version": "v1.0.0",
+            "version": "v1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://gitverse.ru/cloud-castle/dictionary",
-                "reference": "8a2f428c56447444af72c8f57023a5345f37b70d"
+                "reference": "38c6121da85de4ddc3005a7b0a6572d5a25dd626"
             },
             "require": {
                 "php": ">=8.1"
             },
             "require-dev": {
                 "deptrac/deptrac": "^3.0 || ^4.0",
+                "doctrine/inflector": "^2.0",
                 "ergebnis/composer-normalize": "^2.45",
                 "friendsofphp/php-cs-fixer": "^3.75",
+                "icanboogie/inflector": "^2.2",
                 "icanhazstring/composer-unused": "^0.9",
+                "illuminate/support": "^10.0",
                 "infection/infection": "^0.29 || ^0.33",
                 "php-parallel-lint/php-parallel-lint": "^1.4",
                 "phpmd/phpmd": "^2.15",
@@ -35,6 +38,7 @@
                 "rector/rector": "^1.2 || ^2.0",
                 "roave/security-advisories": "dev-latest",
                 "squizlabs/php_codesniffer": "^3.12 || ^4.0",
+                "symfony/string": "^6.4 || ^7.0",
                 "vimeo/psalm": "^6.0",
                 "webmozart/assert": "^1.11"
             },
@@ -60,13 +64,19 @@
                     "homepage": "https://gitverse.ru/cloud-castle"
                 }
             ],
-            "description": "Production-ready PHP 8.1+ package (CloudCastle Dictionary).",
+            "description": "Многоязычный словарь выверенных словоформ для PHP 8.1+: точные формы (в т.ч. нерегулярные) для 5 языков, поиск по лемме и любой форме, согласование с количеством (CLDR), числа прописью без ext-intl, слияние пользовательских словарей. Нулевые внешние зависимости.",
             "homepage": "https://packagist.org/packages/cloud-castle/dictionary",
             "keywords": [
                 "cloud-castle",
                 "dictionary",
+                "i18n",
+                "inflection",
+                "morphology",
+                "number-to-words",
                 "php",
-                "php8"
+                "php8",
+                "pluralization",
+                "word-forms"
             ],
             "support": {
                 "docs": "https://gitverse.ru/cloud-castle/dictionary",
@@ -74,7 +84,7 @@
                 "issues": "https://gitverse.ru/cloud-castle/dictionary/issues",
                 "source": "https://gitverse.ru/cloud-castle/dictionary"
             },
-            "time": "2026-07-18T05:50:56+00:00"
+            "time": "2026-07-30T18:14:17+00:00"
         }
     ],
     "packages-dev": [
@@ -8798,19 +8808,20 @@
         },
         {
             "name": "squizlabs/php_codesniffer",
-            "version": "4.0.1",
+            "version": "4.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
-                "reference": "0525c73950de35ded110cffafb9892946d7771b5"
+                "reference": "bbdc3d0532623e21838b7041a4364383a8126f96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/0525c73950de35ded110cffafb9892946d7771b5",
-                "reference": "0525c73950de35ded110cffafb9892946d7771b5",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/bbdc3d0532623e21838b7041a4364383a8126f96",
+                "reference": "bbdc3d0532623e21838b7041a4364383a8126f96",
                 "shasum": ""
             },
             "require": {
+                "ext-libxml": "*",
                 "ext-simplexml": "*",
                 "ext-tokenizer": "*",
                 "ext-xmlwriter": "*",
@@ -8818,6 +8829,10 @@
             },
             "require-dev": {
                 "phpunit/phpunit": "^8.4.0 || ^9.3.4 || ^10.5.32 || 11.3.3 - 11.5.28 || ^11.5.31"
+            },
+            "suggest": {
+                "ext-iconv": "For accurate character length calculation when the checked files contain multi-byte characters.",
+                "ext-pcntl": "For parallel processing support via the --parallel CLI option."
             },
             "bin": [
                 "bin/phpcbf",
@@ -8873,7 +8888,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2025-11-10T16:43:36+00:00"
+            "time": "2026-08-06T02:45:27+00:00"
         },
         {
             "name": "symfony/config",

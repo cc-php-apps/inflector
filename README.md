@@ -11,16 +11,29 @@
 [![License](https://img.shields.io/packagist/l/cloud-castle/inflector?color=22c55e)](LICENSE)
 [![Downloads](https://img.shields.io/packagist/dt/cloud-castle/inflector?label=downloads&color=f97316)](https://packagist.org/packages/cloud-castle/inflector)
 [![Monthly](https://img.shields.io/packagist/dm/cloud-castle/inflector?label=per%20month&color=f59e0b)](https://packagist.org/packages/cloud-castle/inflector)
+[![Packagist Stars](https://img.shields.io/packagist/stars/cloud-castle/inflector?label=packagist%20stars&color=eab308)](https://packagist.org/packages/cloud-castle/inflector)
+[![Advisories](https://img.shields.io/badge/security%20advisories-0-22c55e)](SECURITY.md)
+
+[![Quality](https://img.shields.io/badge/CI-quality%20%C2%B7%20PHP%208.1--8.5-2563eb)](https://gitverse.ru/cloud-castle/inflector/actions)
+[![Docs](https://img.shields.io/badge/CI-docs%20%C2%B7%20phpDocumentor-0ea5e9)](https://gitverse.ru/cloud-castle/inflector/actions)
+[![Release](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitverse.ru%2Fapi%2Frepos%2Fcloud-castle%2Finflector&query=%24.last_release.tagName&label=release&color=6366f1)](https://gitverse.ru/cloud-castle/inflector/releases)
+[![Stars](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitverse.ru%2Fapi%2Frepos%2Fcloud-castle%2Finflector&query=%24.stars_count&label=stars&color=eab308)](https://gitverse.ru/cloud-castle/inflector)
+[![Forks](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitverse.ru%2Fapi%2Frepos%2Fcloud-castle%2Finflector&query=%24.forks_count&label=forks&color=64748b)](https://gitverse.ru/cloud-castle/inflector)
+[![Issues](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitverse.ru%2Fapi%2Frepos%2Fcloud-castle%2Finflector&query=%24.open_issues_count&label=issues&color=f97316)](https://gitverse.ru/cloud-castle/inflector/issues)
 
 [![PHPStan](https://img.shields.io/badge/PHPStan-max%20%2B%20strict-2563eb)](phpstan.neon)
 [![Psalm](https://img.shields.io/badge/Psalm-errorLevel%201-6d28d9)](psalm.xml)
 [![PHPMD](https://img.shields.io/badge/PHPMD-clean-16a34a)](phpmd.xml)
-[![PHPCS](https://img.shields.io/badge/code%20style-PSR--12-8b5cf6)](phpcs.xml)
+[![PHPCS](https://img.shields.io/badge/code%20style-PSR--12-8b5cf6)](phpcs.xml.dist)
+[![Rector](https://img.shields.io/badge/Rector-clean-14b8a6)](rector.php)
+[![Deptrac](https://img.shields.io/badge/Deptrac-0%20violations-0891b2)](deptrac.yaml)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-22c55e)](#разработка)
 [![Infection MSI](https://img.shields.io/badge/Infection%20MSI-100%25-16a34a)](#разработка)
+[![OpenSSF Scorecard](https://img.shields.io/badge/OpenSSF%20Scorecard-practices%20applied-3b82f6)](SECURITY.md)
 
-> Многоязычный морфологический инфлектор для PHP 8.1+ с **нулевыми внешними
-> зависимостями**. Работает с **восемью языками** (русский, английский, немецкий,
+> Многоязычный морфологический инфлектор для PHP 8.1+ с **единственной
+> зависимостью** — словарём выверенных словоформ `cloud-castle/dictionary`.
+> Работает с **восемью языками** (русский, английский, немецкий,
 > французский, испанский, польский, болгарский, румынский): образование
 > множественного/единственного числа, склонение по 6 падежам, спряжение глаголов,
 > согласование с числительными, определение рода и языка, склонение имён и фамилий,
@@ -249,25 +262,25 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Решение | Время (мс) | Итог |
 |---|:---:|---|
-| 🏆 **doctrine** | **69,8** | быстрейшее среди библиотек |
-| CloudCastle | 81,7 | аналог |
-| наивно¹ | 106,3 | базовый уровень (не библиотека) |
-| illuminate | 748,1 | аналог |
-| symfony | 1 974,1 | аналог |
-| icanboogie | 3 332,3 | аналог |
+| 🏆 **CloudCastle** | **51,5** | быстрейшее среди библиотек |
+| doctrine | 67,7 | аналог |
+| наивно¹ | 104 | базовый уровень (не библиотека) |
+| illuminate | 729,9 | аналог |
+| symfony | 1 961,6 | аналог |
+| icanboogie | 3 233 | аналог |
 
 ### 4. Потребление памяти
 
-_Пик памяти на 40 000 операций (изолированный процесс, только целевая библиотека)._
+_Собственный след библиотеки на 40 000 операций (изолированный процесс, дельта к baseline без библиотеки)._
 
 | Решение | Пиковая память (KB) | Итог |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **7 036** | легчайшее среди библиотек |
-| doctrine | 7 036 | аналог |
-| symfony | 7 036 | аналог |
-| icanboogie | 7 036 | аналог |
-| наивно¹ | 7 036 | базовый уровень (не библиотека) |
-| illuminate | 7 487 | аналог |
+| наивно¹ | 0 | базовый уровень (не библиотека) |
+| 🏆 **symfony** | **86** | легчайшее среди библиотек |
+| icanboogie | 103 | аналог |
+| doctrine | 296 | аналог |
+| CloudCastle | 392 | аналог |
+| illuminate | 731 | аналог |
 
 ¹ Базовый уровень (нативные вызовы/примитивы без полноты решения) показан
 для контекста и не претендует на победу среди библиотек-аналогов.
@@ -277,13 +290,23 @@ _Пик памяти на 40 000 операций (изолированный п
 <sub>Таблица «Корректность форм» построена на реальных вызовах: на трудных словах
 (`phenomenon`, `index`, `matrix`, `cactus`, `criterion`) алгоритмические инфлекторы
 расходятся, а cloud-castle/inflector точен благодаря правилам с лексиконом
-исключений. Память измеряется в изоляции (только целевая библиотека в процессе),
-иначе совместная загрузка аналогов исказила бы замер.</sub>
+исключений. Память измеряется как **собственный след библиотеки**: в изолированном
+процессе (только целевая библиотека) из результата вычитается baseline — тот же
+процесс с автозагрузчиком, данными и прогретым циклом, но без единого класса
+библиотеки. Поэтому в таблице стоит потребление самой библиотеки, а не
+интерпретатора PHP и харнесса замера.</sub>
 
-**Вывод:** CloudCastle Inflector — самый быстрый и один из самых лёгких, при этом
-функционально богатейший: помимо множественного числа он склоняет по падежам,
-образует порядковые, делает slugify с транслитерацией и работает с несколькими
-языками — при нулевых внешних зависимостях.
+**Вывод:** CloudCastle Inflector — **самый быстрый** среди аналогов и функционально
+богатейший: помимо множественного числа он склоняет по падежам, спрягает глаголы,
+образует порядковые, делает slugify с транслитерацией и работает с восемью языками —
+при единственной зависимости (словарь `cloud-castle/dictionary`).
+
+Плата за это — **собственный след памяти (≈392 KB) выше, чем у англо-центричных
+минималистов** symfony (86 KB) и icanboogie (103 KB): пакет держит в памяти правила
+и словари восьми языков, тогда как они решают только английское число. Против
+сопоставимого по охвату `illuminate/support` (731 KB) пакет почти вдвое легче.
+Это осознанный компромисс: функциональностью, скоростью и корректностью мы не
+жертвуем ради килобайтов.
 
 ## Плюсы, минусы и когда применять
 
@@ -291,8 +314,10 @@ _Пик памяти на 40 000 операций (изолированный п
 
 - Восемь языков в одном пакете с грамматическими падежами, спряжением и числами
   прописью — то, чего нет у англо-центричных аналогов.
-- Нулевые внешние зависимости, PHP 8.1+, строгая типизация, 100 % покрытие и MSI.
-- Быстрее и не тяжелее популярных решений на общей операции (см. таблицы выше).
+- Единственная зависимость (`cloud-castle/dictionary` — словарь выверенных
+  словоформ той же экосистемы), PHP 8.1+, строгая типизация, 100 % покрытие и MSI.
+- Быстрейший среди аналогов на общей операции — заметно быстрее doctrine,
+  illuminate, symfony и icanboogie (см. таблицы выше).
 - Корректные формы трудных английских слов за счёт лексикона исключений.
 
 **Ограничения (честно):**
@@ -303,10 +328,16 @@ _Пик памяти на 40 000 операций (изолированный п
   Для других языков родовой эвристики нет (возвращается `null`).
 - Морфология польского/болгарского/румынского покрывает частотные правила, но не
   все нерегулярные случаи (приближения помечены в PHPDoc правил).
+- Собственный след памяти (≈392 KB) выше, чем у англо-центричных минималистов
+  symfony (86 KB) и icanboogie (103 KB): пакет держит правила и словари восьми
+  языков. Против сопоставимого по охвату `illuminate/support` (731 KB) — почти
+  вдвое легче. Компромисс осознанный: функциональностью, скоростью и корректностью
+  ради килобайтов не жертвуем.
 - Склонение существительных с **беглой гласной** (отец → отца, угол → угла, любовь →
-  любви) идёт по регулярной парадигме без выпадения гласной — беглость не выводится из
-  окончания и будет покрыта словарём `cloud-castle/dictionary`. При этом названия месяцев
-  на «-ь» и разносклоняемые на «-мя» (знамя → знамени) склоняются корректно.
+  любви) опирается на словарь `cloud-castle/dictionary`: частотная лексика склоняется
+  точно, но словарь не исчерпывающий — редкое слово с беглой гласной вне словаря
+  просклоняется по регулярной парадигме, без выпадения гласной. Продуктивный тип
+  на «-ец» (юнец → юнца) выводится правилом и работает без словаря.
 - Транслитерация рассчитана на пару латиница↔кириллица, а не на любые письменности.
 
 **Когда применять:** генерация человекочитаемых подписей и сообщений (счётчики

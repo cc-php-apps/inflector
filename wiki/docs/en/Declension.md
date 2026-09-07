@@ -1,4 +1,4 @@
-[🇷🇺 Русский](../ru/Declension.md) · **🇬🇧 English**
+[🇷🇺 Русский](../ru/Declension.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Declension.md) · [🇫🇷 Français](../fr/Declension.md) · [🇪🇸 Español](../es/Declension.md) · [🇮🇹 Italiano](../it/Declension.md)
 
 # Case declension
 
@@ -18,4 +18,4 @@ and the comparison table.
 
 ---
 
-[🇷🇺 Русский](../ru/Declension.md) · **🇬🇧 English**
+[🇷🇺 Русский](../ru/Declension.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Declension.md) · [🇫🇷 Français](../fr/Declension.md) · [🇪🇸 Español](../es/Declension.md) · [🇮🇹 Italiano](../it/Declension.md)

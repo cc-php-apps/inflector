@@ -42,3 +42,20 @@ jobs:
         run: |
           mkdir -p var/cache/phpdoc site
           php /usr/local/bin/phpdoc run --config=phpdoc.dist.xml --target=site
+          # Jekyll на Pages иначе съедает каталоги с подчёркиванием из вывода phpDocumentor.
+          touch site/.nojekyll
+      # Pages публикуются из каталога site/ ветки main, поэтому сгенерированный
+      # сайт возвращается в ветку. Только для push в main: на тегах и PR — пропуск.
+      - name: Publish site/ -> main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "CloudCastle CI"
+          git config user.email "ci@cloudcastle.ru"
+          git add -f site
+          if git diff --cached --quiet; then
+            echo "Документация не изменилась — публиковать нечего."
+            exit 0
+          fi
+          git commit -m "docs: обновить сайт документации [skip ci]"
+          git push "https://x-access-token:${{ github.token }}@gitverse.ru/${{ github.repository }}.git" \
+            HEAD:main || echo "Публикация site/ не удалась — не блокируем пайплайн."

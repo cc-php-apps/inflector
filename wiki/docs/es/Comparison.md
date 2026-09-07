@@ -39,25 +39,25 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Solución | Tiempo (мс) | Veredicto |
 |---|:---:|---|
-| 🏆 **doctrine** | **69,8** | la más rápida entre las bibliotecas |
-| CloudCastle | 81,7 | alternativa |
-| наивно¹ | 106,3 | base (no es una biblioteca) |
-| illuminate | 748,1 | alternativa |
-| symfony | 1 974,1 | alternativa |
-| icanboogie | 3 332,3 | alternativa |
+| 🏆 **CloudCastle** | **51,5** | la más rápida entre las bibliotecas |
+| doctrine | 67,7 | alternativa |
+| наивно¹ | 104 | base (no es una biblioteca) |
+| illuminate | 729,9 | alternativa |
+| symfony | 1 961,6 | alternativa |
+| icanboogie | 3 233 | alternativa |
 
 ### 4. Uso de memoria
 
-_Пик памяти на 40 000 операций (изолированный процесс, только целевая библиотека)._
+_Собственный след библиотеки на 40 000 операций (изолированный процесс, дельта к baseline без библиотеки)._
 
 | Solución | Memoria máxima (KB) | Veredicto |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **7 036** | la más ligera entre las bibliotecas |
-| doctrine | 7 036 | alternativa |
-| symfony | 7 036 | alternativa |
-| icanboogie | 7 036 | alternativa |
-| наивно¹ | 7 036 | base (no es una biblioteca) |
-| illuminate | 7 487 | alternativa |
+| наивно¹ | 0 | base (no es una biblioteca) |
+| 🏆 **symfony** | **86** | la más ligera entre las bibliotecas |
+| icanboogie | 103 | alternativa |
+| doctrine | 296 | alternativa |
+| CloudCastle | 392 | alternativa |
+| illuminate | 731 | alternativa |
 
 ¹ La base (llamadas nativas sin solución completa) se muestra para contexto
 y no reclama victoria entre las bibliotecas.
