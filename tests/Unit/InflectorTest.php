@@ -457,26 +457,74 @@ final class InflectorTest extends TestCase
     public function testNameCacheAccumulatesWithinBucket(): void
     {
         $inflector = new Inflector(Language::English);
-        $inflector->pluralize('cat');
-        $inflector->pluralize('dog');
+        $inflector->camelize('foo_bar');
+        $inflector->camelize('baz_qux');
 
         // Оба слова закэшированы — сброса при не переполненном кэше нет.
-        self::assertCount(2, $this->nameCacheBucket($inflector, 'pluralize'));
+        self::assertCount(2, $this->nameCacheBucket($inflector, 'camelize'));
     }
 
     public function testNameCacheResetsExactlyAtLimit(): void
     {
         $inflector = new Inflector(Language::English);
         $property = new ReflectionProperty(Inflector::class, 'nameCache');
-        $property->setValue($inflector, ['pluralize' => array_fill_keys(
+        $property->setValue($inflector, ['camelize' => array_fill_keys(
             array_map(static fn (int $i): string => 'w' . $i, range(1, 10000)),
             'x',
         )]);
 
         // На 10000 записях следующая вставка сбрасывает кэш (порог достигнут).
+        $inflector->camelize('foo_bar');
+
+        self::assertCount(1, $this->nameCacheBucket($inflector, 'camelize'));
+    }
+
+    public function testPluralCacheAccumulates(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $inflector->pluralize('cat');
+        $inflector->pluralize('dog');
+
+        // Выделенный кэш горячего пути накапливает записи до порога.
+        self::assertCount(2, $this->dedicatedCache($inflector, 'pluralCache'));
+    }
+
+    public function testPluralCacheResetsExactlyAtLimit(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $property = new ReflectionProperty(Inflector::class, 'pluralCache');
+        $property->setValue($inflector, array_fill_keys(
+            array_map(static fn (int $i): string => 'w' . $i, range(1, 10000)),
+            'x',
+        ));
+
+        // На 10000 записях следующая вставка сбрасывает кэш (порог достигнут).
         $inflector->pluralize('cat');
 
-        self::assertCount(1, $this->nameCacheBucket($inflector, 'pluralize'));
+        self::assertCount(1, $this->dedicatedCache($inflector, 'pluralCache'));
+    }
+
+    public function testSingularCacheAccumulates(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $inflector->singularize('cats');
+        $inflector->singularize('dogs');
+
+        self::assertCount(2, $this->dedicatedCache($inflector, 'singularCache'));
+    }
+
+    public function testSingularCacheResetsExactlyAtLimit(): void
+    {
+        $inflector = new Inflector(Language::English);
+        $property = new ReflectionProperty(Inflector::class, 'singularCache');
+        $property->setValue($inflector, array_fill_keys(
+            array_map(static fn (int $i): string => 'w' . $i, range(1, 10000)),
+            'x',
+        ));
+
+        $inflector->singularize('cats');
+
+        self::assertCount(1, $this->dedicatedCache($inflector, 'singularCache'));
     }
 
     public function testRussianPastGenderSuffixPredicate(): void
@@ -522,5 +570,63 @@ final class InflectorTest extends TestCase
         $cache = $property->getValue($inflector);
 
         return $cache[$bucket] ?? [];
+    }
+
+    public function testPluralizeServesCachedFormWithoutRecomputing(): void
+    {
+        $inflector = new Inflector(Language::English);
+
+        self::assertSame('boops', $inflector->pluralize('boop'));
+
+        // Правила меняются в обход фасада, поэтому кэш НЕ инвалидируется:
+        // закэшированное значение обязано пережить смену правил.
+        $this->fixedRules($inflector)->addIrregular('boop', 'boopz');
+
+        self::assertSame('boops', $inflector->pluralize('boop'));
+    }
+
+    public function testSingularizeServesCachedFormWithoutRecomputing(): void
+    {
+        $inflector = new Inflector(Language::English);
+
+        self::assertSame('boop', $inflector->singularize('boops'));
+
+        $this->fixedRules($inflector)->addIrregular('boopz', 'boops');
+
+        self::assertSame('boop', $inflector->singularize('boops'));
+    }
+
+    /**
+     * Правила зафиксированного языка инфлектора (в обход фасада).
+     *
+     * Прямой доступ нужен, чтобы изменить правила, НЕ сбрасывая кэши фасада, —
+     * только так тест отличает ответ из кэша от повторного вычисления.
+     *
+     * @param Inflector $inflector инспектируемый инфлектор
+     *
+     * @return AbstractRules правила зафиксированного языка
+     */
+    private function fixedRules(Inflector $inflector): AbstractRules
+    {
+        /** @var AbstractRules $rules */
+        $rules = (new ReflectionProperty(Inflector::class, 'fixedRules'))->getValue($inflector);
+
+        return $rules;
+    }
+
+    /**
+     * Содержимое выделенного кэша горячего пути (pluralCache/singularCache).
+     *
+     * @param Inflector $inflector инспектируемый инфлектор
+     * @param string $property имя свойства-кэша
+     *
+     * @return array<string, string> слово → форма
+     */
+    private function dedicatedCache(Inflector $inflector, string $property): array
+    {
+        /** @var array<string, string> $cache */
+        $cache = (new ReflectionProperty(Inflector::class, $property))->getValue($inflector);
+
+        return $cache;
     }
 }

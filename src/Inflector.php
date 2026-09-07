@@ -46,6 +46,22 @@ final class Inflector
     private array $nameCache = [];
 
     /**
+     * Кэш множественного числа отдельным свойством, а не вложенной корзиной
+     * {@see $nameCache}: на попадании это один хэш-лукап вместо четырёх
+     * (проверка + чтение по двум ключам). Самый горячий путь пакета.
+     *
+     * @var array<string, string> слово → форма множественного числа
+     */
+    private array $pluralCache = [];
+
+    /**
+     * Кэш единственного числа — по тем же соображениям, что и {@see $pluralCache}.
+     *
+     * @var array<string, string> слово → форма единственного числа
+     */
+    private array $singularCache = [];
+
+    /**
      * Правила зафиксированного языка (резолвятся один раз в конструкторе) —
      * убирает выбор языка с горячего пути при заданном языке.
      */
@@ -80,14 +96,26 @@ final class Inflector
     public function pluralize(string $word): string
     {
         // Кэш фасада корректен и в авто-режиме: язык слова детектируется
-        // детерминированно, поэтому результат для слова стабилен.
-        if (!isset($this->nameCache['pluralize'][$word])) {
-            $result = Lexicon::pluralForm($this->languageFor($word), $word)
-                ?? $this->rulesFor($word)->pluralize($word);
-            $this->store('pluralize', $word, $result);
+        // детерминированно, поэтому результат для слова стабилен. `??=` берёт
+        // один лукап на попадании — вычисление уходит в холодную ветку.
+        return $this->pluralCache[$word] ??= $this->computePlural($word);
+    }
+
+    /**
+     * Вычислить множественное число (холодная ветка {@see pluralize}).
+     *
+     * @param string $word слово в единственном числе
+     *
+     * @return string слово во множественном числе
+     */
+    private function computePlural(string $word): string
+    {
+        if (\count($this->pluralCache) >= self::CACHE_LIMIT) {
+            $this->pluralCache = [];
         }
 
-        return $this->nameCache['pluralize'][$word];
+        return Lexicon::pluralForm($this->languageFor($word), $word)
+            ?? $this->rulesFor($word)->pluralize($word);
     }
 
     /**
@@ -99,13 +127,24 @@ final class Inflector
      */
     public function singularize(string $word): string
     {
-        if (!isset($this->nameCache['singularize'][$word])) {
-            $result = Lexicon::singularForm($this->languageFor($word), $word)
-                ?? $this->rulesFor($word)->singularize($word);
-            $this->store('singularize', $word, $result);
+        return $this->singularCache[$word] ??= $this->computeSingular($word);
+    }
+
+    /**
+     * Вычислить единственное число (холодная ветка {@see singularize}).
+     *
+     * @param string $word слово во множественном числе
+     *
+     * @return string слово в единственном числе
+     */
+    private function computeSingular(string $word): string
+    {
+        if (\count($this->singularCache) >= self::CACHE_LIMIT) {
+            $this->singularCache = [];
         }
 
-        return $this->nameCache['singularize'][$word];
+        return Lexicon::singularForm($this->languageFor($word), $word)
+            ?? $this->rulesFor($word)->singularize($word);
     }
 
     /**
@@ -673,7 +712,7 @@ final class Inflector
     public function addIrregular(string $singular, string $plural): self
     {
         $this->rulesFor($singular)->addIrregular($singular, $plural);
-        $this->nameCache = [];
+        $this->resetCaches();
 
         return $this;
     }
@@ -688,7 +727,7 @@ final class Inflector
     public function addUncountable(string $word): self
     {
         $this->rulesFor($word)->addUncountable($word);
-        $this->nameCache = [];
+        $this->resetCaches();
 
         return $this;
     }
@@ -707,7 +746,7 @@ final class Inflector
     public function addPluralRule(string $pattern, string $replacement): self
     {
         $this->rulesForLanguage($this->language ?? Language::English)->addPluralRule($pattern, $replacement);
-        $this->nameCache = [];
+        $this->resetCaches();
 
         return $this;
     }
@@ -726,7 +765,7 @@ final class Inflector
     public function addSingularRule(string $pattern, string $replacement): self
     {
         $this->rulesForLanguage($this->language ?? Language::English)->addSingularRule($pattern, $replacement);
-        $this->nameCache = [];
+        $this->resetCaches();
 
         return $this;
     }
@@ -780,6 +819,19 @@ final class Inflector
      *
      * @return string сохранённый результат
      */
+    /**
+     * Сбросить все кэши фасада.
+     *
+     * Вызывается при изменении правил (нерегулярные пары, неисчисляемые,
+     * пользовательские шаблоны): прежние результаты перестают быть верными.
+     */
+    private function resetCaches(): void
+    {
+        $this->nameCache = [];
+        $this->pluralCache = [];
+        $this->singularCache = [];
+    }
+
     private function store(string $bucket, string $key, string $result): string
     {
         // Порог сброса задаёт лишь момент очистки кэша, но не результат (кэш
