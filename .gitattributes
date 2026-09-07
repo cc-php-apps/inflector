@@ -24,3 +24,4 @@
 /benchmarks     export-ignore
 /var     export-ignore
 /doc     export-ignore
+/docs    export-ignore
