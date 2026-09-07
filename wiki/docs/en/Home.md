@@ -1,4 +1,4 @@
-[🇷🇺 Русский](../ru/Home.md) · **🇬🇧 English**
+[🇷🇺 Русский](../ru/Home.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Home.md) · [🇫🇷 Français](../fr/Home.md) · [🇪🇸 Español](../es/Home.md) · [🇮🇹 Italiano](../it/Home.md)
 
 # CloudCastle Inflector
 
@@ -19,4 +19,4 @@ Quick links: [Home](Home.md) · [Declension](Declension.md) ·
 
 ---
 
-[🇷🇺 Русский](../ru/Home.md) · **🇬🇧 English**
+[🇷🇺 Русский](../ru/Home.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Home.md) · [🇫🇷 Français](../fr/Home.md) · [🇪🇸 Español](../es/Home.md) · [🇮🇹 Italiano](../it/Home.md)

@@ -1,4 +1,4 @@
-**🇷🇺 Русский** · [🇬🇧 English](../en/Declension.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Declension.md) · [🇩🇪 Deutsch](../de/Declension.md) · [🇫🇷 Français](../fr/Declension.md) · [🇪🇸 Español](../es/Declension.md) · [🇮🇹 Italiano](../it/Declension.md)
 
 # Склонение по падежам
 
@@ -74,4 +74,4 @@ flowchart TD
 
 ---
 
-**🇷🇺 Русский** · [🇬🇧 English](../en/Declension.md)
+**🇷🇺 Русский** · [🇬🇧 English](../en/Declension.md) · [🇩🇪 Deutsch](../de/Declension.md) · [🇫🇷 Français](../fr/Declension.md) · [🇪🇸 Español](../es/Declension.md) · [🇮🇹 Italiano](../it/Declension.md)

@@ -1,4 +1,4 @@
-[🇷🇺 Русский](../ru/Date-Formatting.md) · **🇬🇧 English**
+[🇷🇺 Русский](../ru/Date-Formatting.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Date-Formatting.md) · [🇫🇷 Français](../fr/Date-Formatting.md) · [🇪🇸 Español](../es/Date-Formatting.md) · [🇮🇹 Italiano](../it/Date-Formatting.md)
 
 # Date formatting
 
@@ -49,3 +49,6 @@ A number outside the range (month outside 1–12, weekday outside 1–7) raises
 | No `intl` extension required | ✅ | ✅ | ❌ | ✅ | ✅ |
 | **Total** | **🏆 4/4** | 1/4 | 0/4 | 1/4 | 1/4 |
 
+---
+
+[🇷🇺 Русский](../ru/Date-Formatting.md) · **🇬🇧 English** · [🇩🇪 Deutsch](../de/Date-Formatting.md) · [🇫🇷 Français](../fr/Date-Formatting.md) · [🇪🇸 Español](../es/Date-Formatting.md) · [🇮🇹 Italiano](../it/Date-Formatting.md)
