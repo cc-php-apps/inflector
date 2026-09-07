@@ -9,8 +9,11 @@ declare(strict_types=1);
  * вызовом на слово, без array_map/обёрток, чтобы харнесс не давал форы.
  * Наивное правило `+s`/`+es` помечено как baseline.
  *
- * Память измеряется в ИЗОЛЯЦИИ: при `--memory <target>` создаётся только целевая
- * библиотека (ленивые фабрики), иначе загрузка всех аналогов исказила бы замер.
+ * Память измеряется в ИЗОЛЯЦИИ и КАК ДЕЛЬТА: при `--memory <target>` в отдельном
+ * процессе создаётся только целевая библиотека (ленивые фабрики), а из результата
+ * вычитается baseline — тот же процесс с автозагрузчиком, данными и прогретым
+ * циклом, но без единого класса библиотеки. Поэтому в таблицу попадает
+ * потребление самой библиотеки, а не интерпретатора, autoload и харнесса.
  * Корректность проверяется на трудных словах реальными вызовами. Пишет
  * var/comparison/results.json.
  *
@@ -27,6 +30,9 @@ use Symfony\Component\String\Inflector\EnglishInflector;
 
 const ITERATIONS = 40000;
 const RUNS = 4;
+
+/** Прогревочные прогоны до baseline: аллокации харнесса не входят в замер памяти. */
+const WARMUP_ITERATIONS = 200;
 
 /** Трудные слова и правильная форма мн. числа — для матрицы корректности. */
 const CASES = [
@@ -114,13 +120,38 @@ if ($memoryTarget !== null) {
         exit(1);
     }
 
+    // Прогрев на встроенной функции: буфер результатов, внутренние структуры
+    // цикла и строковый интернинг аллоцируются ДО baseline, поэтому в замер
+    // попадает только то, что добавила сама библиотека, а не харнесс.
+    $warmup = static fn (string $word): string => $word . 's';
+
+    for ($i = 0; $i < WARMUP_ITERATIONS; $i++) {
+        $runLoop($warmup);
+    }
+
+    gc_collect_cycles();
+
+    // Baseline: PHP-процесс с автозагрузчиком, данными и прогретым циклом,
+    // но БЕЗ единого класса целевой библиотеки (фабрики ленивые).
+    $baselineResident = memory_get_usage(false);
+    $baselinePeak = memory_get_peak_usage(false);
+
+    // Только здесь автозагрузчик подтягивает классы аналога.
     $pluralize = $make();
 
     for ($i = 0; $i < ITERATIONS; $i++) {
         $runLoop($pluralize);
     }
 
-    echo (int) round(memory_get_peak_usage(false) / 1024);
+    // Потребление библиотеки = прирост над baseline: резидентный след (классы,
+    // таблицы правил, кэши) либо пиковый, если при работе он оказался выше.
+    $footprint = max(
+        memory_get_usage(false) - $baselineResident,
+        memory_get_peak_usage(false) - $baselinePeak,
+        0,
+    );
+
+    echo (int) round($footprint / 1024);
     exit(0);
 }
 
@@ -211,7 +242,7 @@ $result = [
         'results' => $performance,
     ],
     'memory' => [
-        'operation' => 'Пик памяти на ' . number_format(ITERATIONS, 0, '.', ' ') . ' операций (изолированный процесс, только целевая библиотека)',
+        'operation' => 'Собственный след библиотеки на ' . number_format(ITERATIONS, 0, '.', ' ') . ' операций (изолированный процесс, дельта к baseline без библиотеки)',
         'unit' => 'KB',
         'results' => $memory,
     ],
