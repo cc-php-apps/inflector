@@ -7,7 +7,7 @@
 
 Alle Tabellen unten werden **automatisch generiert** aus ehrlichen
 Vergleichs-Benchmarks (`benchmarks/compare.php`) über DIESELBE Operation,
-PHP 8.3.32, ohne Xdebug.
+PHP 8.1.34, ohne Xdebug.
 
 ### 1. Funktionalität
 
@@ -39,12 +39,12 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Lösung | Zeit (мс) | Ergebnis |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **157,1** | schnellste unter den Bibliotheken |
-| doctrine | 182,2 | Alternative |
-| наивно¹ | 245,1 | Basiswert (keine Bibliothek) |
-| illuminate | 1 239,1 | Alternative |
-| symfony | 5 582,4 | Alternative |
-| icanboogie | 9 122,1 | Alternative |
+| 🏆 **CloudCastle** | **49,3** | schnellste unter den Bibliotheken |
+| doctrine | 66,1 | Alternative |
+| наивно¹ | 104,7 | Basiswert (keine Bibliothek) |
+| illuminate | 708,3 | Alternative |
+| symfony | 1 851,6 | Alternative |
+| icanboogie | 3 209,8 | Alternative |
 
 ### 4. Speicherverbrauch
 
@@ -53,11 +53,35 @@ _Собственный след библиотеки на 40 000 операци
 | Lösung | Spitzenspeicher (KB) | Ergebnis |
 |---|:---:|---|
 | наивно¹ | 0 | Basiswert (keine Bibliothek) |
-| 🏆 **symfony** | **62** | leichteste unter den Bibliotheken |
+| 🏆 **symfony** | **86** | leichteste unter den Bibliotheken |
 | icanboogie | 103 | Alternative |
-| doctrine | 292 | Alternative |
-| CloudCastle | 322 | Alternative |
-| illuminate | 722 | Alternative |
+| doctrine | 296 | Alternative |
+| CloudCastle | 392 | Alternative |
+| illuminate | 731 | Alternative |
+
+### 5. Speicherlecks
+
+_Рост памяти на второй волне из 20 000 новых уникальных слов после такой же первой (0 — библиотека не течёт)._
+
+| Lösung | Speicherwachstum (KB) | Ergebnis |
+|---|:---:|---|
+| 🏆 **CloudCastle** | **0** | kein Leck (kein Wachstum) |
+| symfony | 0 | Alternative |
+| icanboogie | 0 | Alternative |
+| наивно¹ | 0 | Basiswert (keine Bibliothek) |
+| doctrine | 2 843 | Alternative |
+| illuminate | 2 843 | Alternative |
+
+### 6. Codequalität
+
+| Kriterium | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate | наивно¹ |
+|---|---|---|---|---|---|---|
+| Строгая типизация во всех файлах (declare(strict_types=1)) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Типы возвращаемых значений у всех публичных методов | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Требует современный PHP 8.1+ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| Без сторонних runtime-зависимостей (кроме PSR/ext/cloud-castle) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Не течёт на потоке уникальных слов | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
+| **Gesamt** | **🏆 5** | 3 | 2 | 2 | 1 | 1 |
 
 ¹ Der Basiswert (native Aufrufe ohne vollständige Lösung) dient dem Kontext
 und beansprucht keinen Sieg unter den Bibliotheken.
