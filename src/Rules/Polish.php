@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace CloudCastle\Inflector\Rules;
 
+use CloudCastle\Inflector\GrammaticalCase;
 use CloudCastle\Inflector\GrammaticalNumber;
 use CloudCastle\Inflector\Person;
 use CloudCastle\Inflector\PluralRules;
 use CloudCastle\Inflector\Tense;
+use InvalidArgumentException;
 
 /**
  * Правила инфлексии польского языка.
@@ -92,6 +94,23 @@ final class Polish extends AbstractRules
 
     /**
      * {@inheritDoc}
+     */
+    #[\Override]
+    protected function weekdayNames(): array
+    {
+        return [
+            1 => 'poniedziałek',
+            2 => 'wtorek',
+            3 => 'środa',
+            4 => 'czwartek',
+            5 => 'piątek',
+            6 => 'sobota',
+            7 => 'niedziela',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
      *
      * Польские даты используют родительный падеж месяца («5 marca», «1 stycznia»),
      * поэтому названия приводятся сразу в родительном — базовый {@see formatDate}
@@ -101,10 +120,36 @@ final class Polish extends AbstractRules
     protected function monthNames(): array
     {
         return [
+            1 => 'styczeń', 2 => 'luty', 3 => 'marzec', 4 => 'kwiecień',
+            5 => 'maj', 6 => 'czerwiec', 7 => 'lipiec', 8 => 'sierpień',
+            9 => 'wrzesień', 10 => 'październik', 11 => 'listopad', 12 => 'grudzień',
+        ];
+    }
+
+    /**
+     * Польская дата ставит месяц в родительный падеж: «5 marca 2024».
+     *
+     * Именительные названия из {@see self::monthNames()} для этого не годятся,
+     * поэтому форма даты берётся из отдельной таблицы.
+     *
+     * {@inheritDoc}
+     */
+    #[\Override]
+    public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string
+    {
+        unset($case);
+
+        $genitive = [
             1 => 'stycznia', 2 => 'lutego', 3 => 'marca', 4 => 'kwietnia',
             5 => 'maja', 6 => 'czerwca', 7 => 'lipca', 8 => 'sierpnia',
             9 => 'września', 10 => 'października', 11 => 'listopada', 12 => 'grudnia',
         ];
+
+        $name = $genitive[$month]
+            ?? throw new InvalidArgumentException(\sprintf('Недопустимый номер месяца: %d.', $month));
+        $result = $day . ' ' . $name;
+
+        return $year === null ? $result : $result . ' ' . $year;
     }
 
     /**

@@ -85,6 +85,15 @@ abstract class AbstractRules implements LanguageRulesInterface
     abstract protected function monthNames(): array;
 
     /**
+     * Названия дней недели языка в именительном падеже, индекс 1..7.
+     *
+     * Нумерация по ISO-8601: 1 — понедельник, 7 — воскресенье.
+     *
+     * @return array<int, string> названия дней недели по номеру
+     */
+    abstract protected function weekdayNames(): array;
+
+    /**
      * {@inheritDoc}
      */
     #[\Override]
@@ -164,10 +173,25 @@ abstract class AbstractRules implements LanguageRulesInterface
      *
      * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
      */
-    protected function monthName(int $month): string
+    #[\Override]
+    public function monthName(int $month, GrammaticalCase $case = GrammaticalCase::Nominative): string
     {
-        return $this->monthNames()[$month]
+        $name = $this->monthNames()[$month]
             ?? throw new InvalidArgumentException(\sprintf('Недопустимый номер месяца: %d.', $month));
+
+        return $this->decline($name, $case, GrammaticalNumber::Singular);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
+    public function weekdayName(int $weekday, GrammaticalCase $case = GrammaticalCase::Nominative): string
+    {
+        $name = $this->weekdayNames()[$weekday]
+            ?? throw new InvalidArgumentException(\sprintf('Недопустимый номер дня недели: %d.', $weekday));
+
+        return $this->decline($name, $case, GrammaticalNumber::Singular);
     }
 
     /**

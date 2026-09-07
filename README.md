@@ -82,6 +82,8 @@ echo $ru->wordsToNumber('тысяча двадцать');  // 1020
 - **Транслитерация** латиница↔кириллица в обе стороны (обратимо).
 - **Форматирование дат** (`formatDate` / `formatDateTime`) на всех 8 языках: локальный
   порядок и падеж месяца — «5 марта 2024 года», «5. März 2024», «5 de marzo de 2024».
+- **Календарные названия** (`monthName` / `weekdayName`) — месяцы и дни недели языка
+  напрямую, в любом падеже; нумерация дней по ISO-8601, как формат `N` у `date()`.
 
 ## Примеры по возможностям
 
@@ -172,6 +174,19 @@ $ru->formatDateTime(new DateTimeImmutable('2024-12-31')); // «31 декабря
 (new Inflector(Language::Spanish))->formatDate(5, 3, 2024);  // «5 de marzo de 2024»
 (new Inflector(Language::Polish))->formatDate(5, 3, 2024);   // «5 marca 2024»
 (new Inflector(Language::French))->formatDate(1, 1, 2024);   // «1er janvier 2024»
+```
+
+### Названия месяцев и дней недели
+
+```php
+$ru = new Inflector(Language::Russian);
+$ru->monthName(3);                                  // «март»
+$ru->monthName(3, GrammaticalCase::Genitive);       // «марта»
+$ru->weekdayName(1);                                // «понедельник»
+$ru->weekdayName(3, GrammaticalCase::Genitive);     // «среды»
+
+(new Inflector(Language::Polish))->monthName(3);    // «marzec» (в дате — «marca»)
+(new Inflector(Language::German))->weekdayName(6);  // «Samstag»
 ```
 
 ### Определение рода, языка и транслитерация

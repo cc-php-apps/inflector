@@ -84,6 +84,23 @@ final class Bulgarian extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function weekdayNames(): array
+    {
+        return [
+            1 => 'понеделник',
+            2 => 'вторник',
+            3 => 'сряда',
+            4 => 'четвъртък',
+            5 => 'петък',
+            6 => 'събота',
+            7 => 'неделя',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     protected function monthNames(): array
     {
         return [

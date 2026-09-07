@@ -236,6 +236,23 @@ final class Russian extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function weekdayNames(): array
+    {
+        return [
+            1 => 'понедельник',
+            2 => 'вторник',
+            3 => 'среда',
+            4 => 'четверг',
+            5 => 'пятница',
+            6 => 'суббота',
+            7 => 'воскресенье',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     protected function monthNames(): array
     {
         return [

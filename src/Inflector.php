@@ -158,6 +158,42 @@ final class Inflector
     }
 
     /**
+     * Название месяца на языке инфлектора.
+     *
+     * Даёт прямой доступ к календарным названиям без сборки полной даты:
+     * пригодно для подписей, фильтров и выпадающих списков.
+     *
+     * @param int $month номер месяца (1–12)
+     * @param GrammaticalCase $case падеж (для склоняемых языков)
+     *
+     * @return string название месяца
+     *
+     * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
+     */
+    public function monthName(int $month, GrammaticalCase $case = GrammaticalCase::Nominative): string
+    {
+        return $this->rulesForLanguage($this->language ?? Language::English)->monthName($month, $case);
+    }
+
+    /**
+     * Название дня недели на языке инфлектора.
+     *
+     * Нумерация по ISO-8601: 1 — понедельник, 7 — воскресенье, что совпадает
+     * с форматом `N` функции `date()`.
+     *
+     * @param int $weekday номер дня недели (1–7)
+     * @param GrammaticalCase $case падеж (для склоняемых языков)
+     *
+     * @return string название дня недели
+     *
+     * @throws \InvalidArgumentException при номере дня вне диапазона 1–7
+     */
+    public function weekdayName(int $weekday, GrammaticalCase $case = GrammaticalCase::Nominative): string
+    {
+        return $this->rulesForLanguage($this->language ?? Language::English)->weekdayName($weekday, $case);
+    }
+
+    /**
      * Отформатировать дату из объекта {@see \DateTimeInterface}.
      *
      * Извлекает день, месяц и год и делегирует {@see formatDate()}.

@@ -99,6 +99,23 @@ final class Romanian extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function weekdayNames(): array
+    {
+        return [
+            1 => 'luni',
+            2 => 'marți',
+            3 => 'miercuri',
+            4 => 'joi',
+            5 => 'vineri',
+            6 => 'sâmbătă',
+            7 => 'duminică',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     protected function monthNames(): array
     {
         return [

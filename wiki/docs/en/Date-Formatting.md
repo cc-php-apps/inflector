@@ -18,3 +18,34 @@ mermaid diagram and the comparison table.
 ---
 
 [🇷🇺 Русский](../ru/Date-Formatting.md) · **🇬🇧 English**
+
+## Month and weekday names
+
+Sometimes only the month or weekday name is needed — for a chart label, a report
+filter or a dropdown. `monthName()` and `weekdayName()` return them directly.
+
+```php
+$ru = new Inflector(Language::Russian);
+$ru->monthName(3);                              // «март»
+$ru->monthName(3, GrammaticalCase::Genitive);   // «марта»
+$ru->weekdayName(1);                            // «понедельник»
+```
+
+Weekdays follow **ISO-8601** numbering (1 — Monday, 7 — Sunday), matching the `N`
+format of `date()`. The default case is **nominative** (the dictionary form),
+unlike `formatDate()`, which uses the form required inside a date: in Polish
+`monthName(3)` yields «marzec» while the date reads «5 marca 2024».
+
+A number outside the range (month outside 1–12, weekday outside 1–7) raises
+`InvalidArgumentException`.
+
+### Comparison with alternatives
+
+| Capability | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate |
+|---|---|---|---|---|---|
+| Month names in 8 languages | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Weekday names in 8 languages | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Grammatical case of the name | ✅ | ❌ | ❌ | ❌ | ❌ |
+| No `intl` extension required | ✅ | ✅ | ❌ | ✅ | ✅ |
+| **Total** | **🏆 4/4** | 1/4 | 0/4 | 1/4 | 1/4 |
+

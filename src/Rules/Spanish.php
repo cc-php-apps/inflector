@@ -133,6 +133,23 @@ final class Spanish extends AbstractRules
      * {@inheritDoc}
      */
     #[\Override]
+    protected function weekdayNames(): array
+    {
+        return [
+            1 => 'lunes',
+            2 => 'martes',
+            3 => 'miércoles',
+            4 => 'jueves',
+            5 => 'viernes',
+            6 => 'sábado',
+            7 => 'domingo',
+        ];
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    #[\Override]
     protected function monthNames(): array
     {
         return [

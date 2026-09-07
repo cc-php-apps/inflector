@@ -105,4 +105,30 @@ interface LanguageRulesInterface
      * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
      */
     public function formatDate(int $day, int $month, ?int $year, GrammaticalCase $case): string;
+
+    /**
+     * Название месяца языка в заданном падеже.
+     *
+     * @param int $month номер месяца (1–12)
+     * @param GrammaticalCase $case падеж (для склоняемых языков)
+     *
+     * @return string название месяца
+     *
+     * @throws \InvalidArgumentException при номере месяца вне диапазона 1–12
+     */
+    public function monthName(int $month, GrammaticalCase $case): string;
+
+    /**
+     * Название дня недели языка в заданном падеже.
+     *
+     * Нумерация по ISO-8601: 1 — понедельник, 7 — воскресенье.
+     *
+     * @param int $weekday номер дня недели (1–7)
+     * @param GrammaticalCase $case падеж (для склоняемых языков)
+     *
+     * @return string название дня недели
+     *
+     * @throws \InvalidArgumentException при номере дня вне диапазона 1–7
+     */
+    public function weekdayName(int $weekday, GrammaticalCase $case): string;
 }
