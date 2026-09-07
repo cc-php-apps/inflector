@@ -39,12 +39,12 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Solution | Time (мс) | Verdict |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **51,5** | fastest among libraries |
-| doctrine | 67,7 | alternative |
-| наивно¹ | 104 | baseline (not a library) |
-| illuminate | 729,9 | alternative |
-| symfony | 1 961,6 | alternative |
-| icanboogie | 3 233 | alternative |
+| 🏆 **CloudCastle** | **49,3** | fastest among libraries |
+| doctrine | 66,1 | alternative |
+| наивно¹ | 104,7 | baseline (not a library) |
+| illuminate | 708,3 | alternative |
+| symfony | 1 851,6 | alternative |
+| icanboogie | 3 209,8 | alternative |
 
 ### 4. Memory usage
 
@@ -58,6 +58,30 @@ _Собственный след библиотеки на 40 000 операци
 | doctrine | 296 | alternative |
 | CloudCastle | 392 | alternative |
 | illuminate | 731 | alternative |
+
+### 5. Memory leaks
+
+_Рост памяти на второй волне из 20 000 новых уникальных слов после такой же первой (0 — библиотека не течёт)._
+
+| Solution | Memory growth (KB) | Verdict |
+|---|:---:|---|
+| 🏆 **CloudCastle** | **0** | no leak (zero growth) |
+| symfony | 0 | alternative |
+| icanboogie | 0 | alternative |
+| наивно¹ | 0 | baseline (not a library) |
+| doctrine | 2 843 | alternative |
+| illuminate | 2 843 | alternative |
+
+### 6. Code quality
+
+| Criterion | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate | наивно¹ |
+|---|---|---|---|---|---|---|
+| Строгая типизация во всех файлах (declare(strict_types=1)) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Типы возвращаемых значений у всех публичных методов | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Требует современный PHP 8.1+ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| Без сторонних runtime-зависимостей (кроме PSR/ext/cloud-castle) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
+| Не течёт на потоке уникальных слов | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
+| **Total** | **🏆 5** | 3 | 2 | 2 | 1 | 1 |
 
 ¹ The baseline (native calls/primitives without a complete solution) is shown
 for context and does not claim a win among library alternatives.
