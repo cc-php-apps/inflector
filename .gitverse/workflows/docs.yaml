@@ -15,18 +15,40 @@ jobs:
     container:
       image: php:8.3-cli
     steps:
+      # Сеть раннера периодически отваливается (таймауты к deb.debian.org и
+      # gitverse.ru), поэтому сетевые шаги повторяются с паузой — как в
+      # quality.yaml. Без этого джоба падает случайным сетевым сбоем.
       - name: System deps + PHP extensions
         run: |
-          apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates unzip libonig-dev graphviz
-          docker-php-ext-install -j"$(nproc)" mbstring
+          retry() {
+            for attempt in 1 2 3 4 5; do
+              "$@" && return 0
+              echo "Попытка $attempt не удалась: $* — повтор через $((attempt * 10)) с"
+              sleep $((attempt * 10))
+            done
+            return 1
+          }
+          retry apt-get update -qq
+          retry apt-get install -y --no-install-recommends git ca-certificates unzip libonig-dev graphviz
+          retry docker-php-ext-install -j"$(nproc)" mbstring
       - name: Checkout (вручную — php-контейнер без node)
         run: |
           git init -q .
           git config --global --add safe.directory "$(pwd)"
           git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
-          git -c http.extraHeader="Authorization: token ${{ github.token }}" fetch --depth 1 origin "${{ github.sha }}" \
-            || git fetch --depth 1 origin "${{ github.sha }}"
+          fetched=0
+          for attempt in 1 2 3 4 5; do
+            if git -c http.extraHeader="Authorization: token ${{ github.token }}" \
+                 fetch --depth 1 origin "${{ github.sha }}" \
+               || git fetch --depth 1 origin "${{ github.sha }}"; then
+              fetched=1
+              break
+            fi
+            echo "Не удалось получить коммит (попытка $attempt) — повтор через $((attempt * 10)) с"
+            sleep $((attempt * 10))
+          done
+          # Без явной проверки цикл завершился бы кодом 0 даже после пяти неудач.
+          [ "$fetched" = "1" ] || { echo "Коммит получить не удалось"; exit 1; }
           git checkout -q FETCH_HEAD
       - name: Install phpDocumentor
         run: |
