@@ -39,12 +39,12 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Solución | Tiempo (мс) | Veredicto |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **157,7** | la más rápida entre las bibliotecas |
-| doctrine | 208,5 | alternativa |
-| наивно¹ | 274,5 | base (no es una biblioteca) |
-| illuminate | 1 290,1 | alternativa |
-| symfony | 5 009,3 | alternativa |
-| icanboogie | 9 361,7 | alternativa |
+| 🏆 **CloudCastle** | **157,1** | la más rápida entre las bibliotecas |
+| doctrine | 182,2 | alternativa |
+| наивно¹ | 245,1 | base (no es una biblioteca) |
+| illuminate | 1 239,1 | alternativa |
+| symfony | 5 582,4 | alternativa |
+| icanboogie | 9 122,1 | alternativa |
 
 ### 4. Uso de memoria
 
