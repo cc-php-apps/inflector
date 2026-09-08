@@ -11,27 +11,27 @@ PHP 8.1.34, ohne Xdebug.
 
 ### 1. Funktionalität
 
-| Funktion | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate | наивно¹ |
-|---|---|---|---|---|---|---|
-| Число: pluralize + singularize | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Регистр: camelize/classify/tableize/underscore | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Порядковые числительные (ordinalize) | ✅ | ❌ | ❌ | ✅ | ✅ | ❌ |
-| Slugify с транслитерацией (Unicode → ASCII) | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
-| Многоязычность с грамматическими падежами | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Склонение с беглой гласной (отец → отца) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Форматирование дат с падежом месяца (8 языков) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Gesamt** | **🏆 7** | 2 | 3 | 3 | 4 | 0 |
+| Funktion | 🏆 CloudCastle | doctrine | symfony | icanboogie | cakephp | illuminate | наивно¹ |
+|---|---|---|---|---|---|---|---|
+| Число: pluralize + singularize | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Регистр: camelize/classify/tableize/underscore | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Порядковые числительные (ordinalize) | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| Slugify с транслитерацией (Unicode → ASCII) | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Многоязычность с грамматическими падежами | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Склонение с беглой гласной (отец → отца) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Форматирование дат с падежом месяца (8 языков) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Gesamt** | **🏆 7** | 2 | 3 | 3 | 3 | 4 | 0 |
 
 ### 2. Sicherheit und Korrektheit
 
-| Eigenschaft | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate | наивно¹ |
-|---|---|---|---|---|---|---|
-| Правильная форма: phenomenon → phenomena | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| Правильная форма: index → indices | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
-| Правильная форма: matrix → matrices | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
-| Правильная форма: cactus → cacti | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
-| Правильная форма: criterion → criteria | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
-| **Gesamt** | **🏆 5** | 4 | 3 | 2 | 4 | 0 |
+| Eigenschaft | 🏆 CloudCastle | doctrine | symfony | icanboogie | cakephp | illuminate | наивно¹ |
+|---|---|---|---|---|---|---|---|
+| Правильная форма: phenomenon → phenomena | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Правильная форма: index → indices | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
+| Правильная форма: matrix → matrices | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
+| Правильная форма: cactus → cacti | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Правильная форма: criterion → criteria | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| **Gesamt** | **🏆 5** | 4 | 3 | 2 | 3 | 4 | 0 |
 
 ### 3. Leistung
 
@@ -39,12 +39,13 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Lösung | Zeit (мс) | Ergebnis |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **49,3** | schnellste unter den Bibliotheken |
-| doctrine | 66,1 | Alternative |
-| наивно¹ | 104,7 | Basiswert (keine Bibliothek) |
-| illuminate | 708,3 | Alternative |
-| symfony | 1 851,6 | Alternative |
-| icanboogie | 3 209,8 | Alternative |
+| 🏆 **CloudCastle** | **49,5** | schnellste unter den Bibliotheken |
+| doctrine | 66,9 | Alternative |
+| cakephp | 97,8 | Alternative |
+| наивно¹ | 101,5 | Basiswert (keine Bibliothek) |
+| illuminate | 721,4 | Alternative |
+| symfony | 1 884,4 | Alternative |
+| icanboogie | 3 229 | Alternative |
 
 ### 4. Speicherverbrauch
 
@@ -53,9 +54,10 @@ _Собственный след библиотеки на 40 000 операци
 | Lösung | Spitzenspeicher (KB) | Ergebnis |
 |---|:---:|---|
 | наивно¹ | 0 | Basiswert (keine Bibliothek) |
-| 🏆 **symfony** | **86** | leichteste unter den Bibliotheken |
+| 🏆 **cakephp** | **6** | leichteste unter den Bibliotheken |
+| symfony | 86 | Alternative |
 | icanboogie | 103 | Alternative |
-| doctrine | 296 | Alternative |
+| doctrine | 360 | Alternative |
 | CloudCastle | 392 | Alternative |
 | illuminate | 731 | Alternative |
 
@@ -70,18 +72,19 @@ _Рост памяти на второй волне из 20 000 новых ун�
 | icanboogie | 0 | Alternative |
 | наивно¹ | 0 | Basiswert (keine Bibliothek) |
 | doctrine | 2 843 | Alternative |
+| cakephp | 2 843 | Alternative |
 | illuminate | 2 843 | Alternative |
 
 ### 6. Codequalität
 
-| Kriterium | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate | наивно¹ |
-|---|---|---|---|---|---|---|
-| Строгая типизация во всех файлах (declare(strict_types=1)) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Типы возвращаемых значений у всех публичных методов | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Требует современный PHP 8.1+ | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ |
-| Без сторонних runtime-зависимостей (кроме PSR/ext/cloud-castle) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
-| Не течёт на потоке уникальных слов | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| **Gesamt** | **🏆 5** | 3 | 2 | 2 | 1 | 1 |
+| Kriterium | 🏆 CloudCastle | doctrine | symfony | icanboogie | cakephp | illuminate | наивно¹ |
+|---|---|---|---|---|---|---|---|
+| Строгая типизация во всех файлах (declare(strict_types=1)) | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Типы возвращаемых значений у всех публичных методов | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Требует современный PHP 8.1+ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Без сторонних runtime-зависимостей (кроме PSR/ext/cloud-castle) | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| Не течёт на потоке уникальных слов | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| **Gesamt** | **🏆 5** | 3 | 2 | 2 | 1 | 1 | 1 |
 
 ¹ Der Basiswert (native Aufrufe ohne vollständige Lösung) dient dem Kontext
 und beansprucht keinen Sieg unter den Bibliotheken.

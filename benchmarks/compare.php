@@ -23,6 +23,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use CloudCastle\Inflector\Inflector;
+use Cake\Utility\Inflector as CakeInflector;
 use Doctrine\Inflector\InflectorFactory;
 use ICanBoogie\Inflector as IcanInflector;
 use Illuminate\Support\Str;
@@ -93,6 +94,7 @@ $makePluralizer = [
 
         return static fn (string $word): string => $inflector->pluralize($word);
     },
+    'cakephp/utility' => static fn (): callable => CakeInflector::pluralize(...),
     'illuminate/support' => static fn (): callable => Str::plural(...),
     'native/naive' => static fn (): callable => $naive,
 ];
@@ -318,6 +320,7 @@ $packageDirs = [
     'doctrine/inflector' => 'doctrine/inflector',
     'symfony/string' => 'symfony/string',
     'icanboogie/inflector' => 'icanboogie/inflector',
+    'cakephp/utility' => 'cakephp/utility',
     'illuminate/support' => 'illuminate/support',
 ];
 
@@ -350,6 +353,7 @@ $result = [
         'doctrine/inflector' => 'doctrine',
         'symfony/string' => 'symfony',
         'icanboogie/inflector' => 'icanboogie',
+        'cakephp/utility' => 'cakephp',
         'illuminate/support' => 'illuminate',
         'native/naive' => 'наивно¹',
     ],
@@ -368,6 +372,7 @@ $result = [
             'doctrine/inflector' => [true, true, false, false, false, false, false],
             'symfony/string' => [true, true, false, true, false, false, false],
             'icanboogie/inflector' => [true, true, true, false, false, false, false],
+            'cakephp/utility' => [true, true, false, true, false, false, false],
             'illuminate/support' => [true, true, true, true, false, false, false],
             'native/naive' => [false, false, false, false, false, false, false],
         ],

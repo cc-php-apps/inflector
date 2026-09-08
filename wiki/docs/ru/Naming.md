@@ -52,17 +52,18 @@ flowchart TD
 
 ## Сравнение с аналогами
 
-| Возможность | 🏆 CloudCastle | doctrine | symfony | icanboogie | illuminate |
-|---|---|---|---|---|---|
-| camelize / pascalize / underscore | ✅ | ✅ | ✅ | ✅ | ✅ |
-| dasherize | ✅ | ❌ | ❌ | ✅ | ✅ |
-| tableize / classify | ✅ | ✅ | ❌ | ✅ | ❌ |
-| titleize / humanize | ✅ | ❌ | ❌ | ✅ | ✅ |
-| Кэш горячего пути | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **Итог** | **🏆 5/5** | 2/5 | 1/5 | 4/5 | 3/5 |
+| Возможность | 🏆 CloudCastle | doctrine | symfony | icanboogie | cakephp | illuminate |
+|---|---|---|---|---|---|---|
+| camelize / pascalize / underscore | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| dasherize | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| tableize / classify | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| titleize / humanize | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ |
+| Кэш горячего пути | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ |
+| **Итог** | **🏆 5/5** | 2/5 | 1/5 | 4/5 | 4/5 | 3/5 |
 
-Набор преобразований ближе всего у icanboogie, но он заметно медленнее на
-горячем пути (см. [Сравнение](Comparison.md)); symfony ограничивается числом.
+Ближе всего набор у icanboogie и cakephp, но icanboogie заметно медленнее на
+горячем пути, а кэш cakephp не ограничен сверху и растёт на потоке уникальных
+слов (см. [Сравнение](Comparison.md)); symfony ограничивается числом.
 
 ## Рекомендации
 
