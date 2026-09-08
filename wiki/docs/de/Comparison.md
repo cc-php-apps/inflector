@@ -39,13 +39,13 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Lösung | Zeit (мс) | Ergebnis |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **160,1** | schnellste unter den Bibliotheken |
-| doctrine | 208,4 | Alternative |
-| наивно¹ | 274 | Basiswert (keine Bibliothek) |
-| cakephp | 314,9 | Alternative |
-| illuminate | 1 242 | Alternative |
-| symfony | 4 806,8 | Alternative |
-| icanboogie | 9 388,6 | Alternative |
+| 🏆 **CloudCastle** | **161,3** | schnellste unter den Bibliotheken |
+| doctrine | 213,7 | Alternative |
+| cakephp | 265 | Alternative |
+| наивно¹ | 265 | Basiswert (keine Bibliothek) |
+| illuminate | 1 192,2 | Alternative |
+| symfony | 5 407,6 | Alternative |
+| icanboogie | 9 682,1 | Alternative |
 
 ### 4. Speicherverbrauch
 
