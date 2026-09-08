@@ -7,7 +7,7 @@
 
 Tous les tableaux ci-dessous sont **générés automatiquement** à partir de
 benchmarks honnêtes (`benchmarks/compare.php`) sur la MÊME opération,
-PHP 8.1.34, sans Xdebug.
+PHP 8.3.32, sans Xdebug.
 
 ### 1. Fonctionnalité
 
@@ -39,13 +39,13 @@ _Образование мн. числа 20 слов, 40 000 раз (миним�
 
 | Solution | Temps (мс) | Verdict |
 |---|:---:|---|
-| 🏆 **CloudCastle** | **49,8** | la plus rapide parmi les bibliothèques |
-| doctrine | 69,8 | alternative |
-| наивно¹ | 106,2 | référence (pas une bibliothèque) |
-| cakephp | 145,5 | alternative |
-| illuminate | 1 070,4 | alternative |
-| symfony | 2 228,7 | alternative |
-| icanboogie | 3 693,4 | alternative |
+| 🏆 **CloudCastle** | **160,1** | la plus rapide parmi les bibliothèques |
+| doctrine | 208,4 | alternative |
+| наивно¹ | 274 | référence (pas une bibliothèque) |
+| cakephp | 314,9 | alternative |
+| illuminate | 1 242 | alternative |
+| symfony | 4 806,8 | alternative |
+| icanboogie | 9 388,6 | alternative |
 
 ### 4. Utilisation mémoire
 
@@ -55,11 +55,11 @@ _Собственный след библиотеки на 40 000 операци
 |---|:---:|---|
 | наивно¹ | 0 | référence (pas une bibliothèque) |
 | 🏆 **cakephp** | **6** | la plus légère parmi les bibliothèques |
-| symfony | 86 | alternative |
+| symfony | 62 | alternative |
 | icanboogie | 103 | alternative |
-| doctrine | 360 | alternative |
-| CloudCastle | 392 | alternative |
-| illuminate | 731 | alternative |
+| CloudCastle | 386 | alternative |
+| doctrine | 452 | alternative |
+| illuminate | 722 | alternative |
 
 ### 5. Fuites de mémoire
 
