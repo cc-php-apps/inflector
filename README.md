@@ -7,7 +7,7 @@
 # CloudCastle Inflector
 
 [![Packagist Version](https://img.shields.io/packagist/v/cloud-castle/inflector?label=packagist&color=3b82f6)](https://packagist.org/packages/cloud-castle/inflector)
-[![PHP Version](https://img.shields.io/packagist/php-v/cloud-castle/inflector?color=777bb4)](https://packagist.org/packages/cloud-castle/inflector)
+[![PHP Version](https://img.shields.io/packagist/dependency-v/cloud-castle/inflector/php?label=php&color=777bb4)](https://packagist.org/packages/cloud-castle/inflector)
 [![License](https://img.shields.io/packagist/l/cloud-castle/inflector?color=22c55e)](LICENSE)
 [![Downloads](https://img.shields.io/packagist/dt/cloud-castle/inflector?label=downloads&color=f97316)](https://packagist.org/packages/cloud-castle/inflector)
 [![Monthly](https://img.shields.io/packagist/dm/cloud-castle/inflector?label=per%20month&color=f59e0b)](https://packagist.org/packages/cloud-castle/inflector)
@@ -240,6 +240,51 @@ $ru->genderOfName('Алексей');     // Gender::Masculine
 $ru->toLatin('Щёлково');          // «Shchyolkovo»
 $ru->toCyrillic('Shchyolkovo');   // «Щёлково»
 ```
+
+## Справочник API
+
+Все публичные методы фасада `Inflector`. Подробности и примеры — на страницах
+возможностей выше.
+
+| Метод | Что делает |
+|---|---|
+| `pluralize(string): string` | множественное число |
+| `singularize(string): string` | единственное число |
+| `pluralizeByCount(string, int): string` | форма, согласованная с числом (1 товар / 2 товара / 5 товаров) |
+| `decline(string, GrammaticalCase, GrammaticalNumber): string` | падежная форма слова |
+| `declineName(string, GrammaticalCase): string` | падежная форма личного имени |
+| `conjugate(string, Tense, Person, GrammaticalNumber, ?Gender): string` | форма глагола |
+| `gender(string): ?Gender` | грамматический род слова |
+| `genderOfName(string): ?Gender` | грамматический род имени |
+| `detectLanguage(string): Language` | язык произвольного текста |
+| `formatDate(int, int, ?int, GrammaticalCase): string` | дата по нормам языка |
+| `formatDateTime(DateTimeInterface, GrammaticalCase): string` | то же из объекта даты |
+| `monthName(int, GrammaticalCase): string` | название месяца |
+| `weekdayName(int, GrammaticalCase): string` | название дня недели (ISO-8601) |
+| `numberToWords(string\|int\|float): string` | число прописью |
+| `wordsToNumber(string): int\|float` | обратный разбор в число |
+| `ordinalize(int): string` | порядковое числительное целиком (`3rd`) |
+| `ordinal(int): string` | только суффикс порядкового (`rd`) |
+| `transliterate(string): string` | транслитерация с автовыбором направления |
+| `toLatin(string): string` | кириллица в латиницу |
+| `toCyrillic(string): string` | латиница в кириллицу |
+| `slugify(string, string): string` | URL-слаг с транслитерацией |
+| `camelize(string): string` | `foo_bar` в `fooBar` |
+| `pascalize(string): string` | `foo_bar` в `FooBar` |
+| `underscore(string): string` | `FooBar` в `foo_bar` |
+| `dasherize(string): string` | `foo_bar` в `foo-bar` |
+| `tableize(string): string` | класс в имя таблицы (`FooBar` в `foo_bars`) |
+| `classify(string): string` | имя таблицы в класс (`foo_bars` в `FooBar`) |
+| `titleize(string): string` | `foo_bar` в `Foo Bar` |
+| `humanize(string): string` | `foo_bar_id` в `Foo bar` |
+| `capitalize(string): string` | первая буква заглавной |
+| `addIrregular(string, string): self` | своя нерегулярная пара |
+| `addUncountable(string): self` | своё неисчисляемое слово |
+| `addPluralRule(string, string): self` | своё правило множественного числа |
+| `addSingularRule(string, string): self` | своё правило единственного числа |
+
+Методы `add*` возвращают сам инфлектор — вызовы связываются в цепочку — и
+сбрасывают кэши, чтобы форма не пережила замену правил.
 
 ## Сравнение с аналогами
 
