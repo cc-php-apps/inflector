@@ -62,6 +62,9 @@ $i18n = [
         'baseline' => 'базовый уровень (не библиотека)', 'analog' => 'аналог',
         'note' => "¹ Базовый уровень (нативные вызовы/примитивы без полноты решения) показан\n"
             . 'для контекста и не претендует на победу среди библиотек-аналогов.',
+        'sec5' => 'Утечки памяти', 'sec6' => 'Качество кода',
+        'quality' => 'Критерий', 'growth' => 'Рост памяти',
+        'win_leak' => 'не течёт (рост 0)',
         'stub' => '',
     ],
     'en' => [
@@ -76,6 +79,9 @@ $i18n = [
         'baseline' => 'baseline (not a library)', 'analog' => 'alternative',
         'note' => "¹ The baseline (native calls/primitives without a complete solution) is shown\n"
             . 'for context and does not claim a win among library alternatives.',
+        'sec5' => 'Memory leaks', 'sec6' => 'Code quality',
+        'quality' => 'Criterion', 'growth' => 'Memory growth',
+        'win_leak' => 'no leak (zero growth)',
         'stub' => "> **Note:** feature and operation names are kept in Russian (authoritative content);\n"
             . '> the numbers and 🏆 winners are language-neutral.',
     ],
@@ -91,6 +97,9 @@ $i18n = [
         'baseline' => 'Basiswert (keine Bibliothek)', 'analog' => 'Alternative',
         'note' => "¹ Der Basiswert (native Aufrufe ohne vollständige Lösung) dient dem Kontext\n"
             . 'und beansprucht keinen Sieg unter den Bibliotheken.',
+        'sec5' => 'Speicherlecks', 'sec6' => 'Codequalität',
+        'quality' => 'Kriterium', 'growth' => 'Speicherwachstum',
+        'win_leak' => 'kein Leck (kein Wachstum)',
         'stub' => "> **Hinweis:** Funktions- und Operationsnamen bleiben auf Russisch (maßgeblicher Inhalt);\n"
             . '> die Zahlen und 🏆 Gewinner sind sprachneutral.',
     ],
@@ -106,6 +115,9 @@ $i18n = [
         'baseline' => 'référence (pas une bibliothèque)', 'analog' => 'alternative',
         'note' => "¹ La référence (appels natifs sans solution complète) est montrée pour le contexte\n"
             . 'et ne prétend pas gagner parmi les bibliothèques.',
+        'sec5' => 'Fuites de mémoire', 'sec6' => 'Qualité du code',
+        'quality' => 'Critère', 'growth' => 'Croissance mémoire',
+        'win_leak' => 'aucune fuite (croissance nulle)',
         'stub' => "> **Note :** les noms des fonctions et opérations restent en russe (contenu de référence) ;\n"
             . '> les chiffres et les 🏆 gagnants sont indépendants de la langue.',
     ],
@@ -121,6 +133,9 @@ $i18n = [
         'baseline' => 'base (no es una biblioteca)', 'analog' => 'alternativa',
         'note' => "¹ La base (llamadas nativas sin solución completa) se muestra para contexto\n"
             . 'y no reclama victoria entre las bibliotecas.',
+        'sec5' => 'Fugas de memoria', 'sec6' => 'Calidad del código',
+        'quality' => 'Criterio', 'growth' => 'Crecimiento de memoria',
+        'win_leak' => 'sin fugas (crecimiento cero)',
         'stub' => "> **Nota:** los nombres de funciones y operaciones se mantienen en ruso (contenido de referencia);\n"
             . '> los números y los 🏆 ganadores son independientes del idioma.',
     ],
@@ -136,6 +151,9 @@ $i18n = [
         'baseline' => 'base (non è una libreria)', 'analog' => 'alternativa',
         'note' => "¹ La base (chiamate native senza soluzione completa) è mostrata per contesto\n"
             . 'e non rivendica la vittoria tra le librerie.',
+        'sec5' => 'Perdite di memoria', 'sec6' => 'Qualità del codice',
+        'quality' => 'Criterio', 'growth' => 'Crescita memoria',
+        'win_leak' => 'nessuna perdita (crescita zero)',
         'stub' => "> **Nota:** i nomi di funzioni e operazioni restano in russo (contenuto di riferimento);\n"
             . '> i numeri e i 🏆 vincitori sono indipendenti dalla lingua.',
     ],
@@ -251,6 +269,17 @@ $buildBlock = static function (array $t) use ($data, $ordered, $own, $baselines,
         $block .= '### 4. ' . $t['sec4'] . "\n\n"
             . '_' . $data['memory']['operation'] . "._\n\n"
             . $renderMeasure($t['peak'], $data['memory'], $baselines, $label, $t['win_mem'], $t) . "\n";
+    }
+
+    if (isset($data['leaks'])) {
+        $block .= '### 5. ' . $t['sec5'] . "\n\n"
+            . '_' . $data['leaks']['operation'] . "._\n\n"
+            . $renderMeasure($t['growth'], $data['leaks'], $baselines, $label, $t['win_leak'], $t) . "\n";
+    }
+
+    if (isset($data['quality'])) {
+        $block .= '### 6. ' . $t['sec6'] . "\n\n"
+            . $renderMatrix($t['quality'], $t['total'], $data['quality'], $ordered, $own, $label) . "\n";
     }
 
     if ($baselines !== []) {

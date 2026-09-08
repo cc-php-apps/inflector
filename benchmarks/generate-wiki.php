@@ -221,6 +221,121 @@ foreach (PAGES as $page => $titles) {
     }
 }
 
+/**
+ * Корневые документы: файл → заголовок перевода по языкам.
+ *
+ * Русский оригинал лежит в корне репозитория, переводы — в `docs/<код>/`.
+ */
+const ROOT_DOCS = [
+    'SUPPORT' => [
+        'en' => 'Support', 'de' => 'Unterstützung', 'fr' => 'Assistance',
+        'es' => 'Soporte', 'it' => 'Supporto',
+    ],
+    'GOVERNANCE' => [
+        'en' => 'Governance', 'de' => 'Projektsteuerung', 'fr' => 'Gouvernance',
+        'es' => 'Gobernanza', 'it' => 'Governance',
+    ],
+    'UPGRADING' => [
+        'en' => 'Upgrade guide', 'de' => 'Upgrade-Leitfaden', 'fr' => 'Guide de mise à niveau',
+        'es' => 'Guía de actualización', 'it' => 'Guida agli aggiornamenti',
+    ],
+];
+
+/** Плашка «перевод в работе» для корневых документов: оригинал лежит в корне. */
+const ROOT_NOTICE = [
+    'en' => 'This page is not translated yet. The authoritative content is the [Russian version](../../%s.md).',
+    'de' => 'Diese Seite ist noch nicht übersetzt. Maßgeblich ist die [russische Fassung](../../%s.md).',
+    'fr' => "Cette page n'est pas encore traduite. La version faisant foi est la [version russe](../../%s.md).",
+    'es' => 'Esta página aún no está traducida. El contenido autorizado es la [versión rusa](../../%s.md).',
+    'it' => 'Questa pagina non è ancora tradotta. Il contenuto autorevole è la [versione russa](../../%s.md).',
+];
+
+/**
+ * Переключатель языка для корневого документа.
+ *
+ * Пути отличаются от wiki: русский оригинал лежит в корне, переводы — на
+ * уровень ниже в `docs/<код>/`, поэтому ссылки строятся от места файла.
+ *
+ * @param string $current код языка текущего файла
+ * @param string $doc имя документа без расширения
+ *
+ * @return string строка переключателя
+ */
+function rootSwitcher(string $current, string $doc): string
+{
+    $parts = [];
+
+    foreach (LANGUAGES as $code => $name) {
+        if ($code === $current) {
+            $parts[] = '**' . $name . '**';
+
+            continue;
+        }
+
+        // Из корня в перевод: docs/<код>/; из перевода в корень: ../../.
+        $href = $code === 'ru'
+            ? ($current === 'ru' ? $doc . '.md' : '../../' . $doc . '.md')
+            : ($current === 'ru' ? 'docs/' . $code . '/' . $doc . '.md' : '../' . $code . '/' . $doc . '.md');
+
+        $parts[] = '[' . $name . '](' . $href . ')';
+    }
+
+    return implode(' · ', $parts);
+}
+
+foreach (ROOT_DOCS as $doc => $titles) {
+    // Русский оригинал: дописываем переключатель сверху и снизу.
+    $originPath = $root . '/' . $doc . '.md';
+
+    if (is_file($originPath)) {
+        $body = (string) file_get_contents($originPath);
+        $bar = rootSwitcher('ru', $doc);
+        $lines = explode("\n", str_replace("\r\n", "\n", rtrim($body)));
+
+        if (str_contains($lines[0], '🇷🇺')) {
+            $lines[0] = $bar;
+        } else {
+            array_unshift($lines, $bar, '');
+        }
+
+        $last = count($lines) - 1;
+
+        if (str_contains($lines[$last], '🇷🇺')) {
+            $lines[$last] = $bar;
+        } else {
+            $lines[] = '';
+            $lines[] = '---';
+            $lines[] = '';
+            $lines[] = $bar;
+        }
+
+        $fixed = implode("\n", $lines) . "\n";
+
+        if ($fixed !== $body) {
+            file_put_contents($originPath, $fixed);
+            $updated++;
+        }
+    }
+
+    // Переводы-заготовки со ссылкой на русский оригинал.
+    foreach ($titles as $code => $title) {
+        $path = $root . '/docs/' . $code . '/' . $doc . '.md';
+
+        if (is_file($path)) {
+            continue;
+        }
+
+        $bar = rootSwitcher($code, $doc);
+        file_put_contents(
+            $path,
+            $bar . "\n\n# " . $title . "\n\n"
+            . '> ' . sprintf(ROOT_NOTICE[$code], $doc) . "\n\n"
+            . "---\n\n" . $bar . "\n",
+        );
+        $created++;
+    }
+}
+
 // Корневой хаб выбора языка.
 $hub = "# CloudCastle Inflector — Wiki\n\n"
     . "Многоязычный морфологический инфлектор для PHP 8.1+.\nВыберите язык документации:\n\n";

@@ -6,7 +6,8 @@
 
 # CloudCastle Inflector
 
-> Mehrsprachiger morphologischer Inflektor für PHP 8.1+ ohne Laufzeitabhängigkeiten:
+> Mehrsprachiger morphologischer Inflektor für PHP 8.1+ mit einer einzigen
+> Laufzeitabhängigkeit (dem Wortformen-Wörterbuch `cloud-castle/dictionary`):
 > Numerus, Kasusdeklination, Verbkonjugation, Numeruskongruenz, Genus- und
 > Spracherkennung, Zahlen in Worten und reversible Transliteration für acht Sprachen.
 
