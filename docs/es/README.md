@@ -6,7 +6,8 @@
 
 # CloudCastle Inflector
 
-> Inflector morfológico multilingüe para PHP 8.1+, sin dependencias de ejecución:
+> Inflector morfológico multilingüe para PHP 8.1+, con una única dependencia de
+> ejecución (el diccionario de formas `cloud-castle/dictionary`):
 > número, declinación por casos, conjugación, concordancia numeral, detección de género
 > e idioma, números a palabras y transliteración reversible para ocho idiomas.
 
