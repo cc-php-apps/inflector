@@ -21,12 +21,24 @@ jobs:
       COMPOSER_NO_INTERACTION: '1'
       XDEBUG_MODE: 'off'
     steps:
+      # Сетевые шаги повторяются: раннер регулярно роняет TLS-handshake к
+      # deb.debian.org, getcomposer.org и gitverse.ru — без повторов джоба
+      # падает случайным сбоем связи, а не реальной проблемой сравнения.
       - name: System deps + PHP extensions
         run: |
-          apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates unzip zip libzip-dev $PHPIZE_DEPS
-          docker-php-ext-install -j"$(nproc)" zip
-          curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+          retry() {
+            for attempt in 1 2 3 4 5; do
+              "$@" && return 0
+              echo "Попытка $attempt не удалась: $* — повтор через $((attempt * 10)) с"
+              sleep $((attempt * 10))
+            done
+            return 1
+          }
+          retry apt-get update -qq
+          retry apt-get install -y --no-install-recommends git ca-certificates unzip zip libzip-dev $PHPIZE_DEPS
+          retry docker-php-ext-install -j"$(nproc)" zip
+          retry sh -c 'curl -sS --connect-timeout 30 --max-time 300 https://getcomposer.org/installer \
+            | php -- --install-dir=/usr/local/bin --filename=composer'
       - name: Checkout main
         run: |
           git init -q .
@@ -34,10 +46,32 @@ jobs:
           git config user.name "cloud-castle-bot"
           git config user.email "alex-4-17@yandex.ru"
           git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
-          git -c http.extraHeader="Authorization: token ${{ github.token }}" fetch --depth 1 origin "${{ github.event.workflow_run.head_branch }}"
+          fetched=0
+          for attempt in 1 2 3 4 5; do
+            if git -c http.extraHeader="Authorization: token ${{ github.token }}" \
+                 fetch --depth 1 origin "${{ github.event.workflow_run.head_branch }}"; then
+              fetched=1
+              break
+            fi
+            echo "Не удалось получить ветку (попытка $attempt) — повтор через $((attempt * 10)) с"
+            sleep $((attempt * 10))
+          done
+          [ "$fetched" = "1" ] || { echo "Ветку получить не удалось"; exit 1; }
           git checkout -q FETCH_HEAD
       - name: Install dependencies (включая аналоги для сравнения)
-        run: composer install --no-progress --prefer-dist
+        run: |
+          # Клонирование cloud-castle/dictionary с gitverse.ru обрывается на
+          # TLS-handshake чаще прочего — установка повторяется целиком.
+          installed=0
+          for attempt in 1 2 3 4 5; do
+            if composer install --no-progress --prefer-dist; then
+              installed=1
+              break
+            fi
+            echo "Установка зависимостей не удалась (попытка $attempt) — повтор через $((attempt * 15)) с"
+            sleep $((attempt * 15))
+          done
+          [ "$installed" = "1" ] || { echo "Зависимости установить не удалось"; exit 1; }
       - name: Прогнать сравнительные тесты и сгенерировать таблицы
         run: composer docs:build
       - name: Закоммитить обновлённые сравнения
