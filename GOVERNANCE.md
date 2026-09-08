@@ -1,3 +1,5 @@
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/GOVERNANCE.md) · [🇩🇪 Deutsch](docs/de/GOVERNANCE.md) · [🇫🇷 Français](docs/fr/GOVERNANCE.md) · [🇪🇸 Español](docs/es/GOVERNANCE.md) · [🇮🇹 Italiano](docs/it/GOVERNANCE.md)
+
 # Управление проектом
 
 Документ описывает, как принимаются решения в **CloudCastle Inflector**.
@@ -25,3 +27,7 @@
 ## Кодекс поведения
 
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+---
+
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/GOVERNANCE.md) · [🇩🇪 Deutsch](docs/de/GOVERNANCE.md) · [🇫🇷 Français](docs/fr/GOVERNANCE.md) · [🇪🇸 Español](docs/es/GOVERNANCE.md) · [🇮🇹 Italiano](docs/it/GOVERNANCE.md)

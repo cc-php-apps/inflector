@@ -1,3 +1,5 @@
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/SUPPORT.md) · [🇩🇪 Deutsch](docs/de/SUPPORT.md) · [🇫🇷 Français](docs/fr/SUPPORT.md) · [🇪🇸 Español](docs/es/SUPPORT.md) · [🇮🇹 Italiano](docs/it/SUPPORT.md)
+
 # Поддержка
 
 Спасибо, что используете **CloudCastle Inflector**.
@@ -16,3 +18,7 @@
 ## Версии
 
 [SemVer](https://semver.org/lang/ru/), PHP 8.1–8.5. Обновление — [UPGRADING.md](UPGRADING.md).
+
+---
+
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/SUPPORT.md) · [🇩🇪 Deutsch](docs/de/SUPPORT.md) · [🇫🇷 Français](docs/fr/SUPPORT.md) · [🇪🇸 Español](docs/es/SUPPORT.md) · [🇮🇹 Italiano](docs/it/SUPPORT.md)

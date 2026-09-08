@@ -1,3 +1,5 @@
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/UPGRADING.md) · [🇩🇪 Deutsch](docs/de/UPGRADING.md) · [🇫🇷 Français](docs/fr/UPGRADING.md) · [🇪🇸 Español](docs/es/UPGRADING.md) · [🇮🇹 Italiano](docs/it/UPGRADING.md)
+
 # Руководство по обновлению
 
 Пакет следует [SemVer](https://semver.org/lang/ru/): в пределах мажорной версии
@@ -33,3 +35,7 @@ composer update cloud-castle/dictionary
 - Для точных форм конкретных слов из данных используйте `cloud-castle/dictionary`;
   инфлектор образует форму любого слова по правилам с лексиконом исключений.
 - Перед мажорным обновлением сверяйтесь с [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+**🇷🇺 Русский** · [🇬🇧 English](docs/en/UPGRADING.md) · [🇩🇪 Deutsch](docs/de/UPGRADING.md) · [🇫🇷 Français](docs/fr/UPGRADING.md) · [🇪🇸 Español](docs/es/UPGRADING.md) · [🇮🇹 Italiano](docs/it/UPGRADING.md)
